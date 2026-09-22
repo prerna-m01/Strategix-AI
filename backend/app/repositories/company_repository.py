@@ -25,6 +25,13 @@ class CompanyRepository:
             .first()
         )
 
+    def get_all_by_name(self, name: str):
+        return (
+            self.db.query(Company)
+            .filter(Company.name.ilike(name))
+            .all()
+        )
+
     def create(self, company: Company):
         self.db.add(company)
         self.db.commit()

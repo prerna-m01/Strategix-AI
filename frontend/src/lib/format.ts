@@ -1,0 +1,31 @@
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat('en-US').format(value)
+}
+
+export function formatCurrency(value: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(value)
+}
+
+export function formatRoi(value: number | null): string {
+  return value === null ? 'N/A' : `${value.toFixed(1)}%`
+}
+
+/**
+ * The `companies` table has 4 rows literally named "Publicis Groupe".
+ * Any UI element that lists companies by name must disambiguate them
+ * with the id, or distinct companies would look like one merged bar.
+ */
+export function disambiguateLabel(
+  name: string,
+  id: number,
+  allNames: string[],
+): string {
+  const isDuplicate =
+    allNames.filter((candidate) => candidate === name).length > 1
+
+  return isDuplicate ? `${name} (#${id})` : name
+}

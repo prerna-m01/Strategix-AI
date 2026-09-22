@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from backend.app.api.analytics import router as analytics_router
 from backend.app.api.auth import router as auth_router
 from backend.app.api.business_kpi import router as business_kpi_router
 from backend.app.api.campaign import router as campaign_router
@@ -25,3 +26,4 @@ router.include_router(business_kpi_router)
 router.include_router(client_router)
 router.include_router(project_router)
 router.include_router(campaign_router)
+router.include_router(analytics_router)

@@ -1,0 +1,3 @@
+campaign_id,project_id,campaign_name,campaign_type,status,start_date,end_date,budget,revenue_generated
+CMP001,PRJ001,Retail Brand Relaunch - Social Launch,Social Media,active,2023-04-15,2024-03-31,250000,410000
+CMP002,PRJ002,Digital Transformation Rollout - Content Series,Content Marketing,planned,2024-02-01,,150000,0

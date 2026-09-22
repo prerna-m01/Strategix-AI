@@ -34,6 +34,11 @@ dist/
 build/
 *.egg-info/
 
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
 # OS Files
 .DS_Store
 Thumbs.db

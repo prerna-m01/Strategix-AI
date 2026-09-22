@@ -16,3 +16,10 @@ class DepartmentRepository:
         self.db.commit()
         self.db.refresh(department)
         return department
+
+    def get_by_name(self, name: str):
+        return (
+            self.db.query(Department)
+            .filter(Department.name == name)
+            .all()
+        )

@@ -1,0 +1,3 @@
+client_id,company_name,client_name,industry,contact_person,email,location,contract_start_date,contract_end_date,annual_contract_value,status
+CLI001,Publicis Groupe,Acme Retail Inc.,Retail,Jordan Lee,jordan.lee@example.com,New York,2023-03-01,2025-03-01,2500000,active
+CLI002,Publicis Groupe,Nova Financial Group,Finance,Sam Patel,sam.patel@example.com,London,2022-07-15,,1800000,active
