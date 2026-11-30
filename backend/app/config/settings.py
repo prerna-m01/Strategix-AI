@@ -22,6 +22,40 @@ class Settings(BaseSettings):
 
     ENVIRONMENT: str = "development"
 
+    # SQLAlchemy statement echo. Kept separate from DEBUG so debug mode
+    # doesn't flood the logs with every SQL statement and its params.
+    DB_ECHO: bool = False
+
+    # Comma-separated browser origins allowed to call the API directly.
+    # The Vite dev server proxies /api, so this only matters when the
+    # frontend is configured to hit the backend URL itself.
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:5174,http://127.0.0.1:5174,"
+        "http://localhost:4173,http://127.0.0.1:4173"
+    )
+
+    # Upper bound on natural-language questions sent to the AI endpoints.
+    AI_MAX_QUESTION_LENGTH: int = 1000
+
+    # Knowledge assistant web search. Without a key it uses the free,
+    # keyless `ddgs` metasearch library; with TAVILY_API_KEY set it uses
+    # Tavily's search API instead (free plan: 1,000 searches a month)
+    # and falls back to ddgs if Tavily fails.
+    WEB_SEARCH_ENABLED: bool = True
+    WEB_SEARCH_MAX_RESULTS: int = 5
+    # Per network call (search, and each page fetch).
+    WEB_SEARCH_TIMEOUT_SECONDS: float = 8.0
+    TAVILY_API_KEY: str | None = None
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [
+            origin.strip()
+            for origin in self.CORS_ORIGINS.split(",")
+            if origin.strip()
+        ]
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",

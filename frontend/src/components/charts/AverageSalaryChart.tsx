@@ -7,8 +7,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { AverageSalaryByDepartment } from '../../types/analytics'
-import { formatCurrency } from '../../lib/format'
+import { formatAmount, formatCompact } from '../../lib/format'
 
 export function AverageSalaryChart({
   data,
@@ -18,24 +19,24 @@ export function AverageSalaryChart({
   return (
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} vertical={false} />
         <XAxis
           dataKey="department_name"
-          tick={{ fontSize: 12 }}
+          tick={AXIS_TICK}
           interval={0}
           angle={-20}
           textAnchor="end"
           height={60}
         />
         <YAxis
-          tick={{ fontSize: 12 }}
-          tickFormatter={(value: number) => formatCurrency(value)}
+          tick={AXIS_TICK}
+          tickFormatter={(value: number) => formatCompact(value)}
         />
-        <Tooltip formatter={(value) => formatCurrency(Number(value))} />
+        <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: '#f1f5f9' }} formatter={(value) => formatAmount(Number(value))} />
         <Bar
           dataKey="average_salary"
           name="Average salary"
-          fill="#8b5cf6"
+          fill={SERIES_COLORS[0]}
           radius={[4, 4, 0, 0]}
         />
       </BarChart>

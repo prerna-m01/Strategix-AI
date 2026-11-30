@@ -1,11 +1,36 @@
-import { Dashboard } from './components/Dashboard'
 import { Login } from './components/Login'
-import { AuthProvider, useAuth } from './context/AuthContext'
+import { AuthProvider } from './context/AuthContext'
+import { useAuth } from './context/authState'
+import { useRoute, type RoutePath } from './lib/routes'
+import { AnalyticsPage } from './pages/AnalyticsPage'
+import { DecisionPage } from './pages/DecisionPage'
+import { KnowledgePage } from './pages/KnowledgePage'
+import { OverviewPage } from './pages/OverviewPage'
+import { PredictionPage } from './pages/PredictionPage'
+import { SystemPage } from './pages/SystemPage'
+
+const PAGES: Record<RoutePath, () => React.JSX.Element> = {
+  '/': OverviewPage,
+  '/analytics': AnalyticsPage,
+  '/knowledge': KnowledgePage,
+  '/decision': DecisionPage,
+  '/prediction': PredictionPage,
+  '/system': SystemPage,
+}
 
 function AppContent() {
   const { isAuthenticated } = useAuth()
+  const route = useRoute()
 
-  return isAuthenticated ? <Dashboard /> : <Login />
+  // Every page is protected: without a session the sign-in page is
+  // shown in place of whatever route was requested, and the route is
+  // kept so the user lands back on it after signing in.
+  if (!isAuthenticated) {
+    return <Login />
+  }
+
+  const Page = PAGES[route]
+  return <Page />
 }
 
 export function App() {

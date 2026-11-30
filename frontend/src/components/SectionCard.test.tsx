@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { SectionCard } from './SectionCard'
 
 describe('SectionCard', () => {
@@ -62,5 +62,25 @@ describe('SectionCard', () => {
     )
 
     expect(screen.getByText('rows: 1')).toBeInTheDocument()
+  })
+
+  it('offers a retry action on error', () => {
+    const onRetry = vi.fn()
+
+    render(
+      <SectionCard
+        title="Headcount"
+        loading={false}
+        error="Network error"
+        data={null}
+        onRetry={onRetry}
+      >
+        {() => <p>content</p>}
+      </SectionCard>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+
+    expect(onRetry).toHaveBeenCalledOnce()
   })
 })

@@ -3,15 +3,17 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from backend.app.etl.demo_seed import seed_demo_data
+from backend.app.rag.business_data import build_business_document
 from backend.app.rag.chunker import Chunk, chunk_document
 from backend.app.rag.config import PRODUCTION_DOCUMENT_FILES
 from backend.app.rag.embeddings import NotFittedError, TfidfEmbedder
 from backend.app.rag.generator import ExtractiveAnswerGenerator
 from backend.app.rag.loaders import Document, load_documents
+from backend.app.rag.markdown import split_sections
 from backend.app.rag.pipeline import build_knowledge_base, run_rag_query
 from backend.app.rag.retriever import retrieve
 from backend.app.rag.vector_store import InMemoryVectorStore
-
 
 # ---------------------------------------------------------------------------
 # Test fixtures - clearly NOT production knowledge. Short, generic,
@@ -357,3 +359,107 @@ def test_run_rag_query_against_real_production_documents():
     assert result.citations
     for citation in result.citations:
         assert citation.source_path
+
+
+# ---------------------------------------------------------------------------
+# 11. Markdown structure, answer extraction, coverage guard, business data
+# ---------------------------------------------------------------------------
+
+MARKDOWN_DOC = """# 🚀 Garden Guide
+
+Intro paragraph about **gardens** that is
+hard-wrapped across two lines.
+
+## Watering schedule
+
+Water tomatoes every morning.
+See [the almanac](https://example.com/almanac).
+
+| Plant | Frequency |
+|---|---|
+| Basil | Daily |
+
+```text
+┌──────┐
+│ box  │
+└──────┘
+```
+
+## Pruning roses
+
+* Prune roses in late winter.
+"""
+
+
+def test_split_sections_follows_headings_and_strips_markdown_noise():
+    sections = split_sections(MARKDOWN_DOC)
+
+    assert [s.heading for s in sections] == [
+        "Garden Guide",
+        "Garden Guide > Watering schedule",
+        "Garden Guide > Pruning roses",
+    ]
+    intro, watering, pruning = (s.text for s in sections)
+    # Hard-wrapped lines are rejoined; emphasis and emoji are removed.
+    assert intro == "Intro paragraph about gardens that is hard-wrapped across two lines."
+    # Links keep their text, tables become readable rows, diagrams go.
+    assert "See the almanac." in watering
+    assert "Basil — Daily" in watering
+    assert "---" not in watering and "┌" not in watering
+    assert pruning == "Prune roses in late winter."
+
+
+def test_chunks_never_mix_sections_and_carry_their_heading(tmp_path):
+    path = _write(tmp_path, "garden.md", MARKDOWN_DOC)
+    chunks = chunk_document(load_documents([path])[0])
+
+    assert [chunk.section for chunk in chunks] == [
+        "Garden Guide",
+        "Garden Guide > Watering schedule",
+        "Garden Guide > Pruning roses",
+    ]
+    assert "Pruning roses" in chunks[2].index_text
+
+
+def test_answer_quotes_the_best_matching_line_not_the_whole_passage(tmp_path):
+    path = _write(tmp_path, "garden.md", MARKDOWN_DOC)
+    kb = build_knowledge_base([path])
+
+    result = run_rag_query("When should I prune roses?", knowledge_base=kb)
+
+    assert result.status == "answered"
+    # Source paths outside the repo (pytest tmp_path) stay absolute.
+    assert result.answer.splitlines()[0].endswith(
+        "garden.md > Garden Guide > Pruning roses] Prune roses in late winter."
+    )
+    assert result.citations[0].section == "Garden Guide > Pruning roses"
+
+
+def test_one_shared_word_is_not_enough_to_answer(tmp_path):
+    kb = _fixture_knowledge_base(tmp_path)
+
+    # "maple" matches, but capital/France/moons/Jupiter do not.
+    result = retrieve(
+        "maple capital of France and moons of Jupiter", kb.embedder, kb.store
+    )
+
+    assert result.status == "no_context"
+
+
+def test_business_document_is_none_for_an_empty_database(sqlite_db):
+    assert build_business_document(sqlite_db) is None
+
+
+def test_knowledge_base_answers_from_live_business_records(sqlite_db, tmp_path):
+    seed_demo_data(sqlite_db, apply=True)
+    document = build_business_document(sqlite_db)
+    assert document is not None
+    assert "salary" not in document.text.lower()
+
+    kb = build_knowledge_base([tmp_path / "missing.md"], db=sqlite_db)
+    result = run_rag_query("Who is the CEO of Strategix Demo Co?", knowledge_base=kb)
+
+    assert result.status == "answered"
+    first_line = result.answer.splitlines()[0]
+    assert first_line.startswith("[Business data (live database) > ")
+    assert "The CEO of Strategix Demo Co" in first_line

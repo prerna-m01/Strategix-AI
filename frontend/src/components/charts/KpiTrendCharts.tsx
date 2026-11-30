@@ -1,5 +1,6 @@
 import {
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -7,16 +8,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { DepartmentKPI } from '../../types/analytics'
 import { disambiguateLabel } from '../../lib/format'
 
-const LINE_COLORS = [
-  '#3b82f6',
-  '#f59e0b',
-  '#10b981',
-  '#8b5cf6',
-  '#ef4444',
-]
 
 /**
  * Different KPI metrics use different units (USD, %, headcount, ...),
@@ -74,16 +69,19 @@ export function KpiTrendCharts({ data }: { data: DepartmentKPI[] }) {
             </p>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} vertical={false} />
+                <XAxis dataKey="year" tick={AXIS_TICK} />
+                <YAxis tick={AXIS_TICK} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                {departmentKeys.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
                 {departmentKeys.map((key, index) => (
                   <Line
                     key={key}
                     type="monotone"
                     dataKey={key}
-                    stroke={LINE_COLORS[index % LINE_COLORS.length]}
+                    stroke={SERIES_COLORS[index] ?? '#64748b'}
+                    strokeWidth={2}
+                    dot={{ r: 4 }}
                     connectNulls
                   />
                 ))}

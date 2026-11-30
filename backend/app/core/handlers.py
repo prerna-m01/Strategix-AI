@@ -6,6 +6,7 @@ from backend.app.core.exceptions import (
     ResourceNotFoundException,
     ValidationException,
 )
+from backend.app.core.logger import logger
 
 
 async def resource_not_found_handler(
@@ -40,5 +41,23 @@ async def validation_handler(
         status_code=400,
         content={
             "detail": exc.message
+        },
+    )
+
+
+async def unhandled_exception_handler(
+    request: Request,
+    exc: Exception,
+):
+    # Full traceback goes to the server log only; the client gets a
+    # generic message with no internals, paths, or configuration.
+    logger.exception(
+        "Unhandled error on %s %s", request.method, request.url.path
+    )
+
+    return JSONResponse(
+        status_code=500,
+        content={
+            "detail": "Internal server error"
         },
     )

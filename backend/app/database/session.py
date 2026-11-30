@@ -6,7 +6,7 @@ from backend.app.config.settings import settings
 engine = create_engine(
     settings.DATABASE_URL,
     pool_pre_ping=True,
-    echo=settings.DEBUG,
+    echo=settings.DB_ECHO,
 )
 
 SessionLocal = sessionmaker(

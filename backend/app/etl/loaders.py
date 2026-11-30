@@ -97,14 +97,20 @@ def load_employees(
     repository = EmployeeRepository(db)
 
     employees = []
+    seen_employee_ids = set()
 
     for record in records:
+        if record["employee_id"] in seen_employee_ids:
+            continue
+
         existing = repository.get_by_employee_code(
             record["employee_id"]
         )
 
         if existing:
             continue
+
+        seen_employee_ids.add(record["employee_id"])
 
         department_id = resolve_department_id(
             db, record["department"], company_name

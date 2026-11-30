@@ -121,7 +121,10 @@ writes to the database, ETL data, or trained models.
    already supports. Operations- or marketing-specific agents, and a
    CEO/executive-strategy synthesis agent, are not built here (Sprint
    8 scope).
-4. No API endpoint or frontend surface exists for this yet, per this
-   phase's explicit scope -- `run_strategix_agent_query()` is a Python
-   entrypoint only, the same way `run_rag_query()` and
-   `run_campaign_revenue_baseline()` are.
+4. Exposed since 2026-10-20 as `POST /api/v1/ai/decision/query`
+   (authenticated) and the frontend Decision Assistant page.
+   `AgentResult` now also carries `steps` (per-node ran/skipped status)
+   and a `report` (`report.py`) that separates verified facts,
+   retrieved evidence, predictions and rule-based recommendations --
+   all derived deterministically from specialist output. The graph is
+   invoked with a recursion limit as a guard against accidental cycles.

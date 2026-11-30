@@ -1,5 +1,5 @@
 import type { ClientProjectSummary } from '../../types/analytics'
-import { formatCurrency } from '../../lib/format'
+import { formatAmount } from '../../lib/format'
 
 export function ClientProjectTable({
   data,
@@ -31,7 +31,7 @@ export function ClientProjectTable({
                 {row.project_count}
               </td>
               <td className="py-2 text-right">
-                {formatCurrency(row.total_project_budget)}
+                {formatAmount(row.total_project_budget)}
               </td>
             </tr>
           ))}
