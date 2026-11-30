@@ -43,6 +43,7 @@ class AnalyticsRepository:
                 Company.id,
                 Company.name,
             )
+            .order_by(Department.id)
             .all()
         )
 
@@ -57,6 +58,7 @@ class AnalyticsRepository:
             .select_from(Department)
             .join(Employee, Employee.department_id == Department.id)
             .group_by(Department.id, Department.name)
+            .order_by(Department.id)
             .all()
         )
 
@@ -67,6 +69,7 @@ class AnalyticsRepository:
                 func.count(Project.id).label("project_count"),
             )
             .group_by(Project.status)
+            .order_by(Project.status)
             .all()
         )
 
@@ -80,6 +83,7 @@ class AnalyticsRepository:
             .select_from(Company)
             .outerjoin(Project, Project.company_id == Company.id)
             .group_by(Company.id, Company.name)
+            .order_by(Company.id)
             .all()
         )
 
@@ -97,6 +101,7 @@ class AnalyticsRepository:
             )
             .select_from(Campaign)
             .join(Project, Campaign.project_id == Project.id)
+            .order_by(Campaign.id)
             .all()
         )
 
@@ -118,6 +123,7 @@ class AnalyticsRepository:
                 Client.client_id,
                 Client.client_name,
             )
+            .order_by(Client.id)
             .all()
         )
 
@@ -136,6 +142,7 @@ class AnalyticsRepository:
             .select_from(BusinessKPI)
             .join(Department, BusinessKPI.department_id == Department.id)
             .join(Company, Department.company_id == Company.id)
+            .order_by(BusinessKPI.id)
             .all()
         )
 
@@ -157,5 +164,6 @@ class AnalyticsRepository:
                 BusinessKPI.metric_name,
                 BusinessKPI.unit,
             )
+            .order_by(BusinessKPI.year, BusinessKPI.metric_name, BusinessKPI.unit)
             .all()
         )

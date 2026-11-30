@@ -1,4 +1,5 @@
-import { apiPost } from './client'
+import { apiFetch, apiPost } from './client'
+import type { CurrentUser } from '../types/ai'
 
 export interface TokenResponse {
   access_token: string
@@ -10,4 +11,8 @@ export function login(
   password: string,
 ): Promise<TokenResponse> {
   return apiPost<TokenResponse>('/auth/login', { email, password })
+}
+
+export function getCurrentUser(token: string): Promise<CurrentUser> {
+  return apiFetch<CurrentUser>('/auth/me', token)
 }

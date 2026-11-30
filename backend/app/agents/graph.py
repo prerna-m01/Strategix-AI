@@ -1,9 +1,9 @@
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 from langgraph.graph import END, StateGraph
 from sqlalchemy.orm import Session
 
-from backend.app.agents.llm import LLMProvider
+from backend.app.agents.llm import LLMProvider, TemplateSynthesizer
 from backend.app.agents.nodes import (
     analytics_node,
     forecast_node,
@@ -11,7 +11,12 @@ from backend.app.agents.nodes import (
     make_synthesis_node,
     router_node,
 )
+from backend.app.agents.report import build_report, build_steps
 from backend.app.agents.state import AgentState
+
+# The graph is a fixed 5-node chain; this bound only guards against a
+# future edit accidentally introducing a cycle.
+GRAPH_RECURSION_LIMIT = 10
 
 
 def build_agent_graph(llm_provider: LLMProvider | None = None):
@@ -55,6 +60,16 @@ class AgentResult:
     final_answer: str | None
     citations: list[dict]
     message: str
+    steps: list[dict] = field(default_factory=list)
+    report: dict = field(default_factory=dict)
+    synthesis_provider: str = ""
+
+
+def describe_provider(llm_provider: LLMProvider | None) -> str:
+    provider = llm_provider or TemplateSynthesizer()
+    if isinstance(provider, TemplateSynthesizer):
+        return "template (deterministic assembly of specialist output; no LLM configured)"
+    return type(provider).__name__
 
 
 def run_strategix_agent_query(
@@ -71,7 +86,10 @@ def run_strategix_agent_query(
     """
     compiled_graph = build_agent_graph(llm_provider)
 
-    result_state = compiled_graph.invoke({"query": query, "db": db})
+    result_state = compiled_graph.invoke(
+        {"query": query, "db": db},
+        config={"recursion_limit": GRAPH_RECURSION_LIMIT},
+    )
 
     return AgentResult(
         status=result_state["status"],
@@ -95,4 +113,7 @@ def run_strategix_agent_query(
         final_answer=result_state.get("final_answer"),
         citations=result_state.get("citations", []),
         message=result_state["message"],
+        steps=build_steps(result_state),
+        report=build_report(result_state),
+        synthesis_provider=describe_provider(llm_provider),
     )

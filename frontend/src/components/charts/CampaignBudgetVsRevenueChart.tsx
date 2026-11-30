@@ -8,8 +8,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { CampaignBudgetVsRevenue } from '../../types/analytics'
-import { formatCurrency } from '../../lib/format'
+import { formatAmount, formatCompact } from '../../lib/format'
 
 export function CampaignBudgetVsRevenueChart({
   data,
@@ -17,28 +18,32 @@ export function CampaignBudgetVsRevenueChart({
   data: CampaignBudgetVsRevenue[]
 }) {
   return (
-    <ResponsiveContainer width="100%" height={260}>
-      <BarChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+    <ResponsiveContainer width="100%" height={280}>
+      <BarChart data={data} barGap={2}>
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} vertical={false} />
         <XAxis
           dataKey="campaign_name"
-          tick={{ fontSize: 12 }}
+          tick={AXIS_TICK}
           interval={0}
           angle={-20}
           textAnchor="end"
-          height={60}
+          height={70}
         />
         <YAxis
-          tick={{ fontSize: 12 }}
-          tickFormatter={(value: number) => formatCurrency(value)}
+          tick={AXIS_TICK}
+          tickFormatter={(value: number) => formatCompact(value)}
         />
-        <Tooltip formatter={(value) => formatCurrency(Number(value))} />
-        <Legend />
-        <Bar dataKey="budget" name="Budget" fill="#94a3b8" radius={[4, 4, 0, 0]} />
+        <Tooltip
+          contentStyle={TOOLTIP_STYLE}
+          cursor={{ fill: '#f1f5f9' }}
+          formatter={(value) => formatAmount(Number(value))}
+        />
+        <Legend wrapperStyle={{ fontSize: 12 }} />
+        <Bar dataKey="budget" name="Budget" fill={SERIES_COLORS[0]} radius={[4, 4, 0, 0]} />
         <Bar
           dataKey="revenue_generated"
           name="Revenue generated"
-          fill="#10b981"
+          fill={SERIES_COLORS[1]}
           radius={[4, 4, 0, 0]}
         />
       </BarChart>

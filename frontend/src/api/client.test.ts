@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, apiFetch } from './client'
+import { ApiError, NETWORK_ERROR_STATUS, apiFetch, apiPost } from './client'
 
 describe('apiFetch', () => {
   afterEach(() => {
@@ -18,7 +18,7 @@ describe('apiFetch', () => {
     expect(result).toEqual([{ department_id: 1, employee_count: 3 }])
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/analytics/headcount-by-department'),
-      { headers: { Authorization: 'Bearer abc' } },
+      expect.objectContaining({ headers: { Authorization: 'Bearer abc' } }),
     )
   })
 
@@ -31,9 +31,10 @@ describe('apiFetch', () => {
 
     await apiFetch('/analytics/headcount-by-department', null)
 
-    expect(fetchMock).toHaveBeenCalledWith(expect.any(String), {
-      headers: {},
-    })
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ headers: {} }),
+    )
   })
 
   it('throws an ApiError with status 401 on an unauthorized response', async () => {
@@ -67,5 +68,47 @@ describe('apiFetch', () => {
     await expect(
       apiFetch('/analytics/headcount-by-department', 'token'),
     ).rejects.toBeInstanceOf(ApiError)
+  })
+
+  it('turns FastAPI validation errors into a readable message', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 422,
+        statusText: 'Unprocessable Entity',
+        json: async () => ({
+          detail: [{ loc: ['body', 'question'], msg: 'Value error, Question must not be empty.' }],
+        }),
+      }),
+    )
+
+    await expect(apiPost('/ai/knowledge/query', { question: '' }, 't')).rejects.toMatchObject({
+      status: 422,
+      message: 'Question must not be empty.',
+    })
+  })
+
+  it('reports an unreachable backend as a network error', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+
+    await expect(apiFetch('/health/', null)).rejects.toMatchObject({
+      status: NETWORK_ERROR_STATUS,
+    })
+  })
+
+  it('sends the bearer token on authenticated POSTs', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) })
+    vi.stubGlobal('fetch', fetchMock)
+
+    await apiPost('/ai/knowledge/query', { question: 'q' }, 'tok')
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer tok' },
+      }),
+    )
   })
 })

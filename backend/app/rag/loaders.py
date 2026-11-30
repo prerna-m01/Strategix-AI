@@ -14,7 +14,8 @@ class Document:
 
 def _relative_source_path(path: Path) -> str:
     try:
-        return str(path.resolve().relative_to(BASE_DIR))
+        # POSIX separators so citations look the same on every OS.
+        return path.resolve().relative_to(BASE_DIR).as_posix()
     except ValueError:
         # Test fixtures typically live under a pytest tmp_path, which
         # is not under BASE_DIR -- fall back to the given path as-is

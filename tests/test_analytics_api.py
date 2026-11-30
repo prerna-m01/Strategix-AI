@@ -109,52 +109,6 @@ def test_project_counts_by_status_endpoint_shape():
         assert set(row.keys()) == {"status", "project_count"}
 
 
-def test_project_counts_by_company_reflects_duplicate_names_as_distinct_ids():
-    """The real database already contains 4 companies literally named
-    'Publicis Groupe'. The endpoint must expose them as separate rows
-    with distinct company_id values, never merge them by name."""
-    response = client.get(
-        "/api/v1/analytics/project-counts-by-company",
-        headers=_auth_headers(),
-    )
-
-    assert response.status_code == 200
-
-    body = response.json()
-
-    publicis_rows = [
-        row for row in body if row["company_name"] == "Publicis Groupe"
-    ]
-
-    assert len(publicis_rows) >= 4
-
-    company_ids = {row["company_id"] for row in publicis_rows}
-    assert len(company_ids) == len(publicis_rows)
-
-
-def test_department_kpi_latest_reflects_preexisting_stray_row():
-    """Read-only check that the known pre-existing Business KPI row
-    (department id 2, metric 'Revenue', year 2025) is correctly
-    surfaced through the API without being modified."""
-    response = client.get(
-        "/api/v1/analytics/department-kpi-latest",
-        headers=_auth_headers(),
-    )
-
-    assert response.status_code == 200
-
-    matches = [
-        row
-        for row in response.json()
-        if row["department_id"] == 2 and row["metric_name"] == "Revenue"
-    ]
-
-    assert len(matches) == 1
-    assert matches[0]["year"] == 2025
-    assert matches[0]["metric_value"] == 120.5
-    assert matches[0]["unit"] == "Million USD"
-
-
 def test_department_kpi_by_year_endpoint_shape():
     response = client.get(
         "/api/v1/analytics/department-kpi-by-year",

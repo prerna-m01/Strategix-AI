@@ -1,6 +1,9 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from sqlalchemy.orm import Session
+
+from backend.app.rag.business_data import build_business_document
 from backend.app.rag.chunker import Chunk, chunk_document
 from backend.app.rag.config import PRODUCTION_DOCUMENT_FILES
 from backend.app.rag.embeddings import Embedder, TfidfEmbedder
@@ -17,9 +20,14 @@ class KnowledgeBase:
     store: InMemoryVectorStore
 
 
-def build_knowledge_base(document_paths: list[Path] | None = None) -> KnowledgeBase:
+def build_knowledge_base(
+    document_paths: list[Path] | None = None, db: Session | None = None
+) -> KnowledgeBase:
     """Loads, chunks, embeds, and indexes the given documents (defaults
     to the real project documents in config.PRODUCTION_DOCUMENT_FILES).
+    When a database session is given, the live business records
+    (companies, departments, employees, clients, projects, campaigns,
+    KPIs) are indexed too, as one generated document.
 
     Safe to call with zero valid/non-empty documents -- returns a
     KnowledgeBase whose store reports is_empty(), rather than raising,
@@ -30,6 +38,10 @@ def build_knowledge_base(document_paths: list[Path] | None = None) -> KnowledgeB
         document_paths if document_paths is not None else PRODUCTION_DOCUMENT_FILES
     )
     documents = load_documents(paths)
+    if db is not None:
+        business_document = build_business_document(db)
+        if business_document is not None:
+            documents.append(business_document)
     chunks = [
         chunk for document in documents for chunk in chunk_document(document)
     ]
@@ -38,7 +50,7 @@ def build_knowledge_base(document_paths: list[Path] | None = None) -> KnowledgeB
     store = InMemoryVectorStore()
 
     if chunks:
-        texts = [chunk.text for chunk in chunks]
+        texts = [chunk.index_text for chunk in chunks]
         embedder.fit(texts)
         vectors = embedder.embed(texts)
         store.index(chunks, vectors)

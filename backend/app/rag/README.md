@@ -134,7 +134,8 @@ behaves correctly against whatever real content currently exists.
 4. The index is rebuilt in memory on every call. This is fine at the
    current corpus size; it is not a caching or persistence strategy
    and isn't intended to be one yet.
-5. No API endpoint or frontend surface exists for RAG yet, per this
-   phase's explicit scope -- `run_rag_query()` is a Python entrypoint
-   only, the same way the ML phase's `run_campaign_revenue_baseline()`
-   is.
+5. Exposed since 2026-10-20 as `POST /api/v1/ai/knowledge/query`
+   (authenticated) and the frontend Knowledge Assistant page. Each
+   citation now also carries its verbatim `excerpt`. The corpus was
+   extended with `docs/architecture.md` and the RAG/agents write-ups
+   (see `config.py::PRODUCTION_DOCUMENT_FILES`).

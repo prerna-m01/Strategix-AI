@@ -1,27 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ApiError } from '../api/client'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/authState'
 
-interface AnalyticsDataState<T> {
+export interface ApiDataState<T> {
   data: T | null
   loading: boolean
   error: string | null
+  /** When the current `data` was received (null until first success). */
+  lastUpdated: Date | null
+  reload: () => void
 }
 
 /**
- * Fetches one analytics endpoint and exposes loading/error/data state.
- * A 401 from the API (expired/invalid token) logs the user out so the
- * login screen reappears, rather than showing a raw error.
+ * Fetches one authenticated endpoint and exposes loading/error/data
+ * state plus a `reload`. A 401 (expired/invalid token) ends the
+ * session so the sign-in page explains what happened, rather than
+ * showing a raw error.
  */
-export function useAnalyticsData<T>(
+export function useApiData<T>(
   fetcher: (token: string) => Promise<T>,
-): AnalyticsDataState<T> {
-  const { token, logout } = useAuth()
-  const [state, setState] = useState<AnalyticsDataState<T>>({
+): ApiDataState<T> {
+  const { token, expireSession } = useAuth()
+  const [reloadCount, setReloadCount] = useState(0)
+  const [state, setState] = useState<Omit<ApiDataState<T>, 'reload'>>({
     data: null,
     loading: true,
     error: null,
+    lastUpdated: null,
   })
+
+  const reload = useCallback(() => setReloadCount((count) => count + 1), [])
 
   useEffect(() => {
     if (!token) {
@@ -29,12 +37,12 @@ export function useAnalyticsData<T>(
     }
 
     let cancelled = false
-    setState({ data: null, loading: true, error: null })
+    setState((previous) => ({ ...previous, loading: true, error: null }))
 
     fetcher(token)
       .then((data) => {
         if (!cancelled) {
-          setState({ data, loading: false, error: null })
+          setState({ data, loading: false, error: null, lastUpdated: new Date() })
         }
       })
       .catch((error: unknown) => {
@@ -43,7 +51,7 @@ export function useAnalyticsData<T>(
         }
 
         if (error instanceof ApiError && error.status === 401) {
-          logout()
+          expireSession()
           return
         }
 
@@ -52,14 +60,18 @@ export function useAnalyticsData<T>(
             ? error.message
             : 'Unable to reach the Strategix AI backend.'
 
-        setState({ data: null, loading: false, error: message })
+        setState({ data: null, loading: false, error: message, lastUpdated: null })
       })
 
     return () => {
       cancelled = true
     }
+    // `fetcher` is a stable module-level function at every call site.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token])
+  }, [token, reloadCount])
 
-  return state
+  return { ...state, reload }
 }
+
+/** Kept for existing call sites: the analytics endpoints use the same hook. */
+export const useAnalyticsData = useApiData

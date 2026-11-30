@@ -1,6 +1,41 @@
+import re
+from itertools import pairwise
 from typing import Protocol
 
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
+
+_TOKEN = re.compile(r"[a-z0-9]{2,}")
+_SUFFIXES = ("ations", "ation", "ions", "ion", "ings", "ing", "ed", "s")
+
+
+def _stem(word: str) -> str:
+    """Tiny suffix stripper so inflections match each other (route /
+    routes / routing, predict / predicted / prediction, department /
+    departments). Deliberately crude: it only has to be consistent
+    between documents and queries, not linguistically correct."""
+    if word.isdigit() or word.endswith("ss"):
+        return word
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    for suffix in _SUFFIXES:
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            word = word[: -len(suffix)]
+            break
+    if len(word) > 4 and word.endswith("e"):
+        word = word[:-1]
+    return word
+
+
+def analyze(text: str) -> list[str]:
+    """Lower-cases, drops English stop words, stems, and adds adjacent
+    word pairs so phrases ("known limitations", "revenue model") count
+    for more than their words scattered across a passage."""
+    words = [
+        _stem(token)
+        for token in _TOKEN.findall(text.lower())
+        if token not in ENGLISH_STOP_WORDS
+    ]
+    return words + [f"{a} {b}" for a, b in pairwise(words)]
 
 
 class NotFittedError(Exception):
@@ -34,15 +69,17 @@ class TfidfEmbedder:
     """
 
     def __init__(self):
-        # stop_words="english" strips common words (the/is/how/does/...)
-        # from the vocabulary. Without it, a query with no real topical
+        # analyze() strips common words (the/is/how/does/...) from the
+        # vocabulary. Without that, a query with no real topical
         # overlap with the corpus (e.g. a stopword-heavy question about
         # an unrelated subject) can still score above
         # config.MIN_SIMILARITY_SCORE purely from shared function words,
         # which would let the generator "confidently" answer from
         # irrelevant chunks -- the fabrication failure mode this project
         # explicitly guards against.
-        self._vectorizer = TfidfVectorizer(stop_words="english")
+        # sublinear_tf keeps a word repeated many times in one passage
+        # from drowning out the other query words.
+        self._vectorizer = TfidfVectorizer(analyzer=analyze, sublinear_tf=True)
         self._fitted = False
 
     def fit(self, texts: list[str]) -> None:

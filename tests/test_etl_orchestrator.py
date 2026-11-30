@@ -1,11 +1,17 @@
 import pytest
+
 from backend.app.database.session import SessionLocal
-from backend.app.etl.orchestrator import ETL_STEPS, run_etl_pipeline
+from backend.app.etl.orchestrator import (
+    ETL_STEPS,
+    EtlStepError,
+    run_etl_pipeline,
+)
 from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.campaign import Campaign
 from backend.app.models.client import Client
 from backend.app.models.company import Company
 from backend.app.models.department import Department
+from backend.app.models.employee import Employee
 from backend.app.models.project import Project
 
 
@@ -15,6 +21,7 @@ def test_etl_steps_are_in_dependency_order():
     assert order == [
         "companies",
         "departments",
+        "employees",
         "clients",
         "projects",
         "campaigns",
@@ -33,6 +40,14 @@ def _write_happy_path_csvs(tmp_path, company_name, department_name):
     departments_csv.write_text(
         "name,description,company_name\n"
         f"__OrchE2EDept__,Test department,{company_name}\n"
+    )
+
+    employees_csv = tmp_path / "employees.csv"
+    employees_csv.write_text(
+        "employee_id,full_name,email,department,job_title,location,"
+        "employment_type,hire_date,annual_salary\n"
+        "ORCH_E2E_EMP,Test Employee,orch.e2e.emp@example.com,"
+        f"{department_name},Analyst,Test City,Full-Time,2024-01-01,50000\n"
     )
 
     clients_csv = tmp_path / "clients.csv"
@@ -70,6 +85,7 @@ def _write_happy_path_csvs(tmp_path, company_name, department_name):
     return {
         "companies": companies_csv,
         "departments": departments_csv,
+        "employees": employees_csv,
         "clients": clients_csv,
         "projects": projects_csv,
         "campaigns": campaigns_csv,
@@ -93,6 +109,7 @@ def test_run_etl_pipeline_success_and_idempotency(tmp_path):
         assert first_run == {
             "companies": 1,
             "departments": 1,
+            "employees": 1,
             "clients": 1,
             "projects": 1,
             "campaigns": 1,
@@ -141,11 +158,19 @@ def test_run_etl_pipeline_success_and_idempotency(tmp_path):
         assert campaign.project_id == project.id
         assert kpi is not None
 
+        employee = (
+            db.query(Employee)
+            .filter(Employee.employee_id == "ORCH_E2E_EMP")
+            .first()
+        )
+        assert employee.department_id == department.id
+
         second_run = run_etl_pipeline(db, raw_files=raw_files)
 
         assert second_run == {
             "companies": 0,
             "departments": 0,
+            "employees": 0,
             "clients": 0,
             "projects": 0,
             "campaigns": 0,
@@ -167,6 +192,10 @@ def test_run_etl_pipeline_success_and_idempotency(tmp_path):
             .filter(Department.name == department_name)
             .first()
         )
+        db.query(Employee).filter(
+            Employee.employee_id == "ORCH_E2E_EMP"
+        ).delete()
+
         if department:
             db.query(BusinessKPI).filter(
                 BusinessKPI.department_id == department.id
@@ -199,7 +228,7 @@ def test_run_etl_pipeline_stops_on_missing_reference(tmp_path):
     )
 
     try:
-        with pytest.raises(ValueError, match="Company not found"):
+        with pytest.raises(ValueError, match="Company not found") as caught:
             run_etl_pipeline(
                 db,
                 raw_files={
@@ -207,6 +236,12 @@ def test_run_etl_pipeline_stops_on_missing_reference(tmp_path):
                     "departments": departments_csv,
                 },
             )
+
+        # The partial run is reported accurately: which step failed,
+        # and what earlier steps had already committed.
+        assert isinstance(caught.value, EtlStepError)
+        assert caught.value.step == "departments"
+        assert caught.value.completed == {"companies": 1}
 
         company = (
             db.query(Company)
