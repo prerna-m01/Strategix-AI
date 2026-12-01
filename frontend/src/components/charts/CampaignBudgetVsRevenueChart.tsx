@@ -10,41 +10,84 @@ import {
 } from 'recharts'
 import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { CampaignBudgetVsRevenue } from '../../types/analytics'
-import { formatAmount, formatCompact } from '../../lib/format'
+import { summarizeByCampaignType, type TypeTotal } from '../../lib/campaigns'
+import { formatAmount, formatCompact, formatRoi } from '../../lib/format'
+
+const ROW_HEIGHT = 44
+const AXIS_AND_LEGEND_HEIGHT = 60
+
+function TypeTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean
+  payload?: { payload: TypeTotal }[]
+}) {
+  const row = payload?.[0]?.payload
+  if (!active || !row) return null
+
+  return (
+    <div style={TOOLTIP_STYLE} className="bg-white px-3 py-2 shadow-sm">
+      <p className="mb-1 font-medium text-slate-800">{row.campaign_type}</p>
+      <p className="text-slate-500">{row.campaigns} campaign(s)</p>
+      <p className="text-slate-700">Budget: {formatAmount(row.budget)}</p>
+      <p className="text-slate-700">Revenue: {formatAmount(row.revenue_generated)}</p>
+      <p className="text-slate-700">ROI: {formatRoi(row.roi_percent)}</p>
+    </div>
+  )
+}
 
 export function CampaignBudgetVsRevenueChart({
   data,
 }: {
   data: CampaignBudgetVsRevenue[]
 }) {
+  const totals = summarizeByCampaignType(data)
+
+  if (totals.length === 0) {
+    return (
+      <p className="py-8 text-center text-sm text-slate-500">
+        No running or completed campaigns yet.
+      </p>
+    )
+  }
+
+  const longestLabel = Math.max(...totals.map((row) => row.campaign_type.length))
+
   return (
-    <ResponsiveContainer width="100%" height={280}>
-      <BarChart data={data} barGap={2}>
-        <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} vertical={false} />
+    <ResponsiveContainer
+      width="100%"
+      height={totals.length * ROW_HEIGHT + AXIS_AND_LEGEND_HEIGHT}
+    >
+      <BarChart data={totals} layout="vertical" barGap={2} margin={{ left: 4, right: 16 }}>
+        <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} horizontal={false} />
         <XAxis
-          dataKey="campaign_name"
-          tick={AXIS_TICK}
-          interval={0}
-          angle={-20}
-          textAnchor="end"
-          height={70}
-        />
-        <YAxis
+          type="number"
           tick={AXIS_TICK}
           tickFormatter={(value: number) => formatCompact(value)}
         />
-        <Tooltip
-          contentStyle={TOOLTIP_STYLE}
-          cursor={{ fill: '#f1f5f9' }}
-          formatter={(value) => formatAmount(Number(value))}
+        <YAxis
+          type="category"
+          dataKey="campaign_type"
+          tick={AXIS_TICK}
+          width={Math.min(Math.max(longestLabel * 7, 60), 160)}
+          interval={0}
         />
+        <Tooltip content={<TypeTooltip />} cursor={{ fill: '#f1f5f9' }} />
         <Legend wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="budget" name="Budget" fill={SERIES_COLORS[0]} radius={[4, 4, 0, 0]} />
+        <Bar
+          dataKey="budget"
+          name="Budget"
+          fill={SERIES_COLORS[0]}
+          radius={[0, 4, 4, 0]}
+          barSize={14}
+        />
         <Bar
           dataKey="revenue_generated"
           name="Revenue generated"
           fill={SERIES_COLORS[1]}
-          radius={[4, 4, 0, 0]}
+          radius={[0, 4, 4, 0]}
+          barSize={14}
         />
       </BarChart>
     </ResponsiveContainer>

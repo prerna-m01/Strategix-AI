@@ -35,17 +35,22 @@ export function formatRoi(value: number | null): string {
 }
 
 /**
- * The `companies` table has 4 rows literally named "Publicis Groupe".
- * Any UI element that lists companies by name must disambiguate them
- * with the id, or distinct companies would look like one merged bar.
+ * Names are not unique in the schema (two companies, or departments in
+ * different companies, can share a name). Any UI element that lists
+ * records by name must disambiguate them with the id, or distinct
+ * records would look like one merged bar or line.
  */
 export function disambiguateLabel(
   name: string,
   id: number,
-  allNames: string[],
+  allEntries: { name: string; id: number }[],
 ): string {
-  const isDuplicate =
-    allNames.filter((candidate) => candidate === name).length > 1
+  // Ambiguous only when the same name belongs to different records; the
+  // same record appearing in several rows (e.g. one department with
+  // several KPIs) keeps its plain name.
+  const idsWithName = new Set(
+    allEntries.filter((entry) => entry.name === name).map((entry) => entry.id),
+  )
 
-  return isDuplicate ? `${name} (#${id})` : name
+  return idsWithName.size > 1 ? `${name} (#${id})` : name
 }

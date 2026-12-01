@@ -2,7 +2,10 @@ import type { DepartmentKPI } from '../../types/analytics'
 import { disambiguateLabel, formatNumber } from '../../lib/format'
 
 export function DepartmentKpiTable({ data }: { data: DepartmentKPI[] }) {
-  const allDepartmentNames = data.map((row) => row.department_name)
+  const allDepartmentNames = data.map((row) => ({
+    name: row.department_name,
+    id: row.department_id,
+  }))
 
   return (
     <div className="overflow-x-auto">

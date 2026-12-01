@@ -68,8 +68,8 @@ export function OverviewPage() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <SectionCard
-            title="Campaign budget vs. revenue generated"
-            description="Per campaign, as stored. Planned campaigns have no realized revenue yet."
+            title="Campaign budget vs. revenue by type"
+            description="Totals per campaign type, highest revenue first. Planned campaigns are excluded (no revenue yet). Hover for ROI."
             loading={campaigns.loading}
             error={campaigns.error}
             data={campaigns.data}

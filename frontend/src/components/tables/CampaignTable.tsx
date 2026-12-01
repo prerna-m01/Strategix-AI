@@ -1,13 +1,25 @@
+import { useState } from 'react'
 import type { CampaignBudgetVsRevenue } from '../../types/analytics'
 import { formatAmount, formatRoi } from '../../lib/format'
+
+const INITIAL_ROWS = 15
 
 export function CampaignTable({
   data,
 }: {
   data: CampaignBudgetVsRevenue[]
 }) {
+  const [showAll, setShowAll] = useState(false)
+  const sorted = [...data].sort((a, b) => b.revenue_generated - a.revenue_generated)
+  const rows = showAll ? sorted : sorted.slice(0, INITIAL_ROWS)
+
   return (
     <div className="overflow-x-auto">
+      <p className="mb-2 text-xs text-slate-500">
+        {showAll || data.length <= INITIAL_ROWS
+          ? `All ${data.length} campaigns, highest revenue first.`
+          : `Top ${INITIAL_ROWS} of ${data.length} campaigns by revenue.`}
+      </p>
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-slate-200 text-slate-500">
@@ -23,7 +35,7 @@ export function CampaignTable({
           </tr>
         </thead>
         <tbody>
-          {data.map((row) => (
+          {rows.map((row) => (
             <tr
               key={row.campaign_id}
               className="border-b border-slate-100 last:border-0"
@@ -53,6 +65,15 @@ export function CampaignTable({
           ))}
         </tbody>
       </table>
+      {data.length > INITIAL_ROWS && (
+        <button
+          type="button"
+          onClick={() => setShowAll((value) => !value)}
+          className="mt-3 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+        >
+          {showAll ? `Show top ${INITIAL_ROWS} only` : `Show all ${data.length} campaigns`}
+        </button>
+      )}
     </div>
   )
 }

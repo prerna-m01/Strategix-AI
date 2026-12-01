@@ -31,6 +31,7 @@ export interface CampaignBudgetVsRevenue {
   campaign_id: number
   campaign_code: string
   campaign_name: string
+  campaign_type: string
   status: string
   project_id: number
   project_name: string

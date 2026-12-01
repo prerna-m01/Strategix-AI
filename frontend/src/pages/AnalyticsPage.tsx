@@ -112,7 +112,7 @@ export function AnalyticsPage() {
         <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Campaigns</h2>
         <SectionCard
           title="Campaign budget vs. revenue generated"
-          description="ROI = (revenue − budget) ÷ budget. N/A when the budget is zero."
+          description="Chart: totals per campaign type, planned campaigns excluded. Table: individual campaigns. ROI = (revenue − budget) ÷ budget, N/A when the budget is zero."
           loading={campaigns.loading}
           error={campaigns.error}
           data={campaigns.data}
