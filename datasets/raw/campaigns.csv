@@ -1,3 +1,269 @@
 campaign_id,project_id,campaign_name,campaign_type,status,start_date,end_date,budget,revenue_generated
 CMP001,PRJ001,Retail Brand Relaunch - Social Launch,Social Media,active,2023-04-15,2024-03-31,250000,410000
 CMP002,PRJ002,Digital Transformation Rollout - Content Series,Content Marketing,planned,2024-02-01,,150000,0
+CMP003,PRJ003,Harborline Market Launch - Social Media,Social Media,active,2025-02-02,,238000,140100
+CMP004,PRJ003,Harborline Market Launch - Video,Video,paused,2025-03-30,2025-05-11,157000,161800
+CMP005,PRJ003,Harborline Market Launch - Influencer,Influencer,completed,2025-03-24,2025-06-13,114000,247700
+CMP006,PRJ003,Harborline Market Launch - Search,Search,paused,2025-01-25,2025-03-03,52000,63500
+CMP007,PRJ003,Harborline Market Launch - Video,Video,paused,2025-04-17,2025-08-30,543000,612400
+CMP008,PRJ003,Harborline Market Launch - Display,Display,active,2025-03-27,,65000,87600
+CMP009,PRJ003,Harborline Market Launch - Out-of-Home,Out-of-Home,active,2025-03-21,,743000,489500
+CMP010,PRJ003,Harborline Market Launch - Video,Video,completed,2025-02-13,2025-06-26,602000,1069400
+CMP011,PRJ004,Crestview Customer Retention - Search,Search,completed,2022-12-20,2023-02-01,474000,1053700
+CMP012,PRJ004,Crestview Customer Retention - Search,Search,completed,2022-11-09,2023-04-09,515000,948100
+CMP013,PRJ004,Crestview Customer Retention - Content Marketing,Content Marketing,completed,2022-11-24,2023-01-23,148000,178700
+CMP014,PRJ005,Crestview Seasonal Push - Display,Display,completed,2025-04-04,2025-08-29,312000,525600
+CMP015,PRJ005,Crestview Seasonal Push - Search,Search,completed,2025-03-12,2025-08-24,147000,287300
+CMP016,PRJ005,Crestview Seasonal Push - Email,Email,completed,2025-07-01,2025-09-02,433000,1338600
+CMP017,PRJ005,Crestview Seasonal Push - Video,Video,completed,2025-04-16,2025-09-03,208000,245700
+CMP018,PRJ006,Crestview Market Launch - TV,TV,planned,2022-08-17,,474000,0
+CMP019,PRJ006,Crestview Market Launch - Content Marketing,Content Marketing,planned,2022-10-08,,246000,0
+CMP020,PRJ006,Crestview Market Launch - Out-of-Home,Out-of-Home,planned,2022-10-29,,295000,0
+CMP021,PRJ006,Crestview Market Launch - Display,Display,planned,2022-11-13,,787000,0
+CMP022,PRJ006,Crestview Market Launch - Display,Display,planned,2022-08-26,,796000,0
+CMP023,PRJ006,Crestview Market Launch - Email,Email,planned,2022-10-23,,251000,0
+CMP024,PRJ007,Novagen Market Launch - Influencer,Influencer,completed,2020-04-16,2020-09-09,509000,406800
+CMP025,PRJ007,Novagen Market Launch - Video,Video,completed,2020-04-22,2020-08-04,776000,1210200
+CMP026,PRJ007,Novagen Market Launch - Search,Search,completed,2020-04-15,2020-09-10,309000,507500
+CMP027,PRJ007,Novagen Market Launch - Social Media,Social Media,completed,2020-04-22,2020-10-03,426000,657600
+CMP028,PRJ007,Novagen Market Launch - Content Marketing,Content Marketing,completed,2020-01-11,2020-03-11,459000,766200
+CMP029,PRJ007,Novagen Market Launch - Video,Video,completed,2020-03-30,2020-05-13,145000,199100
+CMP030,PRJ007,Novagen Market Launch - Email,Email,completed,2020-02-10,2020-08-05,279000,869100
+CMP031,PRJ008,Novagen Market Launch - Video,Video,completed,2025-03-16,2025-06-26,664000,1190700
+CMP032,PRJ008,Novagen Market Launch - Video,Video,active,2025-05-20,,524000,312800
+CMP033,PRJ008,Novagen Market Launch - Video,Video,active,2025-05-04,,437000,324100
+CMP034,PRJ008,Novagen Market Launch - TV,TV,active,2025-05-25,,744000,390900
+CMP035,PRJ009,Velora Product Launch - Search,Search,planned,2023-12-20,,677000,0
+CMP036,PRJ009,Velora Product Launch - Out-of-Home,Out-of-Home,planned,2024-02-16,,74000,0
+CMP037,PRJ009,Velora Product Launch - Social Media,Social Media,planned,2024-02-16,,485000,0
+CMP038,PRJ009,Velora Product Launch - Email,Email,planned,2023-12-05,,537000,0
+CMP039,PRJ009,Velora Product Launch - Out-of-Home,Out-of-Home,planned,2023-12-05,,54000,0
+CMP040,PRJ009,Velora Product Launch - TV,TV,planned,2024-01-06,,521000,0
+CMP041,PRJ009,Velora Product Launch - Social Media,Social Media,planned,2024-02-08,,461000,0
+CMP042,PRJ009,Velora Product Launch - Social Media,Social Media,planned,2023-12-31,,340000,0
+CMP043,PRJ010,Brightpath Product Launch - Search,Search,completed,2024-06-02,2024-09-02,215000,432900
+CMP044,PRJ010,Brightpath Product Launch - Search,Search,completed,2024-09-15,2025-01-01,72000,86800
+CMP045,PRJ010,Brightpath Product Launch - Display,Display,completed,2024-05-30,2024-09-16,24000,21700
+CMP046,PRJ011,Brightpath Loyalty Program - Out-of-Home,Out-of-Home,completed,2024-06-14,2024-08-08,111000,100900
+CMP047,PRJ011,Brightpath Loyalty Program - Content Marketing,Content Marketing,completed,2024-05-13,2024-06-23,207000,209400
+CMP048,PRJ011,Brightpath Loyalty Program - Email,Email,active,2024-06-16,,459000,956300
+CMP049,PRJ011,Brightpath Loyalty Program - Out-of-Home,Out-of-Home,active,2024-05-25,,518000,226600
+CMP050,PRJ012,Summit Customer Retention - Email,Email,completed,2022-02-13,2022-07-23,234000,457600
+CMP051,PRJ012,Summit Customer Retention - Display,Display,completed,2022-01-30,2022-03-16,226000,429700
+CMP052,PRJ012,Summit Customer Retention - Out-of-Home,Out-of-Home,completed,2022-03-19,2022-05-13,738000,942700
+CMP053,PRJ012,Summit Customer Retention - Social Media,Social Media,completed,2022-02-08,2022-04-09,406000,562200
+CMP054,PRJ012,Summit Customer Retention - Social Media,Social Media,completed,2022-01-30,2022-03-06,326000,721600
+CMP055,PRJ012,Summit Customer Retention - Out-of-Home,Out-of-Home,completed,2022-01-08,2022-04-14,377000,494000
+CMP056,PRJ012,Summit Customer Retention - Content Marketing,Content Marketing,completed,2022-01-22,2022-06-02,79000,199800
+CMP057,PRJ012,Summit Customer Retention - Display,Display,completed,2021-12-11,2022-04-21,366000,546400
+CMP058,PRJ013,Summit Platform Migration - Email,Email,completed,2024-10-07,2025-01-10,352000,1093600
+CMP059,PRJ013,Summit Platform Migration - Social Media,Social Media,active,2024-11-09,,165000,119800
+CMP060,PRJ013,Summit Platform Migration - Influencer,Influencer,completed,2024-11-17,2025-01-29,435000,741000
+CMP061,PRJ013,Summit Platform Migration - Email,Email,completed,2025-01-04,2025-03-09,36000,125200
+CMP062,PRJ013,Summit Platform Migration - Video,Video,completed,2024-09-15,2024-12-29,182000,222500
+CMP063,PRJ013,Summit Platform Migration - Email,Email,active,2024-11-10,,567000,1334500
+CMP064,PRJ013,Summit Platform Migration - Content Marketing,Content Marketing,active,2025-01-02,,66000,70400
+CMP065,PRJ014,Summit Omnichannel Rollout - TV,TV,active,2023-05-22,,492000,357000
+CMP066,PRJ014,Summit Omnichannel Rollout - Search,Search,active,2023-08-10,,130000,106800
+CMP067,PRJ014,Summit Omnichannel Rollout - Content Marketing,Content Marketing,completed,2023-05-31,2023-10-28,478000,897800
+CMP068,PRJ014,Summit Omnichannel Rollout - Email,Email,active,2023-05-11,,510000,694300
+CMP069,PRJ014,Summit Omnichannel Rollout - Influencer,Influencer,active,2023-05-19,,679000,528600
+CMP070,PRJ014,Summit Omnichannel Rollout - Search,Search,active,2023-05-28,,498000,465500
+CMP071,PRJ014,Summit Omnichannel Rollout - Influencer,Influencer,paused,2023-06-02,2023-09-06,651000,444200
+CMP072,PRJ014,Summit Omnichannel Rollout - Influencer,Influencer,completed,2023-05-11,2023-06-26,354000,433800
+CMP073,PRJ015,Lumen Platform Migration - Content Marketing,Content Marketing,completed,2025-07-21,2025-09-02,145000,187100
+CMP074,PRJ015,Lumen Platform Migration - Out-of-Home,Out-of-Home,completed,2025-10-15,2026-03-15,94000,57800
+CMP075,PRJ015,Lumen Platform Migration - Social Media,Social Media,completed,2025-10-20,2026-01-27,197000,222400
+CMP076,PRJ015,Lumen Platform Migration - Content Marketing,Content Marketing,completed,2025-09-06,2025-12-31,96000,136200
+CMP077,PRJ015,Lumen Platform Migration - Search,Search,completed,2025-11-02,2026-04-23,643000,1290400
+CMP078,PRJ015,Lumen Platform Migration - TV,TV,completed,2025-10-21,2025-12-16,37000,32400
+CMP079,PRJ015,Lumen Platform Migration - Display,Display,completed,2025-09-02,2025-10-21,134000,93800
+CMP080,PRJ015,Lumen Platform Migration - Search,Search,completed,2025-08-06,2025-12-03,172000,184600
+CMP081,PRJ016,Lumen Omnichannel Rollout - Content Marketing,Content Marketing,active,2025-09-17,,186000,95500
+CMP082,PRJ016,Lumen Omnichannel Rollout - Email,Email,completed,2025-10-01,2025-11-29,650000,1790100
+CMP083,PRJ016,Lumen Omnichannel Rollout - Display,Display,active,2025-06-20,,323000,102700
+CMP084,PRJ017,Lumen Brand Refresh - Influencer,Influencer,completed,2025-06-22,2025-09-18,793000,849300
+CMP085,PRJ017,Lumen Brand Refresh - Email,Email,active,2025-06-09,,788000,1003800
+CMP086,PRJ017,Lumen Brand Refresh - TV,TV,completed,2025-04-04,2025-09-06,717000,902800
+CMP087,PRJ017,Lumen Brand Refresh - TV,TV,active,2025-03-14,,507000,290400
+CMP088,PRJ017,Lumen Brand Refresh - Email,Email,completed,2025-05-14,2025-09-04,320000,586600
+CMP089,PRJ017,Lumen Brand Refresh - Email,Email,active,2025-05-05,,288000,389400
+CMP090,PRJ017,Lumen Brand Refresh - Email,Email,completed,2025-06-25,2025-11-27,664000,1244900
+CMP091,PRJ018,Orchid Audience Insights - Out-of-Home,Out-of-Home,active,2021-07-09,,444000,218500
+CMP092,PRJ018,Orchid Audience Insights - Influencer,Influencer,active,2021-07-20,,779000,434600
+CMP093,PRJ018,Orchid Audience Insights - Content Marketing,Content Marketing,active,2021-07-26,,495000,327900
+CMP094,PRJ018,Orchid Audience Insights - Display,Display,active,2021-08-02,,259000,243600
+CMP095,PRJ018,Orchid Audience Insights - Out-of-Home,Out-of-Home,active,2021-09-08,,135000,59700
+CMP096,PRJ018,Orchid Audience Insights - Video,Video,completed,2021-08-01,2021-10-15,67000,68700
+CMP097,PRJ018,Orchid Audience Insights - Influencer,Influencer,active,2021-09-21,,586000,562800
+CMP098,PRJ018,Orchid Audience Insights - Search,Search,active,2021-08-07,,521000,536200
+CMP099,PRJ019,Orchid Loyalty Program - TV,TV,planned,2022-06-09,,81000,0
+CMP100,PRJ019,Orchid Loyalty Program - Search,Search,planned,2022-07-29,,714000,0
+CMP101,PRJ019,Orchid Loyalty Program - Email,Email,planned,2022-04-11,,209000,0
+CMP102,PRJ019,Orchid Loyalty Program - Out-of-Home,Out-of-Home,planned,2022-06-19,,450000,0
+CMP103,PRJ019,Orchid Loyalty Program - Out-of-Home,Out-of-Home,planned,2022-04-21,,113000,0
+CMP104,PRJ020,Pinnacle Platform Migration - TV,TV,completed,2021-12-11,2022-05-17,648000,684100
+CMP105,PRJ020,Pinnacle Platform Migration - Search,Search,completed,2021-09-24,2022-03-03,51000,127200
+CMP106,PRJ020,Pinnacle Platform Migration - Email,Email,completed,2021-12-20,2022-05-25,33000,50000
+CMP107,PRJ020,Pinnacle Platform Migration - Social Media,Social Media,completed,2021-12-28,2022-05-15,679000,1499400
+CMP108,PRJ020,Pinnacle Platform Migration - Email,Email,completed,2021-11-07,2022-02-11,668000,1402400
+CMP109,PRJ020,Pinnacle Platform Migration - Out-of-Home,Out-of-Home,completed,2021-09-20,2021-11-02,562000,682200
+CMP110,PRJ020,Pinnacle Platform Migration - Email,Email,completed,2021-12-20,2022-03-28,310000,592500
+CMP111,PRJ021,Pinnacle Seasonal Push - Out-of-Home,Out-of-Home,active,2024-08-24,,306000,100000
+CMP112,PRJ021,Pinnacle Seasonal Push - Display,Display,active,2024-07-13,,139000,62400
+CMP113,PRJ021,Pinnacle Seasonal Push - Video,Video,completed,2024-08-28,2024-11-21,116000,212800
+CMP114,PRJ021,Pinnacle Seasonal Push - Video,Video,active,2024-08-23,,334000,281100
+CMP115,PRJ021,Pinnacle Seasonal Push - Email,Email,completed,2024-07-28,2025-01-21,86000,133500
+CMP116,PRJ021,Pinnacle Seasonal Push - Display,Display,active,2024-05-30,,247000,197200
+CMP117,PRJ022,Bluewave Customer Retention - Email,Email,completed,2024-12-31,2025-02-21,194000,391400
+CMP118,PRJ022,Bluewave Customer Retention - Display,Display,completed,2024-11-24,2025-05-17,144000,153200
+CMP119,PRJ022,Bluewave Customer Retention - Out-of-Home,Out-of-Home,completed,2024-12-19,2025-01-25,115000,166300
+CMP120,PRJ022,Bluewave Customer Retention - Email,Email,completed,2025-02-05,2025-06-10,689000,1289000
+CMP121,PRJ022,Bluewave Customer Retention - Email,Email,completed,2025-01-03,2025-04-18,79000,151400
+CMP122,PRJ022,Bluewave Customer Retention - Influencer,Influencer,completed,2025-01-04,2025-06-28,357000,500200
+CMP123,PRJ022,Bluewave Customer Retention - Out-of-Home,Out-of-Home,completed,2025-01-03,2025-05-16,122000,103800
+CMP124,PRJ023,Bluewave Market Launch - Email,Email,planned,2023-08-09,,471000,0
+CMP125,PRJ023,Bluewave Market Launch - Video,Video,planned,2023-04-21,,350000,0
+CMP126,PRJ023,Bluewave Market Launch - Content Marketing,Content Marketing,planned,2023-07-26,,662000,0
+CMP127,PRJ023,Bluewave Market Launch - Influencer,Influencer,planned,2023-08-06,,398000,0
+CMP128,PRJ023,Bluewave Market Launch - Search,Search,planned,2023-06-18,,49000,0
+CMP129,PRJ024,Bluewave Platform Migration - Social Media,Social Media,completed,2023-07-08,2023-09-05,318000,744700
+CMP130,PRJ024,Bluewave Platform Migration - Social Media,Social Media,completed,2023-08-10,2023-11-08,237000,262400
+CMP131,PRJ024,Bluewave Platform Migration - Content Marketing,Content Marketing,completed,2023-05-05,2023-08-09,469000,909800
+CMP132,PRJ024,Bluewave Platform Migration - Search,Search,completed,2023-07-30,2023-10-18,601000,1662100
+CMP133,PRJ024,Bluewave Platform Migration - TV,TV,completed,2023-08-23,2023-10-10,784000,1022900
+CMP134,PRJ025,Cedarfield Audience Insights - Influencer,Influencer,paused,2025-07-17,2025-09-03,88000,51800
+CMP135,PRJ025,Cedarfield Audience Insights - Content Marketing,Content Marketing,paused,2025-08-21,2025-11-26,767000,379900
+CMP136,PRJ025,Cedarfield Audience Insights - Social Media,Social Media,paused,2025-08-29,2025-11-30,392000,495500
+CMP137,PRJ025,Cedarfield Audience Insights - Social Media,Social Media,completed,2025-08-29,2025-12-11,72000,142300
+CMP138,PRJ025,Cedarfield Audience Insights - Search,Search,completed,2025-10-31,2026-01-11,678000,2126800
+CMP139,PRJ025,Cedarfield Audience Insights - Social Media,Social Media,completed,2025-10-03,2025-11-17,597000,923000
+CMP140,PRJ025,Cedarfield Audience Insights - Content Marketing,Content Marketing,completed,2025-10-25,2026-02-08,282000,368800
+CMP141,PRJ025,Cedarfield Audience Insights - Out-of-Home,Out-of-Home,active,2025-10-06,,677000,620800
+CMP142,PRJ026,Cedarfield Brand Refresh - Content Marketing,Content Marketing,completed,2025-06-07,2025-11-18,121000,183400
+CMP143,PRJ026,Cedarfield Brand Refresh - Video,Video,completed,2025-05-19,2025-10-14,168000,233600
+CMP144,PRJ026,Cedarfield Brand Refresh - TV,TV,completed,2025-05-27,2025-11-22,32000,34400
+CMP145,PRJ026,Cedarfield Brand Refresh - TV,TV,completed,2025-07-17,2025-11-20,67000,79200
+CMP146,PRJ026,Cedarfield Brand Refresh - TV,TV,completed,2025-08-10,2025-12-29,391000,619000
+CMP147,PRJ026,Cedarfield Brand Refresh - Email,Email,completed,2025-05-08,2025-10-21,364000,851400
+CMP148,PRJ026,Cedarfield Brand Refresh - Influencer,Influencer,completed,2025-06-20,2025-11-04,100000,179300
+CMP149,PRJ027,Quantix Market Launch - Search,Search,completed,2023-10-25,2024-03-05,696000,1020700
+CMP150,PRJ027,Quantix Market Launch - Content Marketing,Content Marketing,completed,2023-12-21,2024-04-21,539000,559900
+CMP151,PRJ027,Quantix Market Launch - Video,Video,completed,2023-11-03,2024-03-10,185000,325200
+CMP152,PRJ027,Quantix Market Launch - TV,TV,completed,2023-09-26,2024-01-12,710000,1006700
+CMP153,PRJ027,Quantix Market Launch - Display,Display,completed,2023-11-09,2023-12-29,98000,179000
+CMP154,PRJ028,Quantix Brand Refresh - Search,Search,completed,2022-05-23,2022-10-17,536000,1135700
+CMP155,PRJ028,Quantix Brand Refresh - Influencer,Influencer,completed,2022-07-13,2023-01-01,224000,334300
+CMP156,PRJ028,Quantix Brand Refresh - Influencer,Influencer,completed,2022-06-29,2022-08-16,705000,1067500
+CMP157,PRJ028,Quantix Brand Refresh - Video,Video,completed,2022-07-28,2022-11-04,797000,828500
+CMP158,PRJ029,Quantix Brand Refresh - Social Media,Social Media,completed,2024-04-29,2024-08-01,262000,297800
+CMP159,PRJ029,Quantix Brand Refresh - Influencer,Influencer,completed,2024-03-31,2024-06-27,664000,667400
+CMP160,PRJ029,Quantix Brand Refresh - Video,Video,completed,2024-05-03,2024-09-02,218000,467300
+CMP161,PRJ029,Quantix Brand Refresh - Influencer,Influencer,completed,2024-05-09,2024-09-30,136000,267900
+CMP162,PRJ029,Quantix Brand Refresh - Content Marketing,Content Marketing,active,2024-02-20,,421000,326800
+CMP163,PRJ029,Quantix Brand Refresh - Influencer,Influencer,active,2024-02-27,,439000,673500
+CMP164,PRJ030,Meridian Platform Migration - Email,Email,completed,2023-11-19,2024-03-14,544000,993800
+CMP165,PRJ030,Meridian Platform Migration - Content Marketing,Content Marketing,active,2023-09-30,,600000,671500
+CMP166,PRJ030,Meridian Platform Migration - Out-of-Home,Out-of-Home,active,2023-11-11,,581000,354200
+CMP167,PRJ031,Meridian Loyalty Program - Influencer,Influencer,planned,2021-05-01,,719000,0
+CMP168,PRJ031,Meridian Loyalty Program - TV,TV,planned,2021-05-30,,699000,0
+CMP169,PRJ031,Meridian Loyalty Program - Influencer,Influencer,planned,2021-04-17,,470000,0
+CMP170,PRJ031,Meridian Loyalty Program - Video,Video,planned,2021-06-22,,692000,0
+CMP171,PRJ031,Meridian Loyalty Program - Influencer,Influencer,planned,2021-04-23,,532000,0
+CMP172,PRJ032,Alto Market Launch - TV,TV,active,2025-09-10,,375000,181000
+CMP173,PRJ032,Alto Market Launch - TV,TV,active,2025-09-17,,497000,510600
+CMP174,PRJ032,Alto Market Launch - Influencer,Influencer,active,2025-11-04,,684000,251500
+CMP175,PRJ032,Alto Market Launch - Social Media,Social Media,active,2025-08-08,,484000,320200
+CMP176,PRJ032,Alto Market Launch - Content Marketing,Content Marketing,active,2025-07-27,,53000,62300
+CMP177,PRJ032,Alto Market Launch - Content Marketing,Content Marketing,active,2025-09-20,,748000,313600
+CMP178,PRJ033,Alto Loyalty Program - Email,Email,active,2023-10-31,,661000,744300
+CMP179,PRJ033,Alto Loyalty Program - Out-of-Home,Out-of-Home,active,2023-08-13,,314000,213300
+CMP180,PRJ033,Alto Loyalty Program - Social Media,Social Media,completed,2023-09-30,2024-03-09,360000,647900
+CMP181,PRJ033,Alto Loyalty Program - Influencer,Influencer,active,2023-11-08,,444000,305800
+CMP182,PRJ033,Alto Loyalty Program - Out-of-Home,Out-of-Home,active,2023-08-09,,225000,162900
+CMP183,PRJ033,Alto Loyalty Program - Email,Email,completed,2023-09-29,2024-02-28,597000,1181500
+CMP184,PRJ034,Alto Customer Retention - Out-of-Home,Out-of-Home,active,2023-06-26,,304000,219100
+CMP185,PRJ034,Alto Customer Retention - Influencer,Influencer,active,2023-03-28,,312000,490700
+CMP186,PRJ034,Alto Customer Retention - Display,Display,paused,2023-06-22,2023-09-14,148000,94300
+CMP187,PRJ034,Alto Customer Retention - TV,TV,paused,2023-03-20,2023-07-02,237000,283200
+CMP188,PRJ035,Northgate Customer Retention - Video,Video,completed,2024-01-14,2024-05-06,326000,595900
+CMP189,PRJ035,Northgate Customer Retention - Influencer,Influencer,completed,2024-01-26,2024-06-24,434000,360700
+CMP190,PRJ035,Northgate Customer Retention - Email,Email,completed,2024-04-02,2024-06-09,401000,580900
+CMP191,PRJ035,Northgate Customer Retention - Video,Video,completed,2024-01-23,2024-06-02,686000,828900
+CMP192,PRJ035,Northgate Customer Retention - Social Media,Social Media,completed,2024-04-19,2024-08-26,102000,116100
+CMP193,PRJ035,Northgate Customer Retention - Content Marketing,Content Marketing,completed,2024-02-04,2024-06-04,587000,1114900
+CMP194,PRJ036,Silverleaf Brand Refresh - Search,Search,active,2020-09-03,,206000,261300
+CMP195,PRJ036,Silverleaf Brand Refresh - TV,TV,active,2020-11-07,,437000,205600
+CMP196,PRJ036,Silverleaf Brand Refresh - Social Media,Social Media,completed,2020-08-31,2020-10-04,681000,1440700
+CMP197,PRJ036,Silverleaf Brand Refresh - Search,Search,active,2020-12-08,,495000,388800
+CMP198,PRJ036,Silverleaf Brand Refresh - Content Marketing,Content Marketing,completed,2020-11-22,2021-02-03,491000,540500
+CMP199,PRJ036,Silverleaf Brand Refresh - Video,Video,completed,2020-12-22,2021-03-21,567000,488800
+CMP200,PRJ036,Silverleaf Brand Refresh - Email,Email,active,2020-10-07,,176000,142200
+CMP201,PRJ036,Silverleaf Brand Refresh - TV,TV,active,2020-10-28,,199000,114800
+CMP202,PRJ037,Everstone Loyalty Program - Search,Search,completed,2025-11-02,2025-12-31,747000,1770600
+CMP203,PRJ037,Everstone Loyalty Program - Email,Email,completed,2025-12-21,2026-05-12,170000,336500
+CMP204,PRJ037,Everstone Loyalty Program - Display,Display,completed,2025-10-18,2026-04-09,365000,511500
+CMP205,PRJ037,Everstone Loyalty Program - Video,Video,completed,2025-11-11,2026-02-17,317000,342100
+CMP206,PRJ037,Everstone Loyalty Program - Content Marketing,Content Marketing,completed,2025-11-24,2026-05-17,104000,121000
+CMP207,PRJ038,Everstone Customer Retention - Content Marketing,Content Marketing,completed,2024-04-01,2024-06-18,671000,1084700
+CMP208,PRJ038,Everstone Customer Retention - Email,Email,completed,2024-05-04,2024-10-19,646000,955700
+CMP209,PRJ038,Everstone Customer Retention - Search,Search,completed,2024-02-04,2024-06-17,797000,957400
+CMP210,PRJ038,Everstone Customer Retention - Display,Display,completed,2024-03-22,2024-08-12,744000,632500
+CMP211,PRJ038,Everstone Customer Retention - Display,Display,completed,2024-02-26,2024-05-02,489000,696400
+CMP212,PRJ038,Everstone Customer Retention - Influencer,Influencer,completed,2024-01-11,2024-04-30,555000,657300
+CMP213,PRJ038,Everstone Customer Retention - Influencer,Influencer,completed,2024-02-21,2024-04-20,75000,123300
+CMP214,PRJ038,Everstone Customer Retention - TV,TV,completed,2024-04-19,2024-09-17,248000,233900
+CMP215,PRJ039,Kitebird Omnichannel Rollout - Content Marketing,Content Marketing,completed,2024-04-25,2024-10-14,270000,619700
+CMP216,PRJ039,Kitebird Omnichannel Rollout - Email,Email,completed,2024-04-11,2024-08-02,380000,1309900
+CMP217,PRJ039,Kitebird Omnichannel Rollout - Out-of-Home,Out-of-Home,completed,2024-05-14,2024-10-11,57000,54300
+CMP218,PRJ039,Kitebird Omnichannel Rollout - TV,TV,completed,2024-04-23,2024-06-04,28000,39800
+CMP219,PRJ040,Kitebird Market Launch - Out-of-Home,Out-of-Home,active,2023-11-24,,510000,375700
+CMP220,PRJ040,Kitebird Market Launch - Out-of-Home,Out-of-Home,paused,2023-11-24,2024-05-13,329000,219900
+CMP221,PRJ040,Kitebird Market Launch - Social Media,Social Media,active,2023-12-29,,68000,66300
+CMP222,PRJ040,Kitebird Market Launch - Video,Video,completed,2023-10-23,2024-02-15,739000,1734300
+CMP223,PRJ041,Kitebird Market Launch - Content Marketing,Content Marketing,completed,2025-10-02,2026-01-26,177000,321600
+CMP224,PRJ041,Kitebird Market Launch - Out-of-Home,Out-of-Home,completed,2025-11-05,2026-01-13,797000,1377800
+CMP225,PRJ041,Kitebird Market Launch - Search,Search,completed,2025-12-08,2026-01-29,401000,987700
+CMP226,PRJ042,Arcadia Audience Insights - Content Marketing,Content Marketing,completed,2024-10-10,2025-04-05,586000,1197700
+CMP227,PRJ042,Arcadia Audience Insights - TV,TV,completed,2024-10-15,2024-12-24,250000,337100
+CMP228,PRJ042,Arcadia Audience Insights - Search,Search,completed,2024-09-01,2024-10-10,489000,1166900
+CMP229,PRJ042,Arcadia Audience Insights - Display,Display,completed,2024-08-29,2024-12-24,110000,150000
+CMP230,PRJ042,Arcadia Audience Insights - Influencer,Influencer,completed,2024-07-18,2024-11-26,69000,109200
+CMP231,PRJ042,Arcadia Audience Insights - Out-of-Home,Out-of-Home,completed,2024-08-10,2024-11-16,424000,657000
+CMP232,PRJ042,Arcadia Audience Insights - Out-of-Home,Out-of-Home,completed,2024-08-02,2025-01-06,556000,606800
+CMP233,PRJ043,Arcadia Audience Insights - Social Media,Social Media,completed,2024-09-03,2025-01-21,509000,1056400
+CMP234,PRJ043,Arcadia Audience Insights - Display,Display,completed,2024-06-29,2024-11-05,323000,375300
+CMP235,PRJ043,Arcadia Audience Insights - Influencer,Influencer,active,2024-06-28,,757000,536600
+CMP236,PRJ043,Arcadia Audience Insights - Out-of-Home,Out-of-Home,active,2024-08-02,,370000,231500
+CMP237,PRJ043,Arcadia Audience Insights - Out-of-Home,Out-of-Home,completed,2024-07-02,2024-09-18,519000,579600
+CMP238,PRJ043,Arcadia Audience Insights - Display,Display,paused,2024-07-24,2024-10-10,463000,273500
+CMP239,PRJ043,Arcadia Audience Insights - Video,Video,active,2024-08-15,,289000,175300
+CMP240,PRJ044,Arcadia Product Launch - Display,Display,completed,2024-09-13,2025-02-27,123000,125400
+CMP241,PRJ044,Arcadia Product Launch - Search,Search,completed,2024-08-23,2024-09-23,354000,884900
+CMP242,PRJ044,Arcadia Product Launch - Video,Video,completed,2024-07-29,2024-12-01,624000,760200
+CMP243,PRJ044,Arcadia Product Launch - Social Media,Social Media,completed,2024-10-08,2025-03-16,455000,800000
+CMP244,PRJ045,Ironbridge Omnichannel Rollout - TV,TV,completed,2024-06-23,2024-10-04,762000,629400
+CMP245,PRJ045,Ironbridge Omnichannel Rollout - Display,Display,completed,2024-06-21,2024-08-11,697000,742000
+CMP246,PRJ045,Ironbridge Omnichannel Rollout - Influencer,Influencer,completed,2024-05-02,2024-06-23,523000,771400
+CMP247,PRJ045,Ironbridge Omnichannel Rollout - Out-of-Home,Out-of-Home,completed,2024-04-08,2024-08-11,739000,607900
+CMP248,PRJ045,Ironbridge Omnichannel Rollout - Content Marketing,Content Marketing,completed,2024-06-13,2024-10-30,781000,913900
+CMP249,PRJ045,Ironbridge Omnichannel Rollout - Out-of-Home,Out-of-Home,completed,2024-06-23,2024-11-27,345000,226800
+CMP250,PRJ046,Solace Seasonal Push - Search,Search,completed,2021-08-09,2021-09-29,74000,99500
+CMP251,PRJ046,Solace Seasonal Push - Email,Email,completed,2021-05-30,2021-08-15,428000,955700
+CMP252,PRJ046,Solace Seasonal Push - Out-of-Home,Out-of-Home,completed,2021-06-03,2021-10-25,238000,265100
+CMP253,PRJ046,Solace Seasonal Push - Influencer,Influencer,completed,2021-06-28,2021-11-28,468000,388000
+CMP254,PRJ046,Solace Seasonal Push - Influencer,Influencer,completed,2021-07-04,2021-12-04,642000,979600
+CMP255,PRJ046,Solace Seasonal Push - Social Media,Social Media,completed,2021-05-15,2021-10-31,470000,758000
+CMP256,PRJ047,Solace Market Launch - TV,TV,active,2025-08-17,,726000,513700
+CMP257,PRJ047,Solace Market Launch - Out-of-Home,Out-of-Home,completed,2025-08-16,2026-01-12,614000,505500
+CMP258,PRJ047,Solace Market Launch - Influencer,Influencer,active,2025-06-05,,189000,79200
+CMP259,PRJ048,Tidewater Awareness Drive - Video,Video,planned,2024-03-24,,696000,0
+CMP260,PRJ048,Tidewater Awareness Drive - TV,TV,planned,2024-01-28,,188000,0
+CMP261,PRJ048,Tidewater Awareness Drive - Search,Search,planned,2024-01-03,,338000,0
+CMP262,PRJ048,Tidewater Awareness Drive - Video,Video,planned,2023-12-08,,332000,0
+CMP263,PRJ048,Tidewater Awareness Drive - Social Media,Social Media,planned,2024-01-30,,617000,0
+CMP264,PRJ048,Tidewater Awareness Drive - Display,Display,planned,2024-04-01,,581000,0
+CMP265,PRJ048,Tidewater Awareness Drive - Content Marketing,Content Marketing,planned,2024-03-04,,136000,0
+CMP266,PRJ049,Tidewater Brand Refresh - TV,TV,completed,2023-08-18,2023-10-09,491000,799400
+CMP267,PRJ049,Tidewater Brand Refresh - Out-of-Home,Out-of-Home,completed,2023-07-02,2023-10-04,373000,644900
+CMP268,PRJ049,Tidewater Brand Refresh - Out-of-Home,Out-of-Home,completed,2023-10-11,2023-12-07,747000,867100

@@ -1,3 +1,50 @@
 project_id,company_name,client_id,project_name,description,project_type,status,start_date,end_date,budget
 PRJ001,Publicis Groupe,CLI001,Retail Brand Relaunch,Full-funnel brand relaunch campaign for Acme Retail Inc.,Brand Strategy,active,2023-04-01,2024-03-31,850000
 PRJ002,Publicis Groupe,CLI002,Digital Transformation Rollout,Digital marketing transformation initiative for Nova Financial Group.,Digital Transformation,planned,2024-01-15,,620000
+PRJ003,Publicis Groupe,CLI003,Harborline Market Launch,E-commerce Growth engagement for Harborline Retail (Retail): market launch.,E-commerce Growth,active,2024-12-31,,2310000
+PRJ004,Publicis Groupe,CLI004,Crestview Customer Retention,Digital Transformation engagement for Crestview Bank (Finance): customer retention.,Digital Transformation,completed,2022-10-22,2023-02-20,560000
+PRJ005,Publicis Groupe,CLI004,Crestview Seasonal Push,Digital Transformation engagement for Crestview Bank (Finance): seasonal push.,Digital Transformation,completed,2025-03-08,2026-05-23,1890000
+PRJ006,Publicis Groupe,CLI004,Crestview Market Launch,Digital Transformation engagement for Crestview Bank (Finance): market launch.,Digital Transformation,planned,2022-07-23,,2190000
+PRJ007,Publicis Groupe,CLI005,Novagen Market Launch,Media Buying engagement for Novagen Pharmaceuticals (Healthcare): market launch.,Media Buying,completed,2019-12-31,2020-07-14,2010000
+PRJ008,Publicis Groupe,CLI005,Novagen Market Launch,Healthcare Communications engagement for Novagen Pharmaceuticals (Healthcare): market launch.,Healthcare Communications,active,2025-03-15,,700000
+PRJ009,Publicis Groupe,CLI006,Velora Product Launch,Brand Strategy engagement for Velora Motors (Automotive): product launch.,Brand Strategy,planned,2023-11-10,,2000000
+PRJ010,Publicis Groupe,CLI007,Brightpath Product Launch,Brand Strategy engagement for Brightpath Telecom (Telecommunications): product launch.,Brand Strategy,completed,2024-05-30,2024-11-16,350000
+PRJ011,Publicis Groupe,CLI007,Brightpath Loyalty Program,E-commerce Growth engagement for Brightpath Telecom (Telecommunications): loyalty program.,E-commerce Growth,active,2024-04-12,,2440000
+PRJ012,Publicis Groupe,CLI008,Summit Customer Retention,Data & Analytics engagement for Summit Outdoor Co. (Retail): customer retention.,Data & Analytics,completed,2021-11-29,2022-06-23,200000
+PRJ013,Publicis Groupe,CLI008,Summit Platform Migration,Media Buying engagement for Summit Outdoor Co. (Retail): platform migration.,Media Buying,active,2024-09-12,,1970000
+PRJ014,Publicis Groupe,CLI008,Summit Omnichannel Rollout,Digital Transformation engagement for Summit Outdoor Co. (Retail): omnichannel rollout.,Digital Transformation,on_hold,2023-05-07,2023-10-12,1870000
+PRJ015,Publicis Groupe,CLI009,Lumen Platform Migration,Digital Transformation engagement for Lumen Energy (Energy): platform migration.,Digital Transformation,completed,2025-07-15,2026-06-18,2730000
+PRJ016,Publicis Groupe,CLI009,Lumen Omnichannel Rollout,Content Production engagement for Lumen Energy (Energy): omnichannel rollout.,Content Production,active,2025-06-18,,1910000
+PRJ017,Publicis Groupe,CLI009,Lumen Brand Refresh,Content Production engagement for Lumen Energy (Energy): brand refresh.,Content Production,active,2025-03-09,,2080000
+PRJ018,Publicis Groupe,CLI010,Orchid Audience Insights,E-commerce Growth engagement for Orchid Cosmetics (Consumer Goods): audience insights.,E-commerce Growth,active,2021-06-04,,2630000
+PRJ019,Publicis Groupe,CLI010,Orchid Loyalty Program,Healthcare Communications engagement for Orchid Cosmetics (Consumer Goods): loyalty program.,Healthcare Communications,planned,2022-04-07,,1260000
+PRJ020,Publicis Groupe,CLI011,Pinnacle Platform Migration,Digital Transformation engagement for Pinnacle Insurance (Finance): platform migration.,Digital Transformation,completed,2021-09-02,2022-04-11,2670000
+PRJ021,Publicis Groupe,CLI011,Pinnacle Seasonal Push,CRM & Loyalty engagement for Pinnacle Insurance (Finance): seasonal push.,CRM & Loyalty,on_hold,2024-05-14,2025-08-03,660000
+PRJ022,Publicis Groupe,CLI012,Bluewave Customer Retention,CRM & Loyalty engagement for Bluewave Airlines (Travel): customer retention.,CRM & Loyalty,completed,2024-11-02,2025-10-24,2700000
+PRJ023,Publicis Groupe,CLI012,Bluewave Market Launch,E-commerce Growth engagement for Bluewave Airlines (Travel): market launch.,E-commerce Growth,planned,2023-04-21,,2050000
+PRJ024,Publicis Groupe,CLI012,Bluewave Platform Migration,CRM & Loyalty engagement for Bluewave Airlines (Travel): platform migration.,CRM & Loyalty,completed,2023-04-30,2024-09-20,1640000
+PRJ025,Publicis Groupe,CLI013,Cedarfield Audience Insights,CRM & Loyalty engagement for Cedarfield Foods (Consumer Goods): audience insights.,CRM & Loyalty,active,2025-07-16,,1880000
+PRJ026,Publicis Groupe,CLI013,Cedarfield Brand Refresh,Healthcare Communications engagement for Cedarfield Foods (Consumer Goods): brand refresh.,Healthcare Communications,completed,2025-04-15,2026-08-11,1380000
+PRJ027,Publicis Groupe,CLI014,Quantix Market Launch,Brand Strategy engagement for Quantix Software (Technology): market launch.,Brand Strategy,completed,2023-09-11,2024-07-23,1410000
+PRJ028,Publicis Groupe,CLI014,Quantix Brand Refresh,Content Production engagement for Quantix Software (Technology): brand refresh.,Content Production,completed,2022-04-18,2022-09-24,1110000
+PRJ029,Publicis Groupe,CLI014,Quantix Brand Refresh,Media Buying engagement for Quantix Software (Technology): brand refresh.,Media Buying,on_hold,2024-02-06,2025-04-17,2410000
+PRJ030,Publicis Groupe,CLI015,Meridian Platform Migration,Digital Transformation engagement for Meridian Hotels (Travel): platform migration.,Digital Transformation,active,2023-09-10,,380000
+PRJ031,Publicis Groupe,CLI015,Meridian Loyalty Program,Content Production engagement for Meridian Hotels (Travel): loyalty program.,Content Production,planned,2021-04-16,,640000
+PRJ032,Publicis Groupe,CLI016,Alto Market Launch,Digital Transformation engagement for Alto Beverages (Consumer Goods): market launch.,Digital Transformation,active,2025-07-22,,1780000
+PRJ033,Publicis Groupe,CLI016,Alto Loyalty Program,Brand Strategy engagement for Alto Beverages (Consumer Goods): loyalty program.,Brand Strategy,on_hold,2023-07-29,2024-09-08,250000
+PRJ034,Publicis Groupe,CLI016,Alto Customer Retention,Content Production engagement for Alto Beverages (Consumer Goods): customer retention.,Content Production,active,2023-03-08,,2000000
+PRJ035,Publicis Groupe,CLI017,Northgate Customer Retention,Brand Strategy engagement for Northgate Logistics (Logistics): customer retention.,Brand Strategy,completed,2024-01-05,2025-03-27,2400000
+PRJ036,Publicis Groupe,CLI018,Silverleaf Brand Refresh,E-commerce Growth engagement for Silverleaf Health (Healthcare): brand refresh.,E-commerce Growth,active,2020-08-25,,1880000
+PRJ037,Publicis Groupe,CLI019,Everstone Loyalty Program,Healthcare Communications engagement for Everstone Realty (Real Estate): loyalty program.,Healthcare Communications,completed,2025-09-09,2027-02-09,550000
+PRJ038,Publicis Groupe,CLI019,Everstone Customer Retention,Media Buying engagement for Everstone Realty (Real Estate): customer retention.,Media Buying,completed,2024-01-11,2025-05-24,2090000
+PRJ039,Publicis Groupe,CLI020,Kitebird Omnichannel Rollout,Media Buying engagement for Kitebird Toys (Retail): omnichannel rollout.,Media Buying,completed,2024-02-11,2025-07-25,1390000
+PRJ040,Publicis Groupe,CLI020,Kitebird Market Launch,Brand Strategy engagement for Kitebird Toys (Retail): market launch.,Brand Strategy,active,2023-10-02,,1660000
+PRJ041,Publicis Groupe,CLI020,Kitebird Market Launch,E-commerce Growth engagement for Kitebird Toys (Retail): market launch.,E-commerce Growth,on_hold,2025-08-13,2026-06-16,2570000
+PRJ042,Publicis Groupe,CLI021,Arcadia Audience Insights,Digital Transformation engagement for Arcadia Streaming (Media): audience insights.,Digital Transformation,completed,2024-07-03,2025-04-23,1220000
+PRJ043,Publicis Groupe,CLI021,Arcadia Audience Insights,Digital Transformation engagement for Arcadia Streaming (Media): audience insights.,Digital Transformation,active,2024-06-05,,460000
+PRJ044,Publicis Groupe,CLI021,Arcadia Product Launch,Data & Analytics engagement for Arcadia Streaming (Media): product launch.,Data & Analytics,completed,2024-07-15,2025-12-18,730000
+PRJ045,Publicis Groupe,CLI022,Ironbridge Omnichannel Rollout,Media Buying engagement for Ironbridge Industrial (Manufacturing): omnichannel rollout.,Media Buying,completed,2024-03-19,2024-09-16,1790000
+PRJ046,Publicis Groupe,CLI023,Solace Seasonal Push,Healthcare Communications engagement for Solace Wellness (Healthcare): seasonal push.,Healthcare Communications,completed,2021-04-11,2021-11-08,1660000
+PRJ047,Publicis Groupe,CLI023,Solace Market Launch,Healthcare Communications engagement for Solace Wellness (Healthcare): market launch.,Healthcare Communications,active,2025-04-21,,2760000
+PRJ048,Publicis Groupe,CLI024,Tidewater Awareness Drive,Brand Strategy engagement for Tidewater Apparel (Retail): awareness drive.,Brand Strategy,planned,2023-12-07,,1310000
+PRJ049,Publicis Groupe,CLI024,Tidewater Brand Refresh,Healthcare Communications engagement for Tidewater Apparel (Retail): brand refresh.,Healthcare Communications,completed,2023-06-27,2024-06-13,1800000

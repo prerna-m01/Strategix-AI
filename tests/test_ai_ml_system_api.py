@@ -3,6 +3,7 @@ and error handling. The database dependency is overridden with the
 isolated SQLite fixture, so the real JWT auth path is exercised without
 touching the shared development database."""
 
+import csv
 from datetime import date
 
 import pytest
@@ -14,6 +15,7 @@ from backend.app.auth.hashing import hash_password
 from backend.app.auth.jwt import create_access_token
 from backend.app.config.settings import settings
 from backend.app.database.session import get_db
+from backend.app.etl.config import CAMPAIGN_RAW_FILE
 from backend.app.main import app
 from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.campaign import Campaign
@@ -295,7 +297,9 @@ def test_system_status_reports_counts_duplicates_and_etl_blocker(api, headers, s
     assert "departments" in body["etl"]["message"]
     assert body["demo_row_counts"]["campaigns"] == 0
     # Every source file is still validated and counted.
-    assert body["etl"]["source_record_counts"]["campaigns"] == 2
+    with open(CAMPAIGN_RAW_FILE, encoding="utf-8", newline="") as source:
+        expected_campaigns = sum(1 for _ in csv.DictReader(source))
+    assert body["etl"]["source_record_counts"]["campaigns"] == expected_campaigns
     names = {feature["name"]: feature for feature in body["features"]}
     assert names["LLM provider"]["available"] is False
     assert names["Revenue prediction model"]["available"] is False

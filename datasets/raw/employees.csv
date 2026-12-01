@@ -4,3 +4,153 @@ EMP002,Ananya Gupta,ananya.gupta@example.com,Finance,Financial Analyst,Mumbai,Fu
 EMP003,Rohan Mehta,rohan.mehta@example.com,Operations,Operations Manager,Bangalore,Full-Time,2021-08-05,1650000
 EMP004,Meera Kapoor,meera.kapoor@example.com,Marketing,Campaign Strategist,Delhi,Full-Time,2024-02-10,1100000
 EMP005,Arjun Verma,arjun.verma@example.com,Finance,Finance Manager,Paris,Full-Time,2020-06-20,2100000
+EMP006,Liam Rossi,liam.rossi.emp006@example.com,Finance,Accountant,Sao Paulo,Part-Time,2016-02-25,70000
+EMP007,Freya Andersen,freya.andersen.emp007@example.com,Operations,Project Coordinator,Bangalore,Full-Time,2023-03-12,106000
+EMP008,Nadia Bauer,nadia.bauer.emp008@example.com,Epsilon,CRM Specialist,Paris,Full-Time,2016-03-29,74000
+EMP009,Asha Novak,asha.novak.emp009@example.com,Epsilon,Data Scientist,Sao Paulo,Full-Time,2018-07-11,69000
+EMP010,Hannah Iyer,hannah.iyer.emp010@example.com,Publicis Media,Performance Analyst,Singapore,Contract,2020-10-04,97000
+EMP011,Sofia Ortiz,sofia.ortiz.emp011@example.com,Publicis Communications,Creative Director,Mumbai,Full-Time,2018-03-24,200000
+EMP012,Chloe Patel,chloe.patel.emp012@example.com,Epsilon,Data Scientist,Dubai,Full-Time,2020-03-03,83000
+EMP013,Sofia Larsen,sofia.larsen.emp013@example.com,Operations,Project Coordinator,London,Full-Time,2024-01-01,104000
+EMP014,Marco Andersen,marco.andersen.emp014@example.com,Marketing,Campaign Strategist,Mumbai,Full-Time,2019-09-17,92000
+EMP015,Kenji Bauer,kenji.bauer.emp015@example.com,Finance,Accountant,Paris,Full-Time,2023-08-03,63000
+EMP016,Asha Okafor,asha.okafor.emp016@example.com,Finance,Accountant,London,Full-Time,2019-10-25,86000
+EMP017,Chloe Bauer,chloe.bauer.emp017@example.com,Publicis Sapient,Software Engineer,Sao Paulo,Full-Time,2022-07-24,86000
+EMP018,Zara Dubois,zara.dubois.emp018@example.com,Publicis Health,Account Director,Sao Paulo,Contract,2021-02-23,206000
+EMP019,Zara Bauer,zara.bauer.emp019@example.com,Publicis Sapient,Solutions Architect,Chicago,Full-Time,2018-01-06,121000
+EMP020,Noah Haddad,noah.haddad.emp020@example.com,Epsilon,Marketing Technologist,Berlin,Contract,2017-12-01,100000
+EMP021,Kwame Nguyen,kwame.nguyen.emp021@example.com,Finance,Finance Manager,Singapore,Full-Time,2025-03-05,92000
+EMP022,Asha Fischer,asha.fischer.emp022@example.com,Publicis Communications,Account Manager,London,Full-Time,2023-01-13,141000
+EMP023,Priya Iyer,priya.iyer.emp023@example.com,Epsilon,CRM Specialist,Singapore,Full-Time,2020-05-16,59000
+EMP024,Ines Iyer,ines.iyer.emp024@example.com,Marketing,Campaign Strategist,London,Full-Time,2024-08-09,82000
+EMP025,Chloe Nguyen,chloe.nguyen.emp025@example.com,Publicis Communications,Creative Director,Paris,Full-Time,2021-02-16,151000
+EMP026,Ethan Tanaka,ethan.tanaka.emp026@example.com,Publicis Sapient,Software Engineer,Bangalore,Full-Time,2021-02-16,73000
+EMP027,Tariq Lindqvist,tariq.lindqvist.emp027@example.com,Publicis Media,Media Buyer,Paris,Full-Time,2021-07-16,93000
+EMP028,Nadia Bauer,nadia.bauer.emp028@example.com,Epsilon,CRM Specialist,Sydney,Full-Time,2025-09-30,94000
+EMP029,Freya Walsh,freya.walsh.emp029@example.com,Finance,Finance Manager,London,Full-Time,2016-10-17,99000
+EMP030,Hugo Reyes,hugo.reyes.emp030@example.com,Epsilon,Marketing Technologist,Singapore,Full-Time,2020-10-31,108000
+EMP031,Aisha Larsen,aisha.larsen.emp031@example.com,Publicis Communications,Creative Director,Singapore,Part-Time,2015-07-30,185000
+EMP032,Ines Mensah,ines.mensah.emp032@example.com,Publicis Communications,Creative Director,Mumbai,Full-Time,2022-08-28,180000
+EMP033,Yuki Rossi,yuki.rossi.emp033@example.com,Publicis Health,Account Director,Sydney,Full-Time,2024-01-11,162000
+EMP034,Chloe Reyes,chloe.reyes.emp034@example.com,Finance,Financial Analyst,Singapore,Full-Time,2020-02-23,94000
+EMP035,Lucas Schmidt,lucas.schmidt.emp035@example.com,Publicis Sapient,Data Engineer,Singapore,Full-Time,2022-04-05,66000
+EMP036,Noah Patel,noah.patel.emp036@example.com,Operations,Operations Manager,Sydney,Part-Time,2022-03-09,102000
+EMP037,Kwame Walsh,kwame.walsh.emp037@example.com,Publicis Communications,Copywriter,Sao Paulo,Full-Time,2023-10-23,89000
+EMP038,Freya Haddad,freya.haddad.emp038@example.com,Publicis Communications,Copywriter,Singapore,Full-Time,2020-12-23,82000
+EMP039,Marco Silva,marco.silva.emp039@example.com,Publicis Sapient,Product Manager,New York,Full-Time,2017-12-15,120000
+EMP040,Kwame Lindqvist,kwame.lindqvist.emp040@example.com,Publicis Health,Regulatory Specialist,Sydney,Full-Time,2020-10-28,87000
+EMP041,Yuki Novak,yuki.novak.emp041@example.com,Finance,Accountant,Toronto,Full-Time,2024-07-04,69000
+EMP042,Lucas Martin,lucas.martin.emp042@example.com,Publicis Sapient,Solutions Architect,Sao Paulo,Full-Time,2021-02-10,171000
+EMP043,Asha Schmidt,asha.schmidt.emp043@example.com,Publicis Communications,Creative Director,Berlin,Full-Time,2018-12-11,214000
+EMP044,Tariq Reyes,tariq.reyes.emp044@example.com,Operations,Operations Manager,London,Full-Time,2018-02-22,126000
+EMP045,Nadia Reyes,nadia.reyes.emp045@example.com,Publicis Media,Media Director,Toronto,Full-Time,2022-07-08,213000
+EMP046,Chloe Novak,chloe.novak.emp046@example.com,Publicis Health,Medical Writer,Singapore,Full-Time,2022-09-04,59000
+EMP047,Nadia Mensah,nadia.mensah.emp047@example.com,Publicis Communications,Creative Director,Mumbai,Full-Time,2021-08-05,148000
+EMP048,Omar Rossi,omar.rossi.emp048@example.com,Publicis Communications,Art Director,Toronto,Full-Time,2019-08-14,174000
+EMP049,Diego Martin,diego.martin.emp049@example.com,Publicis Media,Media Planner,Chicago,Full-Time,2016-05-18,61000
+EMP050,Tariq Dubois,tariq.dubois.emp050@example.com,Publicis Media,Performance Analyst,Sydney,Full-Time,2022-05-05,102000
+EMP051,Ethan Okafor,ethan.okafor.emp051@example.com,Publicis Sapient,Product Manager,Bangalore,Full-Time,2020-03-10,118000
+EMP052,Tariq Novak,tariq.novak.emp052@example.com,Publicis Media,Media Director,Sao Paulo,Contract,2017-10-27,191000
+EMP053,Omar Mensah,omar.mensah.emp053@example.com,Publicis Media,Programmatic Specialist,Paris,Full-Time,2018-09-15,74000
+EMP054,Felix Lindqvist,felix.lindqvist.emp054@example.com,Publicis Health,Regulatory Specialist,Singapore,Full-Time,2025-02-15,56000
+EMP055,Jonas Rossi,jonas.rossi.emp055@example.com,Publicis Media,Media Director,Paris,Full-Time,2016-04-06,161000
+EMP056,Ethan Novak,ethan.novak.emp056@example.com,Publicis Health,Medical Writer,New York,Full-Time,2021-09-11,97000
+EMP057,Ines Fischer,ines.fischer.emp057@example.com,Publicis Communications,Account Manager,Bangalore,Full-Time,2019-08-29,115000
+EMP058,Hannah Moreau,hannah.moreau.emp058@example.com,Publicis Health,Healthcare Strategist,New York,Full-Time,2015-04-27,98000
+EMP059,Zara Dubois,zara.dubois.emp059@example.com,Operations,Project Coordinator,Toronto,Full-Time,2017-07-23,57000
+EMP060,Amelia Iyer,amelia.iyer.emp060@example.com,Operations,Project Coordinator,Singapore,Full-Time,2018-07-13,64000
+EMP061,Ines Reyes,ines.reyes.emp061@example.com,Publicis Sapient,UX Designer,Mumbai,Full-Time,2024-09-17,109000
+EMP062,Priya Iyer,priya.iyer.emp062@example.com,Publicis Communications,Brand Strategist,Dubai,Full-Time,2022-05-18,56000
+EMP063,Ines Moreau,ines.moreau.emp063@example.com,Marketing,Marketing Manager,Chicago,Full-Time,2024-09-01,100000
+EMP064,Kenji Ortiz,kenji.ortiz.emp064@example.com,Publicis Sapient,Product Manager,Chicago,Full-Time,2018-02-03,113000
+EMP065,Marco Tanaka,marco.tanaka.emp065@example.com,Publicis Media,Performance Analyst,Sydney,Full-Time,2021-02-25,108000
+EMP066,Kwame Schmidt,kwame.schmidt.emp066@example.com,Epsilon,CRM Specialist,New York,Full-Time,2016-09-21,87000
+EMP067,Freya Martin,freya.martin.emp067@example.com,Publicis Media,Media Director,Dubai,Full-Time,2015-06-03,163000
+EMP068,Sofia Fischer,sofia.fischer.emp068@example.com,Publicis Media,Media Director,Dubai,Full-Time,2023-01-06,153000
+EMP069,Freya Martin,freya.martin.emp069@example.com,Operations,Operations Manager,Dubai,Full-Time,2021-06-03,93000
+EMP070,Hannah Larsen,hannah.larsen.emp070@example.com,Operations,Resource Planner,Sao Paulo,Full-Time,2020-09-14,62000
+EMP071,Sofia Haddad,sofia.haddad.emp071@example.com,Publicis Sapient,Product Manager,Mumbai,Full-Time,2015-06-20,138000
+EMP072,Leila Schmidt,leila.schmidt.emp072@example.com,Publicis Media,Media Buyer,Toronto,Full-Time,2018-03-15,78000
+EMP073,Chloe Larsen,chloe.larsen.emp073@example.com,Publicis Media,Media Planner,Bangalore,Full-Time,2025-07-14,83000
+EMP074,Ravi Lindqvist,ravi.lindqvist.emp074@example.com,Operations,Operations Manager,Dubai,Full-Time,2017-01-05,111000
+EMP075,Jonas Haddad,jonas.haddad.emp075@example.com,Publicis Communications,Creative Director,London,Full-Time,2024-11-22,140000
+EMP076,Asha Mensah,asha.mensah.emp076@example.com,Publicis Sapient,Product Manager,Toronto,Full-Time,2016-09-23,129000
+EMP077,Ethan Moreau,ethan.moreau.emp077@example.com,Epsilon,Data Scientist,Berlin,Full-Time,2024-10-19,110000
+EMP078,Felix Silva,felix.silva.emp078@example.com,Publicis Sapient,Product Manager,Bangalore,Full-Time,2016-04-26,113000
+EMP079,Kwame Bauer,kwame.bauer.emp079@example.com,Publicis Health,Healthcare Strategist,Berlin,Full-Time,2020-02-11,93000
+EMP080,Ravi Silva,ravi.silva.emp080@example.com,Publicis Sapient,Software Engineer,Sydney,Full-Time,2017-12-22,104000
+EMP081,Tariq Moreau,tariq.moreau.emp081@example.com,Publicis Communications,Art Director,Singapore,Full-Time,2018-09-20,182000
+EMP082,Kenji Ortiz,kenji.ortiz.emp082@example.com,Marketing,Campaign Strategist,Berlin,Full-Time,2024-01-16,85000
+EMP083,Lucas Walsh,lucas.walsh.emp083@example.com,Publicis Media,Performance Analyst,Singapore,Full-Time,2021-08-13,80000
+EMP084,Aisha Haddad,aisha.haddad.emp084@example.com,Epsilon,CRM Specialist,Singapore,Full-Time,2024-05-15,63000
+EMP085,Elena Iyer,elena.iyer.emp085@example.com,Epsilon,Analytics Manager,New York,Full-Time,2018-01-03,105000
+EMP086,Elena Haddad,elena.haddad.emp086@example.com,Operations,Operations Manager,Toronto,Full-Time,2020-02-20,131000
+EMP087,Hannah Larsen,hannah.larsen.emp087@example.com,Publicis Communications,Brand Strategist,Dubai,Full-Time,2019-08-05,77000
+EMP088,Liam Schmidt,liam.schmidt.emp088@example.com,Marketing,Content Specialist,Sao Paulo,Contract,2022-06-27,105000
+EMP089,Jonas Khan,jonas.khan.emp089@example.com,Publicis Media,Programmatic Specialist,Berlin,Full-Time,2015-09-03,81000
+EMP090,Felix Kowalski,felix.kowalski.emp090@example.com,Publicis Communications,Art Director,Mumbai,Full-Time,2016-06-18,184000
+EMP091,Leila Patel,leila.patel.emp091@example.com,Publicis Health,Account Director,Sydney,Full-Time,2015-06-03,169000
+EMP092,Ines Novak,ines.novak.emp092@example.com,Publicis Health,Regulatory Specialist,Paris,Full-Time,2023-11-13,85000
+EMP093,Priya Iyer,priya.iyer.emp093@example.com,Publicis Media,Media Planner,Mumbai,Full-Time,2021-01-16,105000
+EMP094,Amelia Novak,amelia.novak.emp094@example.com,Epsilon,Analytics Manager,Chicago,Contract,2017-04-25,130000
+EMP095,Tariq Kowalski,tariq.kowalski.emp095@example.com,Epsilon,Data Scientist,Bangalore,Full-Time,2020-11-07,100000
+EMP096,Leila Dubois,leila.dubois.emp096@example.com,Epsilon,Data Scientist,Paris,Full-Time,2019-09-15,58000
+EMP097,Mateo Dubois,mateo.dubois.emp097@example.com,Finance,Financial Analyst,Sydney,Full-Time,2018-10-29,78000
+EMP098,Ravi Rossi,ravi.rossi.emp098@example.com,Marketing,Campaign Strategist,Sydney,Part-Time,2024-05-29,71000
+EMP099,Noah Patel,noah.patel.emp099@example.com,Marketing,Marketing Manager,Paris,Full-Time,2019-02-08,107000
+EMP100,Asha Lindqvist,asha.lindqvist.emp100@example.com,Epsilon,CRM Specialist,Berlin,Full-Time,2024-06-11,103000
+EMP101,Hannah Fischer,hannah.fischer.emp101@example.com,Publicis Media,Media Director,Paris,Full-Time,2024-09-04,148000
+EMP102,Felix Ortiz,felix.ortiz.emp102@example.com,Finance,Accountant,Mumbai,Full-Time,2018-05-08,87000
+EMP103,Ethan Silva,ethan.silva.emp103@example.com,Finance,Accountant,Bangalore,Full-Time,2018-07-26,98000
+EMP104,Elena Mensah,elena.mensah.emp104@example.com,Publicis Communications,Creative Director,Mumbai,Part-Time,2016-12-15,174000
+EMP105,Marco Khan,marco.khan.emp105@example.com,Finance,Finance Manager,Sao Paulo,Full-Time,2021-10-31,104000
+EMP106,Amelia Nguyen,amelia.nguyen.emp106@example.com,Publicis Sapient,UX Designer,Singapore,Full-Time,2020-11-26,63000
+EMP107,Priya Tanaka,priya.tanaka.emp107@example.com,Publicis Health,Account Director,New York,Full-Time,2024-06-05,183000
+EMP108,Ravi Patel,ravi.patel.emp108@example.com,Publicis Sapient,Data Engineer,Bangalore,Full-Time,2017-02-13,65000
+EMP109,Ethan Dubois,ethan.dubois.emp109@example.com,Epsilon,CRM Specialist,New York,Full-Time,2023-12-18,98000
+EMP110,Leila Okafor,leila.okafor.emp110@example.com,Publicis Media,Performance Analyst,Toronto,Contract,2017-01-03,64000
+EMP111,Mei Dubois,mei.dubois.emp111@example.com,Publicis Media,Media Buyer,Sydney,Full-Time,2022-10-09,59000
+EMP112,Nadia Kowalski,nadia.kowalski.emp112@example.com,Epsilon,Marketing Technologist,Sao Paulo,Full-Time,2025-03-26,91000
+EMP113,Amelia Fischer,amelia.fischer.emp113@example.com,Publicis Sapient,Data Engineer,Berlin,Part-Time,2016-01-12,86000
+EMP114,Tariq Ortiz,tariq.ortiz.emp114@example.com,Publicis Health,Healthcare Strategist,Berlin,Full-Time,2020-09-12,58000
+EMP115,Kwame Martin,kwame.martin.emp115@example.com,Publicis Media,Media Planner,Berlin,Full-Time,2022-11-26,101000
+EMP116,Asha Iyer,asha.iyer.emp116@example.com,Publicis Communications,Creative Director,New York,Full-Time,2024-09-29,152000
+EMP117,Diego Schmidt,diego.schmidt.emp117@example.com,Publicis Health,Healthcare Strategist,New York,Full-Time,2022-06-03,87000
+EMP118,Aisha Mensah,aisha.mensah.emp118@example.com,Publicis Communications,Brand Strategist,Singapore,Full-Time,2020-02-25,79000
+EMP119,Zara Tanaka,zara.tanaka.emp119@example.com,Epsilon,Marketing Technologist,Mumbai,Full-Time,2016-01-11,69000
+EMP120,Felix Tanaka,felix.tanaka.emp120@example.com,Publicis Health,Medical Writer,Berlin,Full-Time,2021-12-23,100000
+EMP121,Mateo Novak,mateo.novak.emp121@example.com,Publicis Communications,Copywriter,Sao Paulo,Full-Time,2025-02-01,83000
+EMP122,Amelia Dubois,amelia.dubois.emp122@example.com,Epsilon,Analytics Manager,Toronto,Full-Time,2019-06-20,91000
+EMP123,Kwame Khan,kwame.khan.emp123@example.com,Epsilon,Analytics Manager,Berlin,Full-Time,2016-07-19,97000
+EMP124,Hugo Haddad,hugo.haddad.emp124@example.com,Operations,Operations Manager,Berlin,Full-Time,2021-10-28,131000
+EMP125,Leila Okafor,leila.okafor.emp125@example.com,Operations,Project Coordinator,Toronto,Contract,2015-11-19,85000
+EMP126,Yuki Mensah,yuki.mensah.emp126@example.com,Operations,Resource Planner,Mumbai,Contract,2024-02-15,73000
+EMP127,Omar Okafor,omar.okafor.emp127@example.com,Publicis Sapient,Data Engineer,Paris,Full-Time,2025-05-06,85000
+EMP128,Leila Novak,leila.novak.emp128@example.com,Publicis Sapient,Data Engineer,Sydney,Full-Time,2021-01-24,56000
+EMP129,Chloe Rossi,chloe.rossi.emp129@example.com,Epsilon,Data Scientist,London,Full-Time,2016-11-19,90000
+EMP130,Marco Iyer,marco.iyer.emp130@example.com,Publicis Communications,Creative Director,Dubai,Contract,2023-06-10,219000
+EMP131,Priya Novak,priya.novak.emp131@example.com,Publicis Communications,Copywriter,Toronto,Contract,2017-09-18,76000
+EMP132,Zara Nguyen,zara.nguyen.emp132@example.com,Publicis Sapient,Solutions Architect,Chicago,Full-Time,2024-07-07,140000
+EMP133,Diego Okafor,diego.okafor.emp133@example.com,Marketing,Marketing Manager,Bangalore,Full-Time,2017-02-11,140000
+EMP134,Liam Reyes,liam.reyes.emp134@example.com,Marketing,Content Specialist,Singapore,Full-Time,2015-03-08,88000
+EMP135,Aisha Larsen,aisha.larsen.emp135@example.com,Publicis Media,Media Director,Sydney,Full-Time,2018-04-21,172000
+EMP136,Marco Khan,marco.khan.emp136@example.com,Publicis Communications,Art Director,Singapore,Part-Time,2021-07-05,143000
+EMP137,Ravi Andersen,ravi.andersen.emp137@example.com,Finance,Financial Analyst,Mumbai,Full-Time,2019-02-18,108000
+EMP138,Aisha Reyes,aisha.reyes.emp138@example.com,Publicis Sapient,Data Engineer,New York,Full-Time,2024-01-22,62000
+EMP139,Hugo Novak,hugo.novak.emp139@example.com,Publicis Health,Account Director,Paris,Full-Time,2015-07-29,174000
+EMP140,Nadia Kowalski,nadia.kowalski.emp140@example.com,Finance,Finance Manager,Berlin,Full-Time,2016-11-17,150000
+EMP141,Noah Tanaka,noah.tanaka.emp141@example.com,Operations,Operations Manager,Sydney,Full-Time,2015-05-26,113000
+EMP142,Freya Walsh,freya.walsh.emp142@example.com,Epsilon,Data Scientist,Chicago,Full-Time,2020-05-26,58000
+EMP143,Omar Silva,omar.silva.emp143@example.com,Publicis Communications,Creative Director,Toronto,Full-Time,2018-03-21,146000
+EMP144,Kwame Iyer,kwame.iyer.emp144@example.com,Publicis Sapient,Data Engineer,New York,Full-Time,2020-10-17,93000
+EMP145,Jonas Moreau,jonas.moreau.emp145@example.com,Marketing,Marketing Manager,Mumbai,Full-Time,2021-01-07,116000
+EMP146,Yuki Silva,yuki.silva.emp146@example.com,Publicis Sapient,Software Engineer,Paris,Full-Time,2021-03-26,61000
+EMP147,Yuki Schmidt,yuki.schmidt.emp147@example.com,Publicis Communications,Copywriter,Chicago,Full-Time,2017-03-27,88000
+EMP148,Nadia Rossi,nadia.rossi.emp148@example.com,Publicis Sapient,Product Manager,Sao Paulo,Full-Time,2020-04-01,96000
+EMP149,Amelia Mensah,amelia.mensah.emp149@example.com,Publicis Sapient,UX Designer,Bangalore,Part-Time,2023-09-26,71000
+EMP150,Asha Bauer,asha.bauer.emp150@example.com,Epsilon,Analytics Manager,New York,Full-Time,2016-04-17,99000
+EMP151,Amelia Larsen,amelia.larsen.emp151@example.com,Publicis Sapient,Solutions Architect,Sao Paulo,Full-Time,2021-05-10,142000
+EMP152,Priya Mensah,priya.mensah.emp152@example.com,Publicis Sapient,Data Engineer,Paris,Full-Time,2017-09-01,63000
+EMP153,Hannah Moreau,hannah.moreau.emp153@example.com,Epsilon,CRM Specialist,Toronto,Full-Time,2015-02-12,57000
+EMP154,Elena Ortiz,elena.ortiz.emp154@example.com,Publicis Communications,Account Manager,Bangalore,Full-Time,2022-06-14,121000
+EMP155,Nadia Kowalski,nadia.kowalski.emp155@example.com,Finance,Accountant,Sydney,Full-Time,2016-06-04,55000

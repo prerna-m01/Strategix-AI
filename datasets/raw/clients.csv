@@ -1,3 +1,25 @@
 client_id,company_name,client_name,industry,contact_person,email,location,contract_start_date,contract_end_date,annual_contract_value,status
 CLI001,Publicis Groupe,Acme Retail Inc.,Retail,Jordan Lee,jordan.lee@example.com,New York,2023-03-01,2025-03-01,2500000,active
 CLI002,Publicis Groupe,Nova Financial Group,Finance,Sam Patel,sam.patel@example.com,London,2022-07-15,,1800000,active
+CLI003,Publicis Groupe,Harborline Retail,Retail,Morgan Hughes,morgan.hughes@example.com,Toronto,2022-06-09,,570000,active
+CLI004,Publicis Groupe,Crestview Bank,Finance,Morgan Hughes,morgan.hughes@example.com,Sao Paulo,2021-06-28,,5650000,active
+CLI005,Publicis Groupe,Novagen Pharmaceuticals,Healthcare,Jamie Chen,jamie.chen@example.com,Chicago,2019-01-11,,3120000,active
+CLI006,Publicis Groupe,Velora Motors,Automotive,Jordan Foster,jordan.foster@example.com,Sydney,2021-06-27,,4120000,active
+CLI007,Publicis Groupe,Brightpath Telecom,Telecommunications,Casey Foster,casey.foster@example.com,Sydney,2023-01-30,,5620000,active
+CLI008,Publicis Groupe,Summit Outdoor Co.,Retail,Riley Diaz,riley.diaz@example.com,London,2021-04-20,,5540000,active
+CLI009,Publicis Groupe,Lumen Energy,Energy,Drew Foster,drew.foster@example.com,Dubai,2022-01-27,2024-04-07,3780000,inactive
+CLI010,Publicis Groupe,Orchid Cosmetics,Consumer Goods,Sam Gupta,sam.gupta@example.com,New York,2020-04-05,,1250000,active
+CLI011,Publicis Groupe,Pinnacle Insurance,Finance,Rowan Gupta,rowan.gupta@example.com,Sao Paulo,2020-04-15,,4900000,active
+CLI012,Publicis Groupe,Bluewave Airlines,Travel,Quinn Foster,quinn.foster@example.com,Mumbai,2021-03-19,,4910000,active
+CLI013,Publicis Groupe,Cedarfield Foods,Consumer Goods,Casey Gupta,casey.gupta@example.com,Sydney,2024-06-11,,2430000,active
+CLI014,Publicis Groupe,Quantix Software,Technology,Alex Murphy,alex.murphy@example.com,Bangalore,2019-12-26,,2040000,active
+CLI015,Publicis Groupe,Meridian Hotels,Travel,Sam Kim,sam.kim@example.com,New York,2020-09-07,2024-02-05,4130000,inactive
+CLI016,Publicis Groupe,Alto Beverages,Consumer Goods,Sam Brooks,sam.brooks@example.com,Bangalore,2021-02-07,,2980000,active
+CLI017,Publicis Groupe,Northgate Logistics,Logistics,Riley Jensen,riley.jensen@example.com,Toronto,2023-02-20,,3870000,active
+CLI018,Publicis Groupe,Silverleaf Health,Healthcare,Sam Jensen,sam.jensen@example.com,Mumbai,2020-04-07,,2800000,active
+CLI019,Publicis Groupe,Everstone Realty,Real Estate,Rowan Jensen,rowan.jensen@example.com,Berlin,2023-06-29,,3340000,active
+CLI020,Publicis Groupe,Kitebird Toys,Retail,Taylor Brooks,taylor.brooks@example.com,Singapore,2023-03-19,,4810000,active
+CLI021,Publicis Groupe,Arcadia Streaming,Media,Riley Evans,riley.evans@example.com,Mumbai,2021-05-29,,5300000,active
+CLI022,Publicis Groupe,Ironbridge Industrial,Manufacturing,Drew Brooks,drew.brooks@example.com,London,2021-02-12,,2380000,active
+CLI023,Publicis Groupe,Solace Wellness,Healthcare,Avery Diaz,avery.diaz@example.com,Singapore,2020-03-16,2023-05-31,4700000,inactive
+CLI024,Publicis Groupe,Tidewater Apparel,Retail,Quinn Chen,quinn.chen@example.com,London,2020-01-24,,1380000,active

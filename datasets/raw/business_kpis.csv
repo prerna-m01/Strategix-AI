@@ -2,3 +2,92 @@ metric_name,metric_value,unit,year,department_name,company_name
 Revenue,125000000,USD,2024,Publicis Communications,Publicis Groupe
 Client Retention Rate,92.5,%,2024,Publicis Media,Publicis Groupe
 Headcount,1450,count,2024,Epsilon,Publicis Groupe
+Headcount,1898,count,2022,Publicis Communications,Publicis Groupe
+Revenue,113000000,USD,2022,Publicis Communications,Publicis Groupe
+Operating Margin,13.3,%,2022,Publicis Communications,Publicis Groupe
+Client Retention Rate,88.3,%,2022,Publicis Communications,Publicis Groupe
+Headcount,1936,count,2023,Publicis Communications,Publicis Groupe
+Revenue,115200000,USD,2023,Publicis Communications,Publicis Groupe
+Operating Margin,17.7,%,2023,Publicis Communications,Publicis Groupe
+Client Retention Rate,85.3,%,2023,Publicis Communications,Publicis Groupe
+Headcount,2093,count,2024,Publicis Communications,Publicis Groupe
+Operating Margin,18.5,%,2024,Publicis Communications,Publicis Groupe
+Client Retention Rate,89.0,%,2024,Publicis Communications,Publicis Groupe
+Headcount,2257,count,2025,Publicis Communications,Publicis Groupe
+Revenue,134300000,USD,2025,Publicis Communications,Publicis Groupe
+Operating Margin,19.3,%,2025,Publicis Communications,Publicis Groupe
+Client Retention Rate,87.3,%,2025,Publicis Communications,Publicis Groupe
+Headcount,2321,count,2022,Publicis Media,Publicis Groupe
+Revenue,142800000,USD,2022,Publicis Media,Publicis Groupe
+Operating Margin,17.7,%,2022,Publicis Media,Publicis Groupe
+Client Retention Rate,93.3,%,2022,Publicis Media,Publicis Groupe
+Headcount,2451,count,2023,Publicis Media,Publicis Groupe
+Revenue,150800000,USD,2023,Publicis Media,Publicis Groupe
+Operating Margin,19.4,%,2023,Publicis Media,Publicis Groupe
+Client Retention Rate,92.9,%,2023,Publicis Media,Publicis Groupe
+Headcount,2664,count,2024,Publicis Media,Publicis Groupe
+Revenue,163900000,USD,2024,Publicis Media,Publicis Groupe
+Operating Margin,14.6,%,2024,Publicis Media,Publicis Groupe
+Headcount,2670,count,2025,Publicis Media,Publicis Groupe
+Revenue,164300000,USD,2025,Publicis Media,Publicis Groupe
+Operating Margin,21.8,%,2025,Publicis Media,Publicis Groupe
+Client Retention Rate,87.8,%,2025,Publicis Media,Publicis Groupe
+Headcount,2736,count,2022,Publicis Sapient,Publicis Groupe
+Revenue,119700000,USD,2022,Publicis Sapient,Publicis Groupe
+Operating Margin,14.6,%,2022,Publicis Sapient,Publicis Groupe
+Client Retention Rate,86.6,%,2022,Publicis Sapient,Publicis Groupe
+Headcount,2977,count,2023,Publicis Sapient,Publicis Groupe
+Revenue,130200000,USD,2023,Publicis Sapient,Publicis Groupe
+Operating Margin,21.1,%,2023,Publicis Sapient,Publicis Groupe
+Client Retention Rate,90.3,%,2023,Publicis Sapient,Publicis Groupe
+Headcount,3185,count,2024,Publicis Sapient,Publicis Groupe
+Revenue,139400000,USD,2024,Publicis Sapient,Publicis Groupe
+Operating Margin,12.4,%,2024,Publicis Sapient,Publicis Groupe
+Client Retention Rate,86.2,%,2024,Publicis Sapient,Publicis Groupe
+Headcount,3301,count,2025,Publicis Sapient,Publicis Groupe
+Revenue,144400000,USD,2025,Publicis Sapient,Publicis Groupe
+Operating Margin,12.9,%,2025,Publicis Sapient,Publicis Groupe
+Client Retention Rate,88.9,%,2025,Publicis Sapient,Publicis Groupe
+Headcount,806,count,2022,Publicis Health,Publicis Groupe
+Revenue,62700000,USD,2022,Publicis Health,Publicis Groupe
+Operating Margin,16.1,%,2022,Publicis Health,Publicis Groupe
+Client Retention Rate,90.0,%,2022,Publicis Health,Publicis Groupe
+Headcount,851,count,2023,Publicis Health,Publicis Groupe
+Revenue,66200000,USD,2023,Publicis Health,Publicis Groupe
+Operating Margin,19.9,%,2023,Publicis Health,Publicis Groupe
+Client Retention Rate,88.2,%,2023,Publicis Health,Publicis Groupe
+Headcount,923,count,2024,Publicis Health,Publicis Groupe
+Revenue,71800000,USD,2024,Publicis Health,Publicis Groupe
+Operating Margin,13.0,%,2024,Publicis Health,Publicis Groupe
+Client Retention Rate,91.8,%,2024,Publicis Health,Publicis Groupe
+Headcount,941,count,2025,Publicis Health,Publicis Groupe
+Revenue,73200000,USD,2025,Publicis Health,Publicis Groupe
+Operating Margin,13.8,%,2025,Publicis Health,Publicis Groupe
+Client Retention Rate,94.0,%,2025,Publicis Health,Publicis Groupe
+Headcount,1258,count,2022,Epsilon,Publicis Groupe
+Revenue,95400000,USD,2022,Epsilon,Publicis Groupe
+Operating Margin,13.1,%,2022,Epsilon,Publicis Groupe
+Client Retention Rate,86.6,%,2022,Epsilon,Publicis Groupe
+Headcount,1349,count,2023,Epsilon,Publicis Groupe
+Revenue,102300000,USD,2023,Epsilon,Publicis Groupe
+Operating Margin,13.9,%,2023,Epsilon,Publicis Groupe
+Client Retention Rate,89.3,%,2023,Epsilon,Publicis Groupe
+Revenue,109700000,USD,2024,Epsilon,Publicis Groupe
+Operating Margin,14.0,%,2024,Epsilon,Publicis Groupe
+Client Retention Rate,84.4,%,2024,Epsilon,Publicis Groupe
+Headcount,1481,count,2025,Epsilon,Publicis Groupe
+Revenue,112300000,USD,2025,Epsilon,Publicis Groupe
+Operating Margin,20.7,%,2025,Epsilon,Publicis Groupe
+Client Retention Rate,90.7,%,2025,Epsilon,Publicis Groupe
+Headcount,108,count,2022,Marketing,Publicis Groupe
+Headcount,116,count,2023,Marketing,Publicis Groupe
+Headcount,122,count,2024,Marketing,Publicis Groupe
+Headcount,129,count,2025,Marketing,Publicis Groupe
+Headcount,74,count,2022,Finance,Publicis Groupe
+Headcount,79,count,2023,Finance,Publicis Groupe
+Headcount,85,count,2024,Finance,Publicis Groupe
+Headcount,89,count,2025,Finance,Publicis Groupe
+Headcount,120,count,2022,Operations,Publicis Groupe
+Headcount,128,count,2023,Operations,Publicis Groupe
+Headcount,140,count,2024,Operations,Publicis Groupe
+Headcount,143,count,2025,Operations,Publicis Groupe

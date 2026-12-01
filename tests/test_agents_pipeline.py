@@ -77,21 +77,16 @@ def test_run_analytics_tool_returns_ok_schema_against_real_db():
         db.close()
 
 
-def test_run_forecast_tool_reports_insufficient_data_on_real_db():
-    """The real database currently has far fewer than MIN_TRAINING_ROWS
-    permanently-loaded campaigns, per test_ml_pipeline.py's own real-db
-    test. The forecast tool must pass that status through unchanged,
-    not paper over it."""
-    db = SessionLocal()
-    try:
-        result = run_forecast_tool(db)
+def test_run_forecast_tool_reports_insufficient_data_on_empty_db(sqlite_db):
+    """With fewer than MIN_TRAINING_ROWS campaigns (here: an isolated,
+    empty database), the forecast tool must pass the insufficient_data
+    status through unchanged, not paper over it."""
+    result = run_forecast_tool(sqlite_db)
 
-        assert isinstance(result, ForecastToolResult)
-        assert result.status == "insufficient_data"
-        assert result.row_count < MIN_TRAINING_ROWS
-        assert result.metrics is None
-    finally:
-        db.close()
+    assert isinstance(result, ForecastToolResult)
+    assert result.status == "insufficient_data"
+    assert result.row_count < MIN_TRAINING_ROWS
+    assert result.metrics is None
 
 
 def test_run_knowledge_tool_returns_answered_schema_for_real_production_query():
@@ -218,14 +213,8 @@ def test_agent_graph_propagates_rag_no_context_as_insufficient_evidence():
 # ---------------------------------------------------------------------------
 
 
-def test_agent_graph_propagates_ml_insufficient_data_as_insufficient_evidence():
-    db = SessionLocal()
-    try:
-        result = run_strategix_agent_query(
-            "Predict the trend for next quarter", db
-        )
-    finally:
-        db.close()
+def test_agent_graph_propagates_ml_insufficient_data_as_insufficient_evidence(sqlite_db):
+    result = run_strategix_agent_query("Predict the trend for next quarter", sqlite_db)
 
     assert result.active_specialists == ["forecast"]
     assert result.forecast["status"] == "insufficient_data"
@@ -361,12 +350,8 @@ def test_run_strategix_agent_query_end_to_end_answered():
     assert result.knowledge["status"] == "answered"
 
 
-def test_run_strategix_agent_query_end_to_end_insufficient_evidence():
-    db = SessionLocal()
-    try:
-        result = run_strategix_agent_query("Predict the trend for next quarter", db)
-    finally:
-        db.close()
+def test_run_strategix_agent_query_end_to_end_insufficient_evidence(sqlite_db):
+    result = run_strategix_agent_query("Predict the trend for next quarter", sqlite_db)
 
     assert result.status == "insufficient_evidence"
     assert result.final_answer is None

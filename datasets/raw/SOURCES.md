@@ -96,3 +96,25 @@ Real department-level revenue, retention, and headcount figures are confidential
 `department_name` + `company_name` reference the department's business identifiers, not database row numbers — the ETL loader resolves this pair to the department's actual primary key via the existing `resolve_department_id` (the same function used by the Employees and Departments ETL).
 
 **Dedup/idempotency key:** the `BusinessKPI` model has no unique constraint at the database level (unlike Employees/Companies/Clients/Projects/Campaigns, which all have an explicit unique natural key), and `BusinessKPIService.create_kpi` does no duplicate-checking either. Since this is a business-rule gap, not something inferable from existing code, the user was asked and chose: `load_business_kpis` treats `(department_id, metric_name, year)` as the natural key at the application level — one metric per department per year. This is an application-level dedup check only; no schema change was made.
+
+## Generated expansion (scripts/generate_synthetic_data.py)
+
+Generated: 2026-12-01 | Seed: 2026 (deterministic: re-running produces identical files)
+
+To give the dashboards, trends and revenue model enough data, `scripts/generate_synthetic_data.py` appends **entirely fictitious** rows after the hand-written ones above, which are kept unchanged:
+
+| File | Original rows | Generated rows | Total |
+|---|---|---|---|
+| employees.csv | 5 (EMP001-005) | 150 (EMP006-155) | 155 |
+| clients.csv | 2 (CLI001-002) | 22 (CLI003-024) | 24 |
+| projects.csv | 2 (PRJ001-002) | 47 (PRJ003-049) | 49 |
+| campaigns.csv | 2 (CMP001-002) | 266 (CMP003-268) | 268 |
+| business_kpis.csv | 3 (2024) | 89 (2022-2025) | 92 |
+
+- **People and clients** are invented names; every email uses the reserved `example.com` domain. Client company names are fictional and not meant to refer to real businesses.
+- **Campaign revenue** is modelled as budget × a per-campaign-type return × a per-industry factor × random noise (0.6-1.4). Planned campaigns have revenue 0; active and paused campaigns show partial results. This gives the revenue model a learnable but synthetic signal.
+- **KPIs** cover 2022-2025: Revenue, Operating Margin, Client Retention Rate and Headcount for the five Solutions Hubs, and Headcount for the three internal departments. 2024 revenue/headcount anchors line up with the hand-written 2024 rows; other years follow a simple growth curve with noise. None of these are real Publicis Groupe figures.
+- **Salaries and amounts** for generated rows use a single notional currency. The five original employees keep their existing values, which are on a different scale (see the Currency issue); the schema still records no currency.
+- **KPI headcount vs employee rows:** the Headcount KPI is a reported figure per department; `employees.csv` is a small sample of named staff, so the two are not expected to match.
+
+Regenerate with `uv run python scripts/generate_synthetic_data.py --write`, then load with `uv run python -m backend.app.etl.orchestrator` (idempotent: only new rows are added).

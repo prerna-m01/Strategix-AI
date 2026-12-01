@@ -444,18 +444,24 @@ def test_evaluate_model_r2_is_none_for_single_test_row():
 # ---------------------------------------------------------------------------
 
 
-def test_run_campaign_revenue_baseline_reports_insufficient_data_on_real_db():
-    """The real database currently has far fewer than MIN_TRAINING_ROWS
-    permanently-loaded campaigns (0, per every prior ETL phase report).
-    This must be reported honestly, not papered over with fake metrics."""
+def test_run_campaign_revenue_baseline_reports_status_honestly_on_real_db():
+    """Whatever the real database holds, the status must match the data:
+    below MIN_TRAINING_ROWS it reports insufficient_data with no metrics
+    (never papered over with fake numbers); at or above it, it trains
+    and reports real held-out metrics. Does not assume how much data the
+    shared development database happens to contain."""
     db = SessionLocal()
 
     try:
         result = run_campaign_revenue_baseline(db)
 
-        assert result.status == "insufficient_data"
-        assert result.metrics is None
-        assert result.row_count < MIN_TRAINING_ROWS
+        if result.row_count < MIN_TRAINING_ROWS:
+            assert result.status == "insufficient_data"
+            assert result.metrics is None
+        else:
+            assert result.status == "trained"
+            assert result.metrics is not None
+            assert result.metrics.n_test > 0
     finally:
         db.close()
 
