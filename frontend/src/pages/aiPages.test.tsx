@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '../context/AuthContext'
 import { ME, mockApi } from '../test/mockApi'
 import { DecisionPage } from './DecisionPage'
@@ -33,10 +33,6 @@ const KNOWLEDGE_BASE_SIZE = {
 }
 
 describe('AI pages', () => {
-  beforeEach(() => {
-    localStorage.setItem('strategix_ai_token', 'test-token')
-  })
-
   afterEach(() => {
     localStorage.clear()
     vi.unstubAllGlobals()

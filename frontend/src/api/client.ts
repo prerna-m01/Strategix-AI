@@ -51,6 +51,9 @@ async function request<T>(
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
+      // The session is an HttpOnly cookie the browser attaches itself;
+      // page scripts never see the token.
+      credentials: 'same-origin',
       signal: controller.signal,
     })
   } catch (error) {
@@ -79,38 +82,31 @@ async function request<T>(
     throw new ApiError(response.status, detail)
   }
 
+  if (response.status === 204) {
+    return undefined as T
+  }
   return response.json() as Promise<T>
 }
 
 export async function apiFetch<T>(
   path: string,
-  token: string | null,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<T> {
-  return request<T>(
-    path,
-    { headers: token ? { Authorization: `Bearer ${token}` } : {} },
-    timeoutMs,
-  )
+  return request<T>(path, {}, timeoutMs)
 }
 
 export async function apiPost<T>(
   path: string,
   data: unknown,
-  token: string | null = null,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<T> {
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-  }
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`
-  }
-
   return request<T>(
     path,
-    { method: 'POST', headers, body: JSON.stringify(data) },
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    },
     timeoutMs,
   )
 }

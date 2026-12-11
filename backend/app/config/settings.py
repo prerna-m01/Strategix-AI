@@ -18,6 +18,12 @@ class Settings(BaseSettings):
 
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    # The browser session lives in an HttpOnly cookie that page scripts
+    # cannot read. Secure (HTTPS-only) must be on in any deployment; it is
+    # off by default only so local http://localhost development works.
+    SESSION_COOKIE_NAME: str = "strategix_session"
+    COOKIE_SECURE: bool = False
+
     DEBUG: bool = True
 
     ENVIRONMENT: str = "development"

@@ -10,9 +10,9 @@ interface QuestionState<T> {
 
 /** Submit-on-demand request state (AI questions, estimate forms). */
 export function useQuestion<T, I = string>(
-  ask: (token: string, input: I) => Promise<T>,
+  ask: (input: I) => Promise<T>,
 ) {
-  const { token, expireSession } = useAuth()
+  const { expireSession } = useAuth()
   const [state, setState] = useState<QuestionState<T>>({
     data: null,
     loading: false,
@@ -22,15 +22,11 @@ export function useQuestion<T, I = string>(
 
   const submit = useCallback(
     async (input: I) => {
-      if (!token) {
-        return
-      }
-
       const requestId = ++latest.current
       setState({ data: null, loading: true, error: null })
 
       try {
-        const data = await ask(token, input)
+        const data = await ask(input)
         if (requestId === latest.current) {
           setState({ data, loading: false, error: null })
         }
@@ -52,7 +48,7 @@ export function useQuestion<T, I = string>(
         })
       }
     },
-    [ask, token, expireSession],
+    [ask, expireSession],
   )
 
   return { ...state, submit }

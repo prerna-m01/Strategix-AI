@@ -13,14 +13,14 @@ export interface ApiDataState<T> {
 
 /**
  * Fetches one authenticated endpoint and exposes loading/error/data
- * state plus a `reload`. A 401 (expired/invalid token) ends the
+ * state plus a `reload`. A 401 (expired or missing session) ends the
  * session so the sign-in page explains what happened, rather than
  * showing a raw error.
  */
 export function useApiData<T>(
-  fetcher: (token: string) => Promise<T>,
+  fetcher: () => Promise<T>,
 ): ApiDataState<T> {
-  const { token, expireSession } = useAuth()
+  const { isAuthenticated, expireSession } = useAuth()
   const [reloadCount, setReloadCount] = useState(0)
   const [state, setState] = useState<Omit<ApiDataState<T>, 'reload'>>({
     data: null,
@@ -32,14 +32,14 @@ export function useApiData<T>(
   const reload = useCallback(() => setReloadCount((count) => count + 1), [])
 
   useEffect(() => {
-    if (!token) {
+    if (!isAuthenticated) {
       return
     }
 
     let cancelled = false
     setState((previous) => ({ ...previous, loading: true, error: null }))
 
-    fetcher(token)
+    fetcher()
       .then((data) => {
         if (!cancelled) {
           setState({ data, loading: false, error: null, lastUpdated: new Date() })
@@ -68,7 +68,7 @@ export function useApiData<T>(
     }
     // `fetcher` is a stable module-level function at every call site.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token, reloadCount])
+  }, [isAuthenticated, reloadCount])
 
   return { ...state, reload }
 }
