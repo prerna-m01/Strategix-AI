@@ -15,7 +15,7 @@ from backend.app.auth.hashing import hash_password
 from backend.app.auth.jwt import create_access_token
 from backend.app.config.settings import settings
 from backend.app.database.session import get_db
-from backend.app.etl.config import CAMPAIGN_RAW_FILE
+from backend.app.etl.config import CAMPAIGN_RAW_FILE, COMPANY_RAW_FILE
 from backend.app.main import app
 from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.campaign import Campaign
@@ -282,8 +282,12 @@ def test_ml_status_reports_real_metrics_when_enough_fixture_rows(api, headers, s
 
 
 def test_system_status_reports_counts_duplicates_and_etl_blocker(api, headers, sqlite_db):
+    # Duplicate the company the source CSVs reference, so the data load
+    # cannot tell which record they mean.
+    with open(COMPANY_RAW_FILE, encoding="utf-8", newline="") as source:
+        company_name = next(csv.DictReader(source))["name"]
     for _ in range(2):
-        sqlite_db.add(Company(name="Publicis Groupe", industry="i", headquarters="h", ceo="c"))
+        sqlite_db.add(Company(name=company_name, industry="i", headquarters="h", ceo="c"))
     sqlite_db.commit()
 
     response = api.get("/api/v1/system/status", headers=headers)
@@ -292,7 +296,7 @@ def test_system_status_reports_counts_duplicates_and_etl_blocker(api, headers, s
     body = response.json()
     assert body["database"] == "connected"
     assert body["table_row_counts"]["companies"] == 2
-    assert body["duplicate_company_names"] == ["Publicis Groupe"]
+    assert body["duplicate_company_names"] == [company_name]
     assert body["etl"]["ready"] is False
     assert "departments" in body["etl"]["message"]
     assert body["demo_row_counts"]["campaigns"] == 0

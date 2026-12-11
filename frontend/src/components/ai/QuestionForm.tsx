@@ -59,7 +59,7 @@ export function QuestionForm({
         onKeyDown={handleKeyDown}
         aria-describedby="question-help"
         aria-invalid={tooLong}
-        className="w-full resize-y rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+        className="w-full resize-y rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"
       />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <p
@@ -73,7 +73,7 @@ export function QuestionForm({
         <button
           type="submit"
           disabled={!trimmed || tooLong || loading}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? 'Working…' : 'Ask'}
         </button>
@@ -93,7 +93,7 @@ export function QuestionForm({
                   setQuestion(example)
                   onSubmit(example)
                 }}
-                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-700 hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50"
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs text-slate-700 hover:border-brand-300 hover:bg-brand-50 disabled:opacity-50"
               >
                 {example}
               </button>

@@ -42,7 +42,7 @@ describe('AI pages', () => {
     vi.unstubAllGlobals()
   })
 
-  it('knowledge assistant shows retrieved passages with their sources', async () => {
+  it('knowledge assistant shows the answer without where it came from', async () => {
     mockApi({
       '/auth/me': ME,
       '/ai/knowledge/query': {
@@ -59,13 +59,11 @@ describe('AI pages', () => {
 
     ask('What is Strategix AI?')
 
-    // Once as the best-matching answer line, once as the source passage.
-    expect(await screen.findAllByText(CITATION.excerpt)).toHaveLength(2)
-    expect(
-      screen.getByRole('list', { name: 'Best-matching lines' }),
-    ).toBeInTheDocument()
-    expect(screen.getByText('Extractive · no LLM')).toBeInTheDocument()
-    expect(screen.getAllByText('README.md').length).toBeGreaterThan(0)
+    // The answer line appears once; its "[README.md]" source prefix and
+    // the source passages are not shown.
+    expect(await screen.findAllByText(CITATION.excerpt)).toHaveLength(1)
+    expect(screen.getByRole('list', { name: 'Answer' })).toBeInTheDocument()
+    expect(screen.queryByText(/README\.md/)).not.toBeInTheDocument()
   })
 
   it('knowledge assistant reports no relevant context instead of an answer', async () => {
@@ -85,10 +83,8 @@ describe('AI pages', () => {
 
     ask('moons of Jupiter')
 
-    expect(
-      await screen.findByText('No relevant documentation found'),
-    ).toBeInTheDocument()
-    expect(screen.queryByText('Retrieved answer')).not.toBeInTheDocument()
+    expect(await screen.findByText('No answer found')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Answer' })).not.toBeInTheDocument()
   })
 
   it('knowledge assistant shows backend errors', async () => {

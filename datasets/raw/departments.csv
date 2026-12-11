@@ -1,9 +1,9 @@
 name,description,company_name
-Publicis Communications,"Official Publicis Groupe Solutions Hub for creative and communications agency networks (e.g. Publicis Worldwide, Saatchi & Saatchi, Leo Burnett, BBH).",Publicis Groupe
-Publicis Media,"Official Publicis Groupe Solutions Hub for media planning, buying, performance, and analytics (e.g. Starcom, Zenith, Spark Foundry).",Publicis Groupe
-Publicis Sapient,"Official Publicis Groupe Solutions Hub for digital business transformation, consulting, design, and engineering.",Publicis Groupe
-Publicis Health,"Official Publicis Groupe Solutions Hub for specialized healthcare and life-sciences communications.",Publicis Groupe
-Epsilon,"Official Publicis Groupe data-driven marketing and technology platform, core to the Groupe's operations.",Publicis Groupe
-Marketing,"Internal case-study department, not an official Publicis Groupe organizational unit. Preserved only for referential integrity with datasets/raw/employees.csv.",Publicis Groupe
-Finance,"Internal case-study department, not an official Publicis Groupe organizational unit. Preserved only for referential integrity with datasets/raw/employees.csv.",Publicis Groupe
-Operations,"Internal case-study department, not an official Publicis Groupe organizational unit. Preserved only for referential integrity with datasets/raw/employees.csv.",Publicis Groupe
+Creative Studio,"Brand strategy, campaigns and creative production.",Corvane Group
+Media & Performance,"Media planning and buying, search and paid social.",Corvane Group
+Data & Analytics,"Customer data, measurement and marketing analytics.",Corvane Group
+Digital Experience,"Websites, apps and e-commerce builds.",Corvane Group
+Health Communications,Marketing for healthcare and life-sciences clients.,Corvane Group
+Finance,"Budgeting, billing and financial reporting.",Corvane Group
+People & Culture,"Hiring, training and employee experience.",Corvane Group
+Operations,"Project delivery, resourcing and IT.",Corvane Group

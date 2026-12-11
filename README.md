@@ -1,8 +1,7 @@
 # 🚀 Strategix AI
 
 > **AI Executive Decision Intelligence Platform**
-> **Case Study #1:** Global Marketing & Communications Enterprise
-> *(Inspired by publicly available information about Publicis Groupe)*
+> **Demo client:** Corvane Group, a fictional marketing & communications agency
 
 🚧 **Project Status: Under Active Development**. See [Status](#-status) and [Running Locally](#️-running-locally).
 
@@ -10,7 +9,7 @@ Strategix AI is an enterprise-focused AI platform being developed to demonstrate
 
 The platform is being built incrementally, beginning with a modular backend and enterprise business data layer before progressing toward analytics, machine learning, AI agents, RAG, dashboards, and deployment.
 
-All business data used in the project is synthetic and intended for educational and portfolio purposes.
+All business data is fictional: Corvane Group, its people, clients and figures are invented for demonstration.
 
 ---
 
@@ -253,12 +252,12 @@ Strategix-AI/
 | Area | Status |
 | --- | --- |
 | Backend foundation, business entities, auth | ✅ Implemented |
-| ETL for all seven case-study datasets | ✅ Implemented (live load currently blocked, see Known limitations) |
+| ETL for all seven datasets | ✅ Implemented |
 | Analytics API (9 endpoints) | ✅ Implemented |
-| Executive dashboard (6 pages) | ✅ Implemented |
+| Client dashboard (one page, branded) | ✅ Implemented |
 | Knowledge assistant (RAG, extractive) | ✅ Implemented |
 | Decision assistant (LangGraph multi-agent) | ✅ Implemented, template synthesis (no LLM) |
-| Campaign revenue model | ⚠️ Pipeline implemented; not trained (insufficient data) |
+| Campaign revenue model | ⚠️ Trains on 729 campaigns; still a mean baseline |
 | LLM provider, deployment | ⏳ Planned |
 
 ---
@@ -317,10 +316,10 @@ edits are needed.
 
 ## 5. Sign in
 
-Sign in with an existing user account from the `users` table. A local
-development account (`dev@strategix.local`) exists in the developer's
-database; its password is shared out of band and is not stored in this
-repository. Tokens expire after `ACCESS_TOKEN_EXPIRE_MINUTES`, after which the app
+Sign in with an existing user account from the `users` table. Local
+test credentials live in your git-ignored `.env`
+(`STRATEGIX_SMOKE_EMAIL` / `STRATEGIX_SMOKE_PASSWORD`); no password is
+stored in this repository. Tokens expire after `ACCESS_TOKEN_EXPIRE_MINUTES`, after which the app
 returns to the sign-in page and says the session expired.
 
 ## 6. Loading data (optional, explicit)
@@ -328,6 +327,9 @@ returns to the sign-in page and says the session expired.
 Nothing is seeded automatically.
 
 ```powershell
+# (Re)generate the Corvane Group dataset in datasets/raw (deterministic)
+uv run python scripts/generate_demo_company.py --write
+
 # Load datasets/raw/*.csv (idempotent; stops with a clear message on a problem)
 uv run python -m backend.app.etl.orchestrator
 
@@ -346,10 +348,15 @@ than the ML minimum, so it never makes the revenue model look trained.
 
 # 🖥️ Using the Application
 
+The menu shows one page, the **Dashboard**: summary cards, campaign
+results by channel, yearly department results and trends, people, and
+clients and projects. The sidebar jumps between those sections. The
+pages below still work at their address but are not in the menu.
+
 | Page | What it does | Data source |
 | --- | --- | --- |
-| Executive Overview | KPI tiles, campaign budget vs. revenue, headcount, project status, latest KPIs | Analytics API |
-| Business Analytics | All workforce, project, client, campaign and KPI breakdowns | Analytics API |
+| Dashboard (`#/`) | Everything above, in plain language, amounts in US dollars | Analytics API |
+| Overview (`#/overview`) | Earlier one-page summary | Analytics API |
 | Knowledge Assistant | Ask about the project documentation; returns cited passages verbatim or says nothing relevant was found | `POST /api/v1/ai/knowledge/query` |
 | Decision Assistant | Routes a question to analytics / forecast / knowledge specialists and shows each step, facts, evidence, predictions and rule-based recommendations | `POST /api/v1/ai/decision/query` |
 | Revenue Prediction | Model status, data requirement progress, real metrics only if trained | `GET /api/v1/ml/campaign-revenue/status` |
@@ -406,21 +413,15 @@ runs only the unauthenticated checks.
 
 # ⚠️ Known Limitations
 
-* **Live ETL is blocked by duplicate companies.** The local database
-  has several pre-existing companies named "Publicis Groupe" (and two
-  named "Google"), so loading `datasets/raw` stops at departments with
-  an "Ambiguous company name" error. The application never merges or
-  deletes rows. Choose which record to keep, and the load will run.
-* **Revenue model not trained.** 0 usable campaign rows exist (30
-  required, 200+ recommended). No metrics or predictions are shown. Even
-  when trained, the model is a mean baseline and no per-campaign
-  prediction endpoint is offered.
+* **Revenue model is a baseline.** It trains on the 729 demo campaigns
+  but always predicts the average, so no per-campaign prediction is
+  offered.
 * **No LLM.** Knowledge answers are extractive quotes and decision
   answers are deterministic templates. Routing is keyword-based and
   retrieval is lexical (TF-IDF) over a small documentation corpus. The
   assistants do not "know" the whole business.
-* **Amounts have no currency.** Budgets, revenue and salaries are
-  shown as plain numbers because the schema does not record a currency.
+* **Currency is assumed.** The schema stores no currency; the demo
+  data is all in US dollars and the dashboard shows it that way.
 * **Local-development security only.** The JWT is kept in
   localStorage, there is no login rate limiting or refresh token, and
   `DEBUG`/CORS defaults target localhost. Use a strong `SECRET_KEY` (at
@@ -554,13 +555,11 @@ risk) remains a planned extension.
 
 # 📖 Case Study
 
-Strategix AI uses a synthetic enterprise case study inspired by the marketing and communications industry.
+The demo client is **Corvane Group**, a fictional London-based marketing and communications agency with five client-facing divisions and three support teams.
 
-The project references publicly available information about **Publicis Groupe** only as inspiration for the business scenario and architecture.
+The dataset (420 employees, 40 clients, 147 projects, 729 campaigns and five years of department results) is generated by `scripts/generate_demo_company.py` and documented in `datasets/raw/SOURCES.md`. Every name and figure is invented; any resemblance to real organisations is coincidental.
 
-No proprietary Publicis Groupe data or systems are used.
-
-All operational datasets created for Strategix AI are synthetic.
+To rebrand the dashboard for another client, change `frontend/src/lib/brand.ts` and the brand palette in `frontend/src/index.css`.
 
 ---
 

@@ -2,12 +2,7 @@ export function formatNumber(value: number): string {
   return new Intl.NumberFormat('en-US').format(value)
 }
 
-/**
- * Monetary amounts (budgets, revenue, salaries) are stored without a
- * currency in the schema, and the source data mixes origins, so they
- * are shown as plain grouped numbers rather than with an assumed
- * currency symbol. KPI values carry their own `unit` and use that.
- */
+/** Plain grouped numbers (counts and other non-money values). */
 export function formatAmount(value: number): string {
   return new Intl.NumberFormat('en-US', {
     maximumFractionDigits: 0,
@@ -22,12 +17,43 @@ export function formatCompact(value: number): string {
   }).format(value)
 }
 
+/** Short dollar amounts for cards and axes: 1,250,000 -> $1.3M. */
+export function formatMoneyCompact(value: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(value)
+}
+
+/** Dollar amounts in full: 1250000 -> $1,250,000. All demo data is in USD. */
 export function formatCurrency(value: number): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
   }).format(value)
+}
+
+const STAGE_LABELS: Record<string, string> = {
+  planned: 'Not started',
+  active: 'Running',
+  paused: 'Paused',
+  on_hold: 'On hold',
+  completed: 'Finished',
+  inactive: 'Ended',
+}
+
+/** Stage of a project or campaign in everyday words: "completed" -> "Finished". */
+export function stageLabel(status: string): string {
+  return STAGE_LABELS[status] ?? formatStatus(status)
+}
+
+/** Database status codes as words: "on_hold" -> "On hold". */
+export function formatStatus(status: string): string {
+  const words = status.replace(/[_-]+/g, ' ').trim().toLowerCase()
+  return words ? words[0].toUpperCase() + words.slice(1) : status
 }
 
 export function formatRoi(value: number | null): string {

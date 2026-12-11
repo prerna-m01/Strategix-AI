@@ -4,37 +4,52 @@ import { useEffect, useState } from 'react'
  * Every page in the app. Hash-based routing keeps deep links working
  * under both `vite` and `vite preview` without a router dependency or
  * any server rewrite configuration.
+ *
+ * Only the dashboard is in the menu. The other pages still work at their
+ * address (e.g. #/knowledge) but are kept out of the client-facing menu.
  */
 export const ROUTES = [
   {
     path: '/',
-    label: 'Executive Overview',
-    description: 'Headline figures across the business, straight from the database.',
+    label: 'Dashboard',
+    hint: 'Everything on one page',
+    description:
+      'Campaign results, yearly performance, people and clients at a glance.',
   },
   {
-    path: '/analytics',
-    label: 'Business Analytics',
-    description: 'Workforce, project, campaign and KPI breakdowns.',
+    path: '/overview',
+    label: 'Overview',
+    hint: 'Key numbers at a glance',
+    description:
+      'How the business is doing in one page: people, clients, projects, and what campaigns cost versus what they earned.',
   },
   {
     path: '/knowledge',
-    label: 'Knowledge Assistant',
-    description: 'Ask questions about the project documentation and get cited passages.',
+    label: 'Ask a question',
+    hint: 'Get answers in plain words',
+    description:
+      'Type a question in plain words and get an answer about the company or this dashboard.',
   },
   {
     path: '/decision',
-    label: 'Decision Assistant',
-    description: 'A multi-agent workflow that combines analytics, forecasting status and documentation.',
+    label: 'Get a recommendation',
+    hint: 'Numbers, forecast and docs combined',
+    description:
+      'Ask a business question. Several helpers check the numbers, the forecast and the documents, then suggest next steps.',
   },
   {
     path: '/prediction',
-    label: 'Revenue Prediction',
-    description: 'Status of the campaign-revenue model and the data it needs.',
+    label: 'Revenue forecast',
+    hint: 'Can we predict campaign earnings?',
+    description:
+      'Whether there is enough campaign history to predict how much a campaign will earn, and how accurate that prediction is.',
   },
   {
     path: '/system',
-    label: 'System & Data Status',
-    description: 'Database, data-load and feature availability.',
+    label: 'System health',
+    hint: 'Is the data loaded and working?',
+    description:
+      'Checks that the database is connected, shows how much data is loaded, and lists which features are switched on.',
   },
 ] as const
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { CampaignBudgetVsRevenue } from '../../types/analytics'
-import { formatAmount, formatRoi } from '../../lib/format'
+import { formatCurrency, formatRoi, stageLabel } from '../../lib/format'
 
 const INITIAL_ROWS = 15
 
@@ -44,19 +44,19 @@ export function CampaignTable({
               <td className="py-2 pr-4 text-slate-500">
                 {row.project_name}
               </td>
-              <td className="py-2 pr-4 text-slate-500">{row.status}</td>
+              <td className="py-2 pr-4 text-slate-500">{stageLabel(row.status)}</td>
               <td className="py-2 pr-4 text-right">
-                {formatAmount(row.budget)}
+                {formatCurrency(row.budget)}
               </td>
               <td className="py-2 pr-4 text-right">
-                {formatAmount(row.revenue_generated)}
+                {formatCurrency(row.revenue_generated)}
               </td>
               <td
                 className={`py-2 pr-4 text-right ${
                   row.net_return >= 0 ? 'text-emerald-600' : 'text-red-600'
                 }`}
               >
-                {formatAmount(row.net_return)}
+                {formatCurrency(row.net_return)}
               </td>
               <td className="py-2 text-right text-slate-500">
                 {formatRoi(row.roi_percent)}

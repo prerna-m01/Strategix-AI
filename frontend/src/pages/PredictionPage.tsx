@@ -136,7 +136,7 @@ export function PredictionPage() {
                 <ul className="flex flex-wrap gap-2">
                   {status.features.map((feature) => (
                     <li key={feature}>
-                      <code className="rounded bg-blue-50 px-2 py-1 text-xs text-blue-800">{feature}</code>
+                      <code className="rounded bg-brand-50 px-2 py-1 text-xs text-brand-800">{feature}</code>
                     </li>
                   ))}
                 </ul>

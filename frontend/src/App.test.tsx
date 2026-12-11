@@ -29,10 +29,10 @@ describe('App routing and protection', () => {
     render(<App />)
 
     expect(
-      screen.getByRole('heading', { name: /sign in to strategix ai/i }),
+      screen.getByRole('heading', { name: /sign in to insights/i }),
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole('navigation', { name: 'Main' }),
+      screen.queryByRole('navigation', { name: 'Sections' }),
     ).not.toBeInTheDocument()
   })
 
@@ -48,7 +48,7 @@ describe('App routing and protection', () => {
     expect(localStorage.getItem('strategix_ai_token')).toBeNull()
   })
 
-  it('signs in against the API and lands on the overview with navigation', async () => {
+  it('signs in against the API and lands on the dashboard with section links', async () => {
     const fetchMock = mockApi({
       '/auth/login': {
         access_token: makeToken(FAR_FUTURE),
@@ -67,7 +67,7 @@ describe('App routing and protection', () => {
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }))
 
     expect(
-      await screen.findByRole('heading', { name: 'Executive Overview' }),
+      await screen.findByRole('heading', { name: 'Dashboard' }),
     ).toBeInTheDocument()
     expect(
       await screen.findByText('Dev User'),
@@ -76,20 +76,18 @@ describe('App routing and protection', () => {
       expect.stringContaining('/auth/login'),
       expect.objectContaining({ method: 'POST' }),
     )
+    // The sidebar lists the dashboard's sections as jump links.
     for (const label of [
-      'Executive Overview',
-      'Business Analytics',
-      'Knowledge Assistant',
-      'Decision Assistant',
-      'Revenue Prediction',
-      'System & Data Status',
+      'Summary',
+      'Campaigns',
+      'Yearly results',
+      'People',
+      'Clients & projects',
     ]) {
-      expect(screen.getAllByRole('link', { name: label }).length).toBeGreaterThan(0)
+      expect(screen.getAllByRole('button', { name: label }).length).toBeGreaterThan(0)
     }
-    // Empty database: the overview says so instead of showing fake values.
-    expect(
-      await screen.findByText('Little business data is loaded'),
-    ).toBeInTheDocument()
+    // Empty database: the dashboard says so instead of showing fake values.
+    expect(await screen.findByText('No business data yet')).toBeInTheDocument()
   })
 
   it('returns to the sign-in page when the API rejects the token', async () => {

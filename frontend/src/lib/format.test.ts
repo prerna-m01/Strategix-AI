@@ -6,6 +6,8 @@ import {
   formatCurrency,
   formatNumber,
   formatRoi,
+  formatStatus,
+  stageLabel,
 } from './format'
 
 describe('formatCurrency', () => {
@@ -78,5 +80,22 @@ describe('disambiguateLabel', () => {
       { name: 'Epsilon', id: 738 },
     ]
     expect(disambiguateLabel('Epsilon', 738, entries)).toBe('Epsilon')
+  })
+})
+
+describe('formatStatus', () => {
+  it('turns status codes into readable words', () => {
+    expect(formatStatus('on_hold')).toBe('On hold')
+    expect(formatStatus('completed')).toBe('Completed')
+    expect(formatStatus('in-progress')).toBe('In progress')
+  })
+})
+
+describe('stageLabel', () => {
+  it('uses everyday words for stages and falls back to readable codes', () => {
+    expect(stageLabel('planned')).toBe('Not started')
+    expect(stageLabel('active')).toBe('Running')
+    expect(stageLabel('completed')).toBe('Finished')
+    expect(stageLabel('under_review')).toBe('Under review')
   })
 })

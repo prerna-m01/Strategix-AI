@@ -5,7 +5,7 @@ const TONE_CLASSES: Record<StatusTone, string> = {
   warning: 'border-amber-200 bg-amber-50 text-amber-900',
   critical: 'border-red-200 bg-red-50 text-red-800',
   neutral: 'border-slate-200 bg-slate-50 text-slate-700',
-  info: 'border-blue-200 bg-blue-50 text-blue-800',
+  info: 'border-brand-200 bg-brand-50 text-brand-800',
 }
 
 const TONE_ICONS: Record<StatusTone, string> = {

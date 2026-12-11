@@ -22,8 +22,8 @@ const CHAR_WIDTH = 7 // approximate width of a 12px axis character
 /**
  * One measure across named categories, as horizontal bars ranked
  * largest first. Names read left to right instead of slanting under the
- * axis, and the chart grows with the number of rows so labels never
- * collide.
+ * axis. It is at least tall enough for every row, and stretches to fill
+ * its card when the card beside it is taller.
  */
 export function RankedBarChart({
   data,
@@ -31,19 +31,26 @@ export function RankedBarChart({
   formatValue = formatAmount,
   formatTick = formatAmount,
   allowDecimals = true,
+  keepOrder = false,
 }: {
   data: RankedBarDatum[]
   valueName: string
   formatValue?: (value: number) => string
   formatTick?: (value: number) => string
   allowDecimals?: boolean
+  // Keep the given order (e.g. planned -> completed) instead of ranking.
+  keepOrder?: boolean
 }) {
-  const ranked = [...data].sort((a, b) => b.value - a.value)
+  const ranked = keepOrder ? data : [...data].sort((a, b) => b.value - a.value)
   const longestLabel = Math.max(...ranked.map((row) => row.label.length), 4)
   const labelWidth = Math.min(Math.max(longestLabel * CHAR_WIDTH, 60), 190)
 
   return (
-    <ResponsiveContainer width="100%" height={ranked.length * ROW_HEIGHT + AXIS_HEIGHT}>
+    <ResponsiveContainer
+      width="100%"
+      height="100%"
+      minHeight={ranked.length * ROW_HEIGHT + AXIS_HEIGHT}
+    >
       <BarChart data={ranked} layout="vertical" margin={{ left: 4, right: 16 }}>
         <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} horizontal={false} />
         <XAxis

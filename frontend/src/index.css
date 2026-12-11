@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
+/* Corvane Group brand palette: deep teal. 600 is the main action colour
+   (white text on it passes WCAG AA); 950 is the sidebar. */
+@theme {
+  --color-brand-50: #effcf9;
+  --color-brand-100: #cdf5ee;
+  --color-brand-200: #9beadd;
+  --color-brand-300: #62d6c6;
+  --color-brand-400: #2fbcac;
+  --color-brand-500: #009a8a;
+  --color-brand-600: #0b7d72;
+  --color-brand-700: #0c665e;
+  --color-brand-800: #0f524c;
+  --color-brand-900: #104440;
+  --color-brand-950: #032826;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
+  background: #f6f8f8;
 }

@@ -1,7 +1,7 @@
 # Strategix AI: Project Brief
 
-*An AI decision-intelligence platform for executives, demonstrated on a
-synthetic Publicis Groupe case study.*
+*An AI decision-intelligence platform for executives, demonstrated with
+Corvane Group, a fictional marketing and communications agency.*
 
 ---
 
@@ -18,10 +18,11 @@ brings together four kinds of capability in one product:
 | **Multi-agent decision support** | A question sent to the right specialists (analytics, forecast, knowledge), with every step, fact and piece of evidence shown | Fixed LangGraph workflow plus a deterministic synthesis step |
 | **Machine learning** | Campaign revenue prediction, shown only once there is enough data to be honest about it | scikit-learn baseline pipeline with leakage-safe features |
 
-The case study is a global marketing and communications group modelled
-on **Publicis Groupe**. Its structure (Publicis Communications, Media,
-Sapient, Health, Epsilon), clients, projects, campaigns and KPIs are
-represented as synthetic data.
+The demo client is **Corvane Group**, a fictional London-based agency
+with five client-facing divisions (Creative Studio, Media & Performance,
+Data & Analytics, Digital Experience, Health Communications) and three
+support teams. Its people, clients, projects, campaigns and five years of
+results are invented demo data, all in US dollars.
 
 ## Why
 
@@ -95,7 +96,8 @@ uv, npm.
 | Aug 2026 (weeks 2–3) | Business domain model (companies → departments, employees, clients → projects → campaigns, KPIs) and ETL ingestion |
 | Sep 2026 | Analytics API, RAG knowledge assistant, multi-agent workflow, ML pipeline, integrations ("phase 6") |
 | Oct–Nov 2026 | Six-page executive dashboard, AI/ML/system APIs, demo-data tooling, hardening and documentation |
-| Next | Clean up duplicate data and load the full Publicis dataset; add an LLM provider and semantic embeddings; Docker, CI and cloud deployment |
+| Dec 2026 | Corvane Group demo dataset, CI, branded single-page dashboard in plain language |
+| Next | LLM provider, deployment with a live demo link, role-based access |
 
 ## Who
 
@@ -106,6 +108,5 @@ uv, npm.
 - **Built for:** C-suite and senior leaders (CEO, CFO, CMO, COO) who
   need cross-functional insight. Also for recruiters and engineering
   reviewers evaluating full-stack AI engineering skills.
-- **Case-study subject:** Publicis Groupe. It is used only as public
-  inspiration. No proprietary Publicis data or systems are used, and
-  all operational data is synthetic.
+- **Demo client:** Corvane Group, a fictional company. Every name and
+  figure is invented.

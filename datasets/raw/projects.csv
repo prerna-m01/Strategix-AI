@@ -1,50 +1,148 @@
 project_id,company_name,client_id,project_name,description,project_type,status,start_date,end_date,budget
-PRJ001,Publicis Groupe,CLI001,Retail Brand Relaunch,Full-funnel brand relaunch campaign for Acme Retail Inc.,Brand Strategy,active,2023-04-01,2024-03-31,850000
-PRJ002,Publicis Groupe,CLI002,Digital Transformation Rollout,Digital marketing transformation initiative for Nova Financial Group.,Digital Transformation,planned,2024-01-15,,620000
-PRJ003,Publicis Groupe,CLI003,Harborline Market Launch,E-commerce Growth engagement for Harborline Retail (Retail): market launch.,E-commerce Growth,active,2024-12-31,,2310000
-PRJ004,Publicis Groupe,CLI004,Crestview Customer Retention,Digital Transformation engagement for Crestview Bank (Finance): customer retention.,Digital Transformation,completed,2022-10-22,2023-02-20,560000
-PRJ005,Publicis Groupe,CLI004,Crestview Seasonal Push,Digital Transformation engagement for Crestview Bank (Finance): seasonal push.,Digital Transformation,completed,2025-03-08,2026-05-23,1890000
-PRJ006,Publicis Groupe,CLI004,Crestview Market Launch,Digital Transformation engagement for Crestview Bank (Finance): market launch.,Digital Transformation,planned,2022-07-23,,2190000
-PRJ007,Publicis Groupe,CLI005,Novagen Market Launch,Media Buying engagement for Novagen Pharmaceuticals (Healthcare): market launch.,Media Buying,completed,2019-12-31,2020-07-14,2010000
-PRJ008,Publicis Groupe,CLI005,Novagen Market Launch,Healthcare Communications engagement for Novagen Pharmaceuticals (Healthcare): market launch.,Healthcare Communications,active,2025-03-15,,700000
-PRJ009,Publicis Groupe,CLI006,Velora Product Launch,Brand Strategy engagement for Velora Motors (Automotive): product launch.,Brand Strategy,planned,2023-11-10,,2000000
-PRJ010,Publicis Groupe,CLI007,Brightpath Product Launch,Brand Strategy engagement for Brightpath Telecom (Telecommunications): product launch.,Brand Strategy,completed,2024-05-30,2024-11-16,350000
-PRJ011,Publicis Groupe,CLI007,Brightpath Loyalty Program,E-commerce Growth engagement for Brightpath Telecom (Telecommunications): loyalty program.,E-commerce Growth,active,2024-04-12,,2440000
-PRJ012,Publicis Groupe,CLI008,Summit Customer Retention,Data & Analytics engagement for Summit Outdoor Co. (Retail): customer retention.,Data & Analytics,completed,2021-11-29,2022-06-23,200000
-PRJ013,Publicis Groupe,CLI008,Summit Platform Migration,Media Buying engagement for Summit Outdoor Co. (Retail): platform migration.,Media Buying,active,2024-09-12,,1970000
-PRJ014,Publicis Groupe,CLI008,Summit Omnichannel Rollout,Digital Transformation engagement for Summit Outdoor Co. (Retail): omnichannel rollout.,Digital Transformation,on_hold,2023-05-07,2023-10-12,1870000
-PRJ015,Publicis Groupe,CLI009,Lumen Platform Migration,Digital Transformation engagement for Lumen Energy (Energy): platform migration.,Digital Transformation,completed,2025-07-15,2026-06-18,2730000
-PRJ016,Publicis Groupe,CLI009,Lumen Omnichannel Rollout,Content Production engagement for Lumen Energy (Energy): omnichannel rollout.,Content Production,active,2025-06-18,,1910000
-PRJ017,Publicis Groupe,CLI009,Lumen Brand Refresh,Content Production engagement for Lumen Energy (Energy): brand refresh.,Content Production,active,2025-03-09,,2080000
-PRJ018,Publicis Groupe,CLI010,Orchid Audience Insights,E-commerce Growth engagement for Orchid Cosmetics (Consumer Goods): audience insights.,E-commerce Growth,active,2021-06-04,,2630000
-PRJ019,Publicis Groupe,CLI010,Orchid Loyalty Program,Healthcare Communications engagement for Orchid Cosmetics (Consumer Goods): loyalty program.,Healthcare Communications,planned,2022-04-07,,1260000
-PRJ020,Publicis Groupe,CLI011,Pinnacle Platform Migration,Digital Transformation engagement for Pinnacle Insurance (Finance): platform migration.,Digital Transformation,completed,2021-09-02,2022-04-11,2670000
-PRJ021,Publicis Groupe,CLI011,Pinnacle Seasonal Push,CRM & Loyalty engagement for Pinnacle Insurance (Finance): seasonal push.,CRM & Loyalty,on_hold,2024-05-14,2025-08-03,660000
-PRJ022,Publicis Groupe,CLI012,Bluewave Customer Retention,CRM & Loyalty engagement for Bluewave Airlines (Travel): customer retention.,CRM & Loyalty,completed,2024-11-02,2025-10-24,2700000
-PRJ023,Publicis Groupe,CLI012,Bluewave Market Launch,E-commerce Growth engagement for Bluewave Airlines (Travel): market launch.,E-commerce Growth,planned,2023-04-21,,2050000
-PRJ024,Publicis Groupe,CLI012,Bluewave Platform Migration,CRM & Loyalty engagement for Bluewave Airlines (Travel): platform migration.,CRM & Loyalty,completed,2023-04-30,2024-09-20,1640000
-PRJ025,Publicis Groupe,CLI013,Cedarfield Audience Insights,CRM & Loyalty engagement for Cedarfield Foods (Consumer Goods): audience insights.,CRM & Loyalty,active,2025-07-16,,1880000
-PRJ026,Publicis Groupe,CLI013,Cedarfield Brand Refresh,Healthcare Communications engagement for Cedarfield Foods (Consumer Goods): brand refresh.,Healthcare Communications,completed,2025-04-15,2026-08-11,1380000
-PRJ027,Publicis Groupe,CLI014,Quantix Market Launch,Brand Strategy engagement for Quantix Software (Technology): market launch.,Brand Strategy,completed,2023-09-11,2024-07-23,1410000
-PRJ028,Publicis Groupe,CLI014,Quantix Brand Refresh,Content Production engagement for Quantix Software (Technology): brand refresh.,Content Production,completed,2022-04-18,2022-09-24,1110000
-PRJ029,Publicis Groupe,CLI014,Quantix Brand Refresh,Media Buying engagement for Quantix Software (Technology): brand refresh.,Media Buying,on_hold,2024-02-06,2025-04-17,2410000
-PRJ030,Publicis Groupe,CLI015,Meridian Platform Migration,Digital Transformation engagement for Meridian Hotels (Travel): platform migration.,Digital Transformation,active,2023-09-10,,380000
-PRJ031,Publicis Groupe,CLI015,Meridian Loyalty Program,Content Production engagement for Meridian Hotels (Travel): loyalty program.,Content Production,planned,2021-04-16,,640000
-PRJ032,Publicis Groupe,CLI016,Alto Market Launch,Digital Transformation engagement for Alto Beverages (Consumer Goods): market launch.,Digital Transformation,active,2025-07-22,,1780000
-PRJ033,Publicis Groupe,CLI016,Alto Loyalty Program,Brand Strategy engagement for Alto Beverages (Consumer Goods): loyalty program.,Brand Strategy,on_hold,2023-07-29,2024-09-08,250000
-PRJ034,Publicis Groupe,CLI016,Alto Customer Retention,Content Production engagement for Alto Beverages (Consumer Goods): customer retention.,Content Production,active,2023-03-08,,2000000
-PRJ035,Publicis Groupe,CLI017,Northgate Customer Retention,Brand Strategy engagement for Northgate Logistics (Logistics): customer retention.,Brand Strategy,completed,2024-01-05,2025-03-27,2400000
-PRJ036,Publicis Groupe,CLI018,Silverleaf Brand Refresh,E-commerce Growth engagement for Silverleaf Health (Healthcare): brand refresh.,E-commerce Growth,active,2020-08-25,,1880000
-PRJ037,Publicis Groupe,CLI019,Everstone Loyalty Program,Healthcare Communications engagement for Everstone Realty (Real Estate): loyalty program.,Healthcare Communications,completed,2025-09-09,2027-02-09,550000
-PRJ038,Publicis Groupe,CLI019,Everstone Customer Retention,Media Buying engagement for Everstone Realty (Real Estate): customer retention.,Media Buying,completed,2024-01-11,2025-05-24,2090000
-PRJ039,Publicis Groupe,CLI020,Kitebird Omnichannel Rollout,Media Buying engagement for Kitebird Toys (Retail): omnichannel rollout.,Media Buying,completed,2024-02-11,2025-07-25,1390000
-PRJ040,Publicis Groupe,CLI020,Kitebird Market Launch,Brand Strategy engagement for Kitebird Toys (Retail): market launch.,Brand Strategy,active,2023-10-02,,1660000
-PRJ041,Publicis Groupe,CLI020,Kitebird Market Launch,E-commerce Growth engagement for Kitebird Toys (Retail): market launch.,E-commerce Growth,on_hold,2025-08-13,2026-06-16,2570000
-PRJ042,Publicis Groupe,CLI021,Arcadia Audience Insights,Digital Transformation engagement for Arcadia Streaming (Media): audience insights.,Digital Transformation,completed,2024-07-03,2025-04-23,1220000
-PRJ043,Publicis Groupe,CLI021,Arcadia Audience Insights,Digital Transformation engagement for Arcadia Streaming (Media): audience insights.,Digital Transformation,active,2024-06-05,,460000
-PRJ044,Publicis Groupe,CLI021,Arcadia Product Launch,Data & Analytics engagement for Arcadia Streaming (Media): product launch.,Data & Analytics,completed,2024-07-15,2025-12-18,730000
-PRJ045,Publicis Groupe,CLI022,Ironbridge Omnichannel Rollout,Media Buying engagement for Ironbridge Industrial (Manufacturing): omnichannel rollout.,Media Buying,completed,2024-03-19,2024-09-16,1790000
-PRJ046,Publicis Groupe,CLI023,Solace Seasonal Push,Healthcare Communications engagement for Solace Wellness (Healthcare): seasonal push.,Healthcare Communications,completed,2021-04-11,2021-11-08,1660000
-PRJ047,Publicis Groupe,CLI023,Solace Market Launch,Healthcare Communications engagement for Solace Wellness (Healthcare): market launch.,Healthcare Communications,active,2025-04-21,,2760000
-PRJ048,Publicis Groupe,CLI024,Tidewater Awareness Drive,Brand Strategy engagement for Tidewater Apparel (Retail): awareness drive.,Brand Strategy,planned,2023-12-07,,1310000
-PRJ049,Publicis Groupe,CLI024,Tidewater Brand Refresh,Healthcare Communications engagement for Tidewater Apparel (Retail): brand refresh.,Healthcare Communications,completed,2023-06-27,2024-06-13,1800000
+PRJ001,Corvane Group,CLI001,Harborline Loyalty Program,Healthcare Communications for Harborline Retail (Retail).,Healthcare Communications,completed,2022-01-22,2023-01-31,1770000
+PRJ002,Corvane Group,CLI001,Harborline Seasonal Push,E-commerce Growth for Harborline Retail (Retail).,E-commerce Growth,completed,2021-06-14,2022-03-25,1790000
+PRJ003,Corvane Group,CLI002,Crestview Seasonal Push,E-commerce Growth for Crestview Bank (Financial Services).,E-commerce Growth,completed,2025-02-03,2025-07-08,3160000
+PRJ004,Corvane Group,CLI002,Crestview Product Launch,Data & Analytics for Crestview Bank (Financial Services).,Data & Analytics,active,2025-08-29,,1640000
+PRJ005,Corvane Group,CLI002,Crestview Awareness Drive,Website & App Build for Crestview Bank (Financial Services).,Website & App Build,active,2025-04-20,,3710000
+PRJ006,Corvane Group,CLI002,Crestview Product Launch,Customer Data Platform for Crestview Bank (Financial Services).,Customer Data Platform,planned,2026-01-27,,1240000
+PRJ007,Corvane Group,CLI003,Novagen Market Launch,Brand Strategy for Novagen Therapeutics (Healthcare).,Brand Strategy,completed,2021-10-19,2022-09-29,3990000
+PRJ008,Corvane Group,CLI003,Novagen Growth Sprint,Campaign Creative for Novagen Therapeutics (Healthcare).,Campaign Creative,completed,2024-01-09,2024-08-19,4330000
+PRJ009,Corvane Group,CLI004,Velora Market Launch,Brand Strategy for Velora Motors (Automotive).,Brand Strategy,completed,2022-06-06,2023-03-07,2540000
+PRJ010,Corvane Group,CLI004,Velora Audience Insights,Website & App Build for Velora Motors (Automotive).,Website & App Build,completed,2023-02-18,2023-12-29,840000
+PRJ011,Corvane Group,CLI004,Velora Awareness Drive,Customer Data Platform for Velora Motors (Automotive).,Customer Data Platform,completed,2023-10-23,2024-08-14,3570000
+PRJ012,Corvane Group,CLI004,Velora Rebrand,Website & App Build for Velora Motors (Automotive).,Website & App Build,completed,2022-10-29,2023-03-21,1350000
+PRJ013,Corvane Group,CLI004,Velora Seasonal Push,E-commerce Growth for Velora Motors (Automotive).,E-commerce Growth,completed,2021-11-25,2022-09-29,270000
+PRJ014,Corvane Group,CLI005,Brightpath Brand Refresh,Media Buying for Brightpath Telecom (Telecommunications).,Media Buying,completed,2022-06-06,2023-09-10,1080000
+PRJ015,Corvane Group,CLI005,Brightpath Awareness Drive,Healthcare Communications for Brightpath Telecom (Telecommunications).,Healthcare Communications,completed,2022-08-21,2023-03-19,2290000
+PRJ016,Corvane Group,CLI005,Brightpath Growth Sprint,E-commerce Growth for Brightpath Telecom (Telecommunications).,E-commerce Growth,active,2025-05-23,,1100000
+PRJ017,Corvane Group,CLI005,Brightpath Platform Migration,Customer Data Platform for Brightpath Telecom (Telecommunications).,Customer Data Platform,completed,2022-01-09,2022-11-20,4460000
+PRJ018,Corvane Group,CLI005,Brightpath Rebrand,Brand Strategy for Brightpath Telecom (Telecommunications).,Brand Strategy,completed,2024-08-08,2025-02-28,3140000
+PRJ019,Corvane Group,CLI006,Summit Loyalty Program,Customer Data Platform for Summit Outdoor Co. (Retail).,Customer Data Platform,active,2024-11-14,,4340000
+PRJ020,Corvane Group,CLI006,Summit Awareness Drive,Media Buying for Summit Outdoor Co. (Retail).,Media Buying,planned,2025-12-29,,510000
+PRJ021,Corvane Group,CLI006,Summit Rebrand,E-commerce Growth for Summit Outdoor Co. (Retail).,E-commerce Growth,on_hold,2025-02-05,,1860000
+PRJ022,Corvane Group,CLI006,Summit Customer Retention,Website & App Build for Summit Outdoor Co. (Retail).,Website & App Build,completed,2024-05-21,2025-05-31,3420000
+PRJ023,Corvane Group,CLI006,Summit Seasonal Push,Customer Data Platform for Summit Outdoor Co. (Retail).,Customer Data Platform,completed,2022-04-13,2023-05-19,590000
+PRJ024,Corvane Group,CLI007,Lumen Growth Sprint,Media Buying for Lumen Grid Energy (Energy).,Media Buying,completed,2024-08-13,2025-03-29,2260000
+PRJ025,Corvane Group,CLI007,Lumen Customer Retention,Brand Strategy for Lumen Grid Energy (Energy).,Brand Strategy,on_hold,2025-06-24,,3470000
+PRJ026,Corvane Group,CLI007,Lumen Awareness Drive,Campaign Creative for Lumen Grid Energy (Energy).,Campaign Creative,completed,2020-04-24,2021-05-01,1910000
+PRJ027,Corvane Group,CLI008,Orchid Brand Refresh,Healthcare Communications for Orchid & Ash Cosmetics (Consumer Goods).,Healthcare Communications,completed,2023-03-27,2024-05-16,870000
+PRJ028,Corvane Group,CLI008,Orchid Market Launch,Healthcare Communications for Orchid & Ash Cosmetics (Consumer Goods).,Healthcare Communications,completed,2022-09-03,2023-09-19,1300000
+PRJ029,Corvane Group,CLI009,Pinnacle Audience Insights,Media Buying for Pinnacle Mutual Insurance (Financial Services).,Media Buying,completed,2021-09-06,2022-05-06,4030000
+PRJ030,Corvane Group,CLI009,Pinnacle Awareness Drive,Data & Analytics for Pinnacle Mutual Insurance (Financial Services).,Data & Analytics,completed,2020-11-10,2021-07-05,3380000
+PRJ031,Corvane Group,CLI009,Pinnacle Brand Refresh,Performance Marketing for Pinnacle Mutual Insurance (Financial Services).,Performance Marketing,completed,2023-08-23,2024-05-14,390000
+PRJ032,Corvane Group,CLI009,Pinnacle Customer Retention,Website & App Build for Pinnacle Mutual Insurance (Financial Services).,Website & App Build,completed,2024-01-29,2024-12-05,3540000
+PRJ033,Corvane Group,CLI010,Bluewave Growth Sprint,Customer Data Platform for Bluewave Airways (Travel).,Customer Data Platform,completed,2023-11-25,2025-01-22,1570000
+PRJ034,Corvane Group,CLI010,Bluewave Growth Sprint,Website & App Build for Bluewave Airways (Travel).,Website & App Build,completed,2024-07-10,2025-04-29,3430000
+PRJ035,Corvane Group,CLI010,Bluewave Audience Insights,Healthcare Communications for Bluewave Airways (Travel).,Healthcare Communications,completed,2022-10-01,2023-10-06,4000000
+PRJ036,Corvane Group,CLI010,Bluewave Customer Retention,Media Buying for Bluewave Airways (Travel).,Media Buying,completed,2024-07-23,2025-02-18,1720000
+PRJ037,Corvane Group,CLI011,Cedarfield Loyalty Program,Data & Analytics for Cedarfield Foods (Consumer Goods).,Data & Analytics,completed,2024-05-30,2025-07-23,3180000
+PRJ038,Corvane Group,CLI011,Cedarfield Growth Sprint,Performance Marketing for Cedarfield Foods (Consumer Goods).,Performance Marketing,completed,2024-01-14,2024-10-14,1970000
+PRJ039,Corvane Group,CLI011,Cedarfield Brand Refresh,Campaign Creative for Cedarfield Foods (Consumer Goods).,Campaign Creative,completed,2024-06-05,2025-09-28,2300000
+PRJ040,Corvane Group,CLI011,Cedarfield Rebrand,Customer Data Platform for Cedarfield Foods (Consumer Goods).,Customer Data Platform,completed,2024-05-15,2024-09-28,4080000
+PRJ041,Corvane Group,CLI012,Quantix Rebrand,Brand Strategy for Quantix Software (Technology).,Brand Strategy,completed,2022-08-07,2023-02-14,3820000
+PRJ042,Corvane Group,CLI012,Quantix Audience Insights,Website & App Build for Quantix Software (Technology).,Website & App Build,completed,2020-09-24,2021-07-05,3270000
+PRJ043,Corvane Group,CLI013,Meridian Brand Refresh,Website & App Build for Meridian Stay Hotels (Travel).,Website & App Build,completed,2023-12-02,2024-05-12,3200000
+PRJ044,Corvane Group,CLI013,Meridian Product Launch,E-commerce Growth for Meridian Stay Hotels (Travel).,E-commerce Growth,completed,2023-09-01,2024-08-25,2750000
+PRJ045,Corvane Group,CLI013,Meridian Audience Insights,Customer Data Platform for Meridian Stay Hotels (Travel).,Customer Data Platform,on_hold,2025-07-01,,1600000
+PRJ046,Corvane Group,CLI013,Meridian Customer Retention,Campaign Creative for Meridian Stay Hotels (Travel).,Campaign Creative,completed,2024-02-19,2025-04-29,3540000
+PRJ047,Corvane Group,CLI013,Meridian Customer Retention,Campaign Creative for Meridian Stay Hotels (Travel).,Campaign Creative,completed,2023-04-10,2024-04-20,4340000
+PRJ048,Corvane Group,CLI014,Alto Growth Sprint,Performance Marketing for Alto Spring Beverages (Consumer Goods).,Performance Marketing,completed,2023-04-03,2024-01-13,320000
+PRJ049,Corvane Group,CLI014,Alto Market Launch,Campaign Creative for Alto Spring Beverages (Consumer Goods).,Campaign Creative,completed,2023-05-29,2024-08-18,1900000
+PRJ050,Corvane Group,CLI014,Alto Customer Retention,Media Buying for Alto Spring Beverages (Consumer Goods).,Media Buying,active,2025-03-11,,860000
+PRJ051,Corvane Group,CLI014,Alto Customer Retention,Brand Strategy for Alto Spring Beverages (Consumer Goods).,Brand Strategy,active,2024-09-06,,1620000
+PRJ052,Corvane Group,CLI014,Alto Market Launch,Customer Data Platform for Alto Spring Beverages (Consumer Goods).,Customer Data Platform,active,2025-05-09,,4300000
+PRJ053,Corvane Group,CLI015,Northgate Omnichannel Rollout,Customer Data Platform for Northgate Freight (Logistics).,Customer Data Platform,planned,2026-01-18,,2990000
+PRJ054,Corvane Group,CLI015,Northgate Growth Sprint,E-commerce Growth for Northgate Freight (Logistics).,E-commerce Growth,completed,2024-02-11,2025-01-05,510000
+PRJ055,Corvane Group,CLI015,Northgate Omnichannel Rollout,Data & Analytics for Northgate Freight (Logistics).,Data & Analytics,active,2025-09-20,,2100000
+PRJ056,Corvane Group,CLI015,Northgate Platform Migration,Website & App Build for Northgate Freight (Logistics).,Website & App Build,completed,2024-05-05,2024-12-26,3060000
+PRJ057,Corvane Group,CLI015,Northgate Loyalty Program,Media Buying for Northgate Freight (Logistics).,Media Buying,completed,2024-03-27,2025-07-02,1880000
+PRJ058,Corvane Group,CLI016,Silverleaf Omnichannel Rollout,Brand Strategy for Silverleaf Clinics (Healthcare).,Brand Strategy,completed,2024-07-15,2025-01-07,1440000
+PRJ059,Corvane Group,CLI016,Silverleaf Seasonal Push,E-commerce Growth for Silverleaf Clinics (Healthcare).,E-commerce Growth,completed,2023-03-24,2024-06-18,2240000
+PRJ060,Corvane Group,CLI016,Silverleaf Market Launch,Performance Marketing for Silverleaf Clinics (Healthcare).,Performance Marketing,completed,2023-04-28,2024-07-18,2690000
+PRJ061,Corvane Group,CLI016,Silverleaf Growth Sprint,Brand Strategy for Silverleaf Clinics (Healthcare).,Brand Strategy,completed,2024-05-19,2025-05-20,3400000
+PRJ062,Corvane Group,CLI016,Silverleaf Audience Insights,Healthcare Communications for Silverleaf Clinics (Healthcare).,Healthcare Communications,completed,2024-06-27,2025-09-05,2870000
+PRJ063,Corvane Group,CLI017,Everstone Awareness Drive,E-commerce Growth for Everstone Homes (Real Estate).,E-commerce Growth,active,2024-07-15,,3660000
+PRJ064,Corvane Group,CLI017,Everstone Awareness Drive,Healthcare Communications for Everstone Homes (Real Estate).,Healthcare Communications,completed,2025-02-04,2025-06-12,4390000
+PRJ065,Corvane Group,CLI017,Everstone Awareness Drive,E-commerce Growth for Everstone Homes (Real Estate).,E-commerce Growth,completed,2022-10-29,2023-07-11,4480000
+PRJ066,Corvane Group,CLI017,Everstone Market Launch,Brand Strategy for Everstone Homes (Real Estate).,Brand Strategy,completed,2024-07-18,2025-07-31,800000
+PRJ067,Corvane Group,CLI017,Everstone Loyalty Program,Brand Strategy for Everstone Homes (Real Estate).,Brand Strategy,active,2025-03-02,,1730000
+PRJ068,Corvane Group,CLI018,Kitebird Platform Migration,Customer Data Platform for Kitebird Toys (Retail).,Customer Data Platform,completed,2023-02-21,2024-05-08,540000
+PRJ069,Corvane Group,CLI018,Kitebird Seasonal Push,Performance Marketing for Kitebird Toys (Retail).,Performance Marketing,completed,2024-06-12,2025-02-12,3650000
+PRJ070,Corvane Group,CLI018,Kitebird Rebrand,Campaign Creative for Kitebird Toys (Retail).,Campaign Creative,completed,2022-04-26,2023-04-08,3550000
+PRJ071,Corvane Group,CLI018,Kitebird Product Launch,Campaign Creative for Kitebird Toys (Retail).,Campaign Creative,planned,2026-03-24,,2220000
+PRJ072,Corvane Group,CLI018,Kitebird Platform Migration,Healthcare Communications for Kitebird Toys (Retail).,Healthcare Communications,completed,2024-01-03,2024-11-27,1490000
+PRJ073,Corvane Group,CLI019,Arcadia Seasonal Push,Customer Data Platform for Arcadia Streaming (Media & Entertainment).,Customer Data Platform,completed,2024-12-09,2025-10-12,3100000
+PRJ074,Corvane Group,CLI019,Arcadia Omnichannel Rollout,Data & Analytics for Arcadia Streaming (Media & Entertainment).,Data & Analytics,completed,2024-10-04,2025-05-27,3670000
+PRJ075,Corvane Group,CLI019,Arcadia Loyalty Program,Customer Data Platform for Arcadia Streaming (Media & Entertainment).,Customer Data Platform,on_hold,2025-09-11,,1590000
+PRJ076,Corvane Group,CLI019,Arcadia Customer Retention,Performance Marketing for Arcadia Streaming (Media & Entertainment).,Performance Marketing,active,2025-11-05,,1360000
+PRJ077,Corvane Group,CLI020,Ironbridge Platform Migration,Website & App Build for Ironbridge Machinery (Manufacturing).,Website & App Build,completed,2021-07-05,2022-05-23,1990000
+PRJ078,Corvane Group,CLI020,Ironbridge Growth Sprint,Performance Marketing for Ironbridge Machinery (Manufacturing).,Performance Marketing,completed,2024-04-11,2024-10-17,750000
+PRJ079,Corvane Group,CLI021,Solace Loyalty Program,Performance Marketing for Solace Wellness (Healthcare).,Performance Marketing,completed,2020-11-04,2021-12-19,4430000
+PRJ080,Corvane Group,CLI021,Solace Customer Retention,Brand Strategy for Solace Wellness (Healthcare).,Brand Strategy,completed,2023-05-23,2024-07-23,2810000
+PRJ081,Corvane Group,CLI022,Tidewater Platform Migration,Data & Analytics for Tidewater Apparel (Retail).,Data & Analytics,active,2025-04-17,,3590000
+PRJ082,Corvane Group,CLI022,Tidewater Platform Migration,Customer Data Platform for Tidewater Apparel (Retail).,Customer Data Platform,completed,2025-01-30,2025-08-16,4040000
+PRJ083,Corvane Group,CLI022,Tidewater Loyalty Program,Data & Analytics for Tidewater Apparel (Retail).,Data & Analytics,active,2025-04-06,,690000
+PRJ084,Corvane Group,CLI022,Tidewater Market Launch,Campaign Creative for Tidewater Apparel (Retail).,Campaign Creative,active,2025-10-30,,360000
+PRJ085,Corvane Group,CLI022,Tidewater Awareness Drive,Brand Strategy for Tidewater Apparel (Retail).,Brand Strategy,on_hold,2025-04-04,,2530000
+PRJ086,Corvane Group,CLI023,Fernhill Product Launch,Data & Analytics for Fernhill Organics (Consumer Goods).,Data & Analytics,completed,2021-05-22,2022-07-06,1890000
+PRJ087,Corvane Group,CLI023,Fernhill Brand Refresh,Healthcare Communications for Fernhill Organics (Consumer Goods).,Healthcare Communications,completed,2020-06-21,2021-02-06,320000
+PRJ088,Corvane Group,CLI023,Fernhill Omnichannel Rollout,Customer Data Platform for Fernhill Organics (Consumer Goods).,Customer Data Platform,completed,2020-11-10,2021-05-30,4060000
+PRJ089,Corvane Group,CLI023,Fernhill Audience Insights,Customer Data Platform for Fernhill Organics (Consumer Goods).,Customer Data Platform,completed,2020-06-06,2020-10-10,3070000
+PRJ090,Corvane Group,CLI024,Marlowe Platform Migration,Healthcare Communications for Marlowe Private Bank (Financial Services).,Healthcare Communications,completed,2020-02-06,2020-08-04,1440000
+PRJ091,Corvane Group,CLI024,Marlowe Audience Insights,Performance Marketing for Marlowe Private Bank (Financial Services).,Performance Marketing,completed,2022-02-03,2023-01-16,2090000
+PRJ092,Corvane Group,CLI025,Polaris Awareness Drive,Brand Strategy for Polaris Cloudworks (Technology).,Brand Strategy,completed,2021-03-11,2022-04-08,2110000
+PRJ093,Corvane Group,CLI025,Polaris Omnichannel Rollout,Website & App Build for Polaris Cloudworks (Technology).,Website & App Build,completed,2024-09-05,2025-05-27,530000
+PRJ094,Corvane Group,CLI026,Redwood Seasonal Push,Customer Data Platform for Redwood Pharmacy Group (Healthcare).,Customer Data Platform,completed,2024-04-21,2025-04-05,2460000
+PRJ095,Corvane Group,CLI026,Redwood Rebrand,Brand Strategy for Redwood Pharmacy Group (Healthcare).,Brand Strategy,completed,2024-10-21,2025-11-30,3700000
+PRJ096,Corvane Group,CLI026,Redwood Rebrand,E-commerce Growth for Redwood Pharmacy Group (Healthcare).,E-commerce Growth,completed,2022-05-17,2023-08-12,3410000
+PRJ097,Corvane Group,CLI027,Saltmarsh Growth Sprint,E-commerce Growth for Saltmarsh Seafood (Consumer Goods).,E-commerce Growth,completed,2020-02-09,2021-05-17,2590000
+PRJ098,Corvane Group,CLI027,Saltmarsh Awareness Drive,E-commerce Growth for Saltmarsh Seafood (Consumer Goods).,E-commerce Growth,completed,2020-10-02,2021-07-24,880000
+PRJ099,Corvane Group,CLI027,Saltmarsh Customer Retention,Customer Data Platform for Saltmarsh Seafood (Consumer Goods).,Customer Data Platform,completed,2020-06-06,2021-04-17,1080000
+PRJ100,Corvane Group,CLI027,Saltmarsh Seasonal Push,Brand Strategy for Saltmarsh Seafood (Consumer Goods).,Brand Strategy,completed,2020-05-26,2021-02-17,2910000
+PRJ101,Corvane Group,CLI028,Tessera Audience Insights,Performance Marketing for Tessera Payments (Financial Services).,Performance Marketing,active,2025-05-08,,2420000
+PRJ102,Corvane Group,CLI028,Tessera Market Launch,Healthcare Communications for Tessera Payments (Financial Services).,Healthcare Communications,completed,2021-02-12,2021-06-24,3990000
+PRJ103,Corvane Group,CLI028,Tessera Loyalty Program,Performance Marketing for Tessera Payments (Financial Services).,Performance Marketing,completed,2025-01-21,2025-08-04,440000
+PRJ104,Corvane Group,CLI028,Tessera Omnichannel Rollout,Healthcare Communications for Tessera Payments (Financial Services).,Healthcare Communications,completed,2019-08-09,2020-06-19,2880000
+PRJ105,Corvane Group,CLI029,Upland Growth Sprint,Customer Data Platform for Upland Coffee Roasters (Consumer Goods).,Customer Data Platform,planned,2026-02-09,,1820000
+PRJ106,Corvane Group,CLI029,Upland Product Launch,Website & App Build for Upland Coffee Roasters (Consumer Goods).,Website & App Build,completed,2023-05-24,2024-08-28,3290000
+PRJ107,Corvane Group,CLI030,Vantage Audience Insights,Brand Strategy for Vantage Fitness Clubs (Consumer Services).,Brand Strategy,completed,2020-06-18,2021-04-13,4060000
+PRJ108,Corvane Group,CLI030,Vantage Rebrand,Healthcare Communications for Vantage Fitness Clubs (Consumer Services).,Healthcare Communications,completed,2022-07-17,2022-11-21,590000
+PRJ109,Corvane Group,CLI030,Vantage Audience Insights,Healthcare Communications for Vantage Fitness Clubs (Consumer Services).,Healthcare Communications,completed,2022-04-24,2023-01-13,2920000
+PRJ110,Corvane Group,CLI030,Vantage Loyalty Program,Website & App Build for Vantage Fitness Clubs (Consumer Services).,Website & App Build,active,2024-11-19,,1240000
+PRJ111,Corvane Group,CLI031,Willowby Brand Refresh,Healthcare Communications for Willowby Furniture (Retail).,Healthcare Communications,active,2025-07-11,,580000
+PRJ112,Corvane Group,CLI031,Willowby Customer Retention,Data & Analytics for Willowby Furniture (Retail).,Data & Analytics,completed,2024-11-28,2025-06-11,1780000
+PRJ113,Corvane Group,CLI032,Zenith Growth Sprint,Website & App Build for Zenith Learning (Education).,Website & App Build,completed,2021-12-13,2022-10-18,1470000
+PRJ114,Corvane Group,CLI032,Zenith Growth Sprint,Healthcare Communications for Zenith Learning (Education).,Healthcare Communications,active,2025-03-24,,3430000
+PRJ115,Corvane Group,CLI032,Zenith Customer Retention,Media Buying for Zenith Learning (Education).,Media Buying,completed,2021-01-15,2022-05-03,2040000
+PRJ116,Corvane Group,CLI032,Zenith Audience Insights,Media Buying for Zenith Learning (Education).,Media Buying,completed,2019-08-24,2020-03-30,850000
+PRJ117,Corvane Group,CLI033,Aurora Product Launch,Customer Data Platform for Aurora Electric Vehicles (Automotive).,Customer Data Platform,active,2025-06-26,,2220000
+PRJ118,Corvane Group,CLI033,Aurora Awareness Drive,Performance Marketing for Aurora Electric Vehicles (Automotive).,Performance Marketing,completed,2025-03-16,2025-07-29,2150000
+PRJ119,Corvane Group,CLI033,Aurora Market Launch,Website & App Build for Aurora Electric Vehicles (Automotive).,Website & App Build,completed,2023-12-23,2024-10-01,1700000
+PRJ120,Corvane Group,CLI033,Aurora Platform Migration,Brand Strategy for Aurora Electric Vehicles (Automotive).,Brand Strategy,completed,2024-12-31,2025-08-13,3430000
+PRJ121,Corvane Group,CLI033,Aurora Awareness Drive,Customer Data Platform for Aurora Electric Vehicles (Automotive).,Customer Data Platform,on_hold,2025-05-14,,1720000
+PRJ122,Corvane Group,CLI034,Beacon Product Launch,Customer Data Platform for Beacon Health Insurance (Healthcare).,Customer Data Platform,completed,2022-06-22,2023-03-13,430000
+PRJ123,Corvane Group,CLI034,Beacon Awareness Drive,E-commerce Growth for Beacon Health Insurance (Healthcare).,E-commerce Growth,completed,2023-07-07,2024-03-12,2450000
+PRJ124,Corvane Group,CLI034,Beacon Growth Sprint,Data & Analytics for Beacon Health Insurance (Healthcare).,Data & Analytics,completed,2023-11-15,2024-11-24,3840000
+PRJ125,Corvane Group,CLI034,Beacon Market Launch,Media Buying for Beacon Health Insurance (Healthcare).,Media Buying,active,2025-09-30,,660000
+PRJ126,Corvane Group,CLI034,Beacon Growth Sprint,Performance Marketing for Beacon Health Insurance (Healthcare).,Performance Marketing,completed,2022-07-31,2023-02-09,1600000
+PRJ127,Corvane Group,CLI035,Copperline Seasonal Push,Data & Analytics for Copperline Telecom (Telecommunications).,Data & Analytics,active,2025-07-21,,4230000
+PRJ128,Corvane Group,CLI035,Copperline Audience Insights,Customer Data Platform for Copperline Telecom (Telecommunications).,Customer Data Platform,completed,2024-02-08,2025-03-18,4130000
+PRJ129,Corvane Group,CLI035,Copperline Awareness Drive,Brand Strategy for Copperline Telecom (Telecommunications).,Brand Strategy,completed,2022-12-10,2024-01-10,2140000
+PRJ130,Corvane Group,CLI035,Copperline Market Launch,Customer Data Platform for Copperline Telecom (Telecommunications).,Customer Data Platform,completed,2020-12-06,2021-04-30,3140000
+PRJ131,Corvane Group,CLI035,Copperline Market Launch,Healthcare Communications for Copperline Telecom (Telecommunications).,Healthcare Communications,completed,2022-02-09,2023-03-07,1290000
+PRJ132,Corvane Group,CLI036,Driftwood Seasonal Push,Customer Data Platform for Driftwood Resorts (Travel).,Customer Data Platform,completed,2022-08-25,2023-07-28,4390000
+PRJ133,Corvane Group,CLI036,Driftwood Seasonal Push,Performance Marketing for Driftwood Resorts (Travel).,Performance Marketing,completed,2022-10-19,2023-12-31,2200000
+PRJ134,Corvane Group,CLI036,Driftwood Platform Migration,Website & App Build for Driftwood Resorts (Travel).,Website & App Build,completed,2024-09-15,2025-08-20,2300000
+PRJ135,Corvane Group,CLI036,Driftwood Awareness Drive,Media Buying for Driftwood Resorts (Travel).,Media Buying,completed,2023-04-11,2024-07-31,1730000
+PRJ136,Corvane Group,CLI036,Driftwood Seasonal Push,Healthcare Communications for Driftwood Resorts (Travel).,Healthcare Communications,completed,2023-10-24,2024-02-21,3600000
+PRJ137,Corvane Group,CLI037,Evergreen Market Launch,Website & App Build for Evergreen Grocers (Retail).,Website & App Build,completed,2022-08-09,2023-09-25,620000
+PRJ138,Corvane Group,CLI037,Evergreen Brand Refresh,E-commerce Growth for Evergreen Grocers (Retail).,E-commerce Growth,completed,2022-01-29,2022-12-17,3920000
+PRJ139,Corvane Group,CLI037,Evergreen Growth Sprint,Performance Marketing for Evergreen Grocers (Retail).,Performance Marketing,completed,2021-09-23,2022-05-30,3130000
+PRJ140,Corvane Group,CLI038,Foxglove Awareness Drive,Customer Data Platform for Foxglove Fashion (Retail).,Customer Data Platform,completed,2022-07-09,2023-10-28,2820000
+PRJ141,Corvane Group,CLI038,Foxglove Audience Insights,Customer Data Platform for Foxglove Fashion (Retail).,Customer Data Platform,completed,2022-04-28,2023-04-01,720000
+PRJ142,Corvane Group,CLI039,Granite Omnichannel Rollout,Website & App Build for Granite Peak Bank (Financial Services).,Website & App Build,completed,2021-01-13,2022-01-17,2150000
+PRJ143,Corvane Group,CLI039,Granite Customer Retention,Healthcare Communications for Granite Peak Bank (Financial Services).,Healthcare Communications,completed,2023-05-31,2023-10-20,2770000
+PRJ144,Corvane Group,CLI039,Granite Market Launch,Data & Analytics for Granite Peak Bank (Financial Services).,Data & Analytics,completed,2024-10-25,2025-07-26,1970000
+PRJ145,Corvane Group,CLI039,Granite Customer Retention,Customer Data Platform for Granite Peak Bank (Financial Services).,Customer Data Platform,completed,2023-11-17,2025-02-13,320000
+PRJ146,Corvane Group,CLI040,Helix Omnichannel Rollout,Media Buying for Helix Biotech (Healthcare).,Media Buying,active,2025-07-08,,1390000
+PRJ147,Corvane Group,CLI040,Helix Rebrand,Performance Marketing for Helix Biotech (Healthcare).,Performance Marketing,on_hold,2025-04-26,,480000

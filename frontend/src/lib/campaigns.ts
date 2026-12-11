@@ -42,3 +42,36 @@ export function summarizeByCampaignType(data: CampaignBudgetVsRevenue[]): TypeTo
     }))
     .sort((a, b) => b.revenue_generated - a.revenue_generated)
 }
+
+/**
+ * Revenue earned per 1 of budget, over completed campaigns only:
+ * planned and running campaigns have not earned their full revenue yet,
+ * so including them would understate the return. Null when no completed
+ * campaign has a budget.
+ */
+export function returnPerSpent(data: CampaignBudgetVsRevenue[]): number | null {
+  const completed = data.filter((row) => row.status === 'completed')
+  const budget = completed.reduce((total, row) => total + row.budget, 0)
+  if (budget <= 0) return null
+  const revenue = completed.reduce((total, row) => total + row.revenue_generated, 0)
+  return revenue / budget
+}
+
+const STATUS_ORDER = ['planned', 'active', 'paused', 'on_hold', 'completed']
+
+/** Position of a status in the lifecycle; unknown statuses sort last. */
+export function statusRank(status: string): number {
+  const index = STATUS_ORDER.indexOf(status)
+  return index === -1 ? STATUS_ORDER.length : index
+}
+
+/** Campaign counts per status, in lifecycle order (planned -> completed). */
+export function countByStatus(data: CampaignBudgetVsRevenue[]): { status: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const row of data) {
+    counts.set(row.status, (counts.get(row.status) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .map(([status, count]) => ({ status, count }))
+    .sort((a, b) => statusRank(a.status) - statusRank(b.status) || a.status.localeCompare(b.status))
+}

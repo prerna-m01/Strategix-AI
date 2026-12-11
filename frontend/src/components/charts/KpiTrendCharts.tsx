@@ -10,7 +10,13 @@ import {
 } from 'recharts'
 import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { DepartmentKPI } from '../../types/analytics'
-import { disambiguateLabel, formatAmount, formatCompact } from '../../lib/format'
+import {
+  disambiguateLabel,
+  formatAmount,
+  formatCompact,
+  formatCurrency,
+  formatMoneyCompact,
+} from '../../lib/format'
 
 
 /**
@@ -77,11 +83,26 @@ export function KpiTrendCharts({ data }: { data: DepartmentKPI[] }) {
                 <YAxis
                   tick={AXIS_TICK}
                   width={48}
-                  tickFormatter={(value: number) => formatCompact(value)}
+                  // Percentages sit in a narrow band (e.g. 84-95%); zoom to it
+                  // so year-to-year changes are visible. Lines, not bars, so a
+                  // non-zero baseline does not exaggerate.
+                  domain={
+                    unit === '%'
+                      ? [
+                          (min: number) => Math.max(0, Math.floor(min - 3)),
+                          (max: number) => Math.min(100, Math.ceil(max + 3)),
+                        ]
+                      : undefined
+                  }
+                  tickFormatter={(value: number) =>
+                    unit === 'USD' ? formatMoneyCompact(value) : formatCompact(value)
+                  }
                 />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
-                  formatter={(value) => formatAmount(Number(value))}
+                  formatter={(value) =>
+                    unit === 'USD' ? formatCurrency(Number(value)) : formatAmount(Number(value))
+                  }
                 />
                 {departmentKeys.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
                 {departmentKeys.map((key, index) => (

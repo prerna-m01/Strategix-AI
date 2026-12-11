@@ -1,5 +1,4 @@
 import { askDecisionAssistant } from '../api/ai'
-import { CitationList } from '../components/ai/CitationList'
 import { QuestionForm } from '../components/ai/QuestionForm'
 import { AppShell } from '../components/layout/AppShell'
 import { Notice } from '../components/ui/Notice'
@@ -111,8 +110,11 @@ function DecisionResult({ data }: { data: DecisionQueryResponse }) {
           />
           <ReportBlock
             title="Retrieved evidence"
-            subtitle="Passages quoted from the indexed documentation (sources below)."
-            items={report.retrieved_evidence}
+            subtitle="Relevant passages quoted from the documentation."
+            items={report.retrieved_evidence.map((item) =>
+              // Drop the "file.md (chunk 3): " source label; keep the passage.
+              item.replace(/^.+? \(chunk \d+\): /, ''),
+            )}
             empty="No documentation passages were retrieved."
           />
           <ReportBlock
@@ -129,13 +131,6 @@ function DecisionResult({ data }: { data: DecisionQueryResponse }) {
           />
         </div>
       </div>
-
-      {data.citations.length > 0 && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-3 text-sm font-semibold text-slate-800">Sources</h2>
-          <CitationList citations={data.citations} />
-        </section>
-      )}
 
       {data.final_answer && (
         <details className="rounded-xl border border-slate-200 bg-white p-5 text-sm shadow-sm">

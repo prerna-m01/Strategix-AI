@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CampaignBudgetVsRevenue } from '../types/analytics'
-import { summarizeByCampaignType } from './campaigns'
+import { countByStatus, returnPerSpent, summarizeByCampaignType } from './campaigns'
 
 function campaign(
   overrides: Partial<CampaignBudgetVsRevenue>,
@@ -55,5 +55,39 @@ describe('summarizeByCampaignType', () => {
     ])
 
     expect(row.roi_percent).toBeNull()
+  })
+})
+
+describe('returnPerSpent', () => {
+  it('uses completed campaigns only', () => {
+    expect(
+      returnPerSpent([
+        campaign({ status: 'completed', budget: 100, revenue_generated: 150 }),
+        campaign({ status: 'completed', budget: 100, revenue_generated: 50 }),
+        campaign({ status: 'active', budget: 1000, revenue_generated: 10 }),
+        campaign({ status: 'planned', budget: 500, revenue_generated: 0 }),
+      ]),
+    ).toBe(1)
+  })
+
+  it('is null when nothing has finished yet', () => {
+    expect(returnPerSpent([campaign({ status: 'planned' })])).toBeNull()
+  })
+})
+
+describe('countByStatus', () => {
+  it('counts campaigns per status in lifecycle order', () => {
+    expect(
+      countByStatus([
+        campaign({ status: 'completed' }),
+        campaign({ status: 'planned' }),
+        campaign({ status: 'completed' }),
+        campaign({ status: 'active' }),
+      ]),
+    ).toEqual([
+      { status: 'planned', count: 1 },
+      { status: 'active', count: 1 },
+      { status: 'completed', count: 2 },
+    ])
   })
 })

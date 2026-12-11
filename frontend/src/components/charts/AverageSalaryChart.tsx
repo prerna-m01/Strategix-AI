@@ -1,5 +1,5 @@
 import type { AverageSalaryByDepartment } from '../../types/analytics'
-import { formatAmount, formatCompact } from '../../lib/format'
+import { formatCurrency, formatMoneyCompact } from '../../lib/format'
 import { RankedBarChart } from './RankedBarChart'
 
 export function AverageSalaryChart({
@@ -10,8 +10,8 @@ export function AverageSalaryChart({
   return (
     <RankedBarChart
       valueName="Average salary"
-      formatValue={formatAmount}
-      formatTick={formatCompact}
+      formatValue={formatCurrency}
+      formatTick={formatMoneyCompact}
       data={data.map((row) => ({
         label: row.department_name,
         value: row.average_salary,

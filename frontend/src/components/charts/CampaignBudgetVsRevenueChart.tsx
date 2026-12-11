@@ -11,7 +11,7 @@ import {
 import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { CampaignBudgetVsRevenue } from '../../types/analytics'
 import { summarizeByCampaignType, type TypeTotal } from '../../lib/campaigns'
-import { formatAmount, formatCompact, formatRoi } from '../../lib/format'
+import { formatCurrency, formatMoneyCompact, formatRoi } from '../../lib/format'
 
 const ROW_HEIGHT = 44
 const AXIS_AND_LEGEND_HEIGHT = 60
@@ -30,8 +30,8 @@ function TypeTooltip({
     <div style={TOOLTIP_STYLE} className="bg-white px-3 py-2 shadow-sm">
       <p className="mb-1 font-medium text-slate-800">{row.campaign_type}</p>
       <p className="text-slate-500">{row.campaigns} campaign(s)</p>
-      <p className="text-slate-700">Budget: {formatAmount(row.budget)}</p>
-      <p className="text-slate-700">Revenue: {formatAmount(row.revenue_generated)}</p>
+      <p className="text-slate-700">Budget: {formatCurrency(row.budget)}</p>
+      <p className="text-slate-700">Revenue: {formatCurrency(row.revenue_generated)}</p>
       <p className="text-slate-700">ROI: {formatRoi(row.roi_percent)}</p>
     </div>
   )
@@ -57,14 +57,15 @@ export function CampaignBudgetVsRevenueChart({
   return (
     <ResponsiveContainer
       width="100%"
-      height={totals.length * ROW_HEIGHT + AXIS_AND_LEGEND_HEIGHT}
+      height="100%"
+      minHeight={totals.length * ROW_HEIGHT + AXIS_AND_LEGEND_HEIGHT}
     >
       <BarChart data={totals} layout="vertical" barGap={2} margin={{ left: 4, right: 16 }}>
         <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} horizontal={false} />
         <XAxis
           type="number"
           tick={AXIS_TICK}
-          tickFormatter={(value: number) => formatCompact(value)}
+          tickFormatter={(value: number) => formatMoneyCompact(value)}
         />
         <YAxis
           type="category"

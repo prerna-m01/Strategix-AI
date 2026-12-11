@@ -2,7 +2,7 @@ import { Login } from './components/Login'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/authState'
 import { useRoute, type RoutePath } from './lib/routes'
-import { AnalyticsPage } from './pages/AnalyticsPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { DecisionPage } from './pages/DecisionPage'
 import { KnowledgePage } from './pages/KnowledgePage'
 import { OverviewPage } from './pages/OverviewPage'
@@ -10,8 +10,8 @@ import { PredictionPage } from './pages/PredictionPage'
 import { SystemPage } from './pages/SystemPage'
 
 const PAGES: Record<RoutePath, () => React.JSX.Element> = {
-  '/': OverviewPage,
-  '/analytics': AnalyticsPage,
+  '/': DashboardPage,
+  '/overview': OverviewPage,
   '/knowledge': KnowledgePage,
   '/decision': DecisionPage,
   '/prediction': PredictionPage,
