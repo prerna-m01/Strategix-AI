@@ -4,7 +4,6 @@
 
 [![CI](https://github.com/prerna-m01/Strategix-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/prerna-m01/Strategix-AI/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/prerna-m01/Strategix-AI)
 
 Strategix AI turns a company's operational data into a dashboard a non-specialist can read: what campaigns cost versus what they earned, how each department is doing year by year, who works where, and which clients matter most. On top of the numbers, a machine-learning model estimates what a new campaign would earn, and Claude answers questions in plain language using only the company's own records and documentation.
 
