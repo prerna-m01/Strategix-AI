@@ -143,9 +143,6 @@ ANNUAL_GROWTH = {"Creative Studio": 0.05, "Media & Performance": 0.07, "Data & A
                  "Digital Experience": 0.09, "Health Communications": 0.06}
 MARGIN_BASE = {"Creative Studio": 16.0, "Media & Performance": 12.5, "Data & Analytics": 21.0,
                "Digital Experience": 17.5, "Health Communications": 19.0}
-HEADCOUNT_2025 = {"Creative Studio": 610, "Media & Performance": 540, "Data & Analytics": 380,
-                  "Digital Experience": 470, "Health Communications": 260, "Finance": 95,
-                  "People & Culture": 70, "Operations": 180}
 
 
 def between(rng: random.Random, start: date, end: date) -> date:
@@ -291,7 +288,10 @@ def campaigns(rng: random.Random, project_rows: list[dict], client_rows: list[di
     return rows
 
 
-def kpis(rng: random.Random) -> list[dict]:
+def kpis(rng: random.Random, employee_rows: list[dict]) -> list[dict]:
+    """Yearly results per department. Headcount is counted from the
+    employee list (people hired by the end of each year), so the yearly
+    table and the employee totals always agree."""
     rows = []
 
     def add(metric, value, unit, year, department):
@@ -311,11 +311,9 @@ def kpis(rng: random.Random) -> list[dict]:
                 add("Operating Margin", round(margin, 1), "%", year, department)
                 add("Client Retention Rate", round(min(97.0, rng.uniform(84, 92) + 0.6 * (year - 2021)), 1),
                     "%", year, department)
-                headcount_growth = (1 + ANNUAL_GROWTH[department] * 0.7) ** -years_back
-            else:
-                headcount_growth = 1.03 ** -years_back
-            add("Headcount", round(HEADCOUNT_2025[department] * headcount_growth * rng.uniform(0.98, 1.02)),
-                "count", year, department)
+            headcount = sum(1 for person in employee_rows
+                            if person["department"] == department and int(person["hire_date"][:4]) <= year)
+            add("Headcount", headcount, "count", year, department)
     return rows
 
 
@@ -324,14 +322,15 @@ def main() -> None:
     rng = random.Random(SEED)
     client_rows = clients(rng)
     project_rows = projects(rng, client_rows)
+    employee_rows = employees(rng)
     files = {
         "companies.csv": companies(),
         "departments.csv": departments(),
-        "employees.csv": employees(rng),
+        "employees.csv": employee_rows,
         "clients.csv": client_rows,
         "projects.csv": project_rows,
         "campaigns.csv": campaigns(rng, project_rows, client_rows),
-        "business_kpis.csv": kpis(rng),
+        "business_kpis.csv": kpis(rng, employee_rows),
     }
     for name, rows in files.items():
         print(f"{name:20} {len(rows):5} rows")

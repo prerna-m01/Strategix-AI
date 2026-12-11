@@ -27,4 +27,4 @@ uv run python -m backend.app.etl.orchestrator
 - **Growth:** every division grows each year; Data & Analytics grows fastest (about 18% a year).
 - **Margins:** Health Communications has a margin dip in 2023 and recovers in 2024.
 - **Campaign returns:** revenue = budget × a typical return for the channel × an industry factor × random variation (0.45–1.45). Email and search return the most; TV, display and out-of-home the least, and roughly a quarter of finished campaigns lose money. Planned campaigns have no revenue yet; running and paused ones show partial results.
-- **Headcount:** the yearly Headcount KPI is the reported size of each department; `employees.csv` is a sample of named staff, so the two are not expected to match.
+- **Headcount:** the yearly Headcount KPI is counted from `employees.csv` (people hired by the end of that year), so it always matches the employee list: 420 in 2025.
