@@ -3,7 +3,7 @@ from dataclasses import asdict, dataclass
 from sqlalchemy.orm import Session
 
 from backend.app.ml.pipeline import run_campaign_revenue_baseline
-from backend.app.rag.pipeline import run_rag_query
+from backend.app.rag.pipeline import build_knowledge_base, run_rag_query
 from backend.app.services.analytics_service import AnalyticsService
 
 
@@ -91,13 +91,16 @@ class KnowledgeToolResult:
     message: str
 
 
-def run_knowledge_tool(query: str) -> KnowledgeToolResult:
+def run_knowledge_tool(query: str, db: Session | None = None) -> KnowledgeToolResult:
     """Read-only wrapper around the existing RAG pipeline. Retrieval
     and generation logic are not duplicated here; a no_context or
     empty_knowledge_base result is passed through as-is rather than
     the tool inventing an answer of its own."""
     try:
-        result = run_rag_query(query)
+        if db is None:
+            result = run_rag_query(query)
+        else:
+            result = run_rag_query(query, build_knowledge_base(db=db))
     except Exception as error:
         return KnowledgeToolResult(
             status="error",

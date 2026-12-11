@@ -88,10 +88,41 @@ class RAGResult:
     citations: list[Citation]
     retrieved_chunk_count: int
     message: str
+    # "claude" when Claude wrote the answer, "extractive" for quoted lines.
+    generator: str = "extractive"
+
+
+ANSWER_SYSTEM_PROMPT = (
+    "You answer questions about a company's business and about its insights "
+    "dashboard, using only the numbered passages provided. Write for someone with "
+    "no finance background: give the direct answer first, then brief supporting "
+    "detail if it helps. Use numbers exactly as they appear; write money with $ and "
+    "round large amounts (for example $47.1M). If the passages do not contain the "
+    "answer, say so in one sentence and do not guess. Do not mention passages, "
+    "sources or documents. No headings. At most 150 words."
+)
+
+
+def _write_answer(query: str, retrieval_result, llm_provider) -> str | None:
+    """Claude's answer from the retrieved passages, or None on failure."""
+    from backend.app.llm.claude import LLMError
+
+    passages = "\n\n".join(
+        f"[{number}] {scored.chunk.section or scored.chunk.title}\n{scored.chunk.text}"
+        for number, scored in enumerate(retrieval_result.chunks, start=1)
+    )
+    try:
+        return llm_provider.generate(
+            ANSWER_SYSTEM_PROMPT, f"Passages:\n\n{passages}\n\nQuestion: {query}"
+        )
+    except LLMError:
+        return None
 
 
 def run_rag_query(
-    query: str, knowledge_base: KnowledgeBase | None = None
+    query: str,
+    knowledge_base: KnowledgeBase | None = None,
+    llm_provider=None,
 ) -> RAGResult:
     """The real entrypoint: builds the production knowledge base by
     default (or accepts a prebuilt one, e.g. for tests against
@@ -108,11 +139,21 @@ def run_rag_query(
         semantic_embedder=kb.semantic.embedder if kb.semantic else None
     ).generate(retrieval_result)
 
+    answer, generator, message = grounded.answer, "extractive", grounded.message
+    # Claude only writes an answer when relevant passages were found; an
+    # unrelated question is still refused without calling it.
+    if llm_provider is not None and grounded.status == "answered":
+        written = _write_answer(query, retrieval_result, llm_provider)
+        if written:
+            answer, generator = written, "claude"
+            message = f"Answer written by Claude from {len(retrieval_result.chunks)} passage(s)."
+
     return RAGResult(
         status=grounded.status,
         query=query,
-        answer=grounded.answer,
+        answer=answer,
         citations=grounded.citations,
         retrieved_chunk_count=len(retrieval_result.chunks),
-        message=grounded.message,
+        message=message,
+        generator=generator,
     )

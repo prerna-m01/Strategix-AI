@@ -197,13 +197,16 @@ def get_system_status(
             "detail": "Read-only multi-agent workflow over analytics, ML status and knowledge retrieval.",
         }
     )
+    llm_enabled = bool(settings.ANTHROPIC_API_KEY)
     features.append(
         {
             "name": "LLM provider",
-            "available": False,
+            "available": llm_enabled,
             "detail": (
-                "No language-model provider is configured. AI features use extractive "
-                "retrieval and deterministic templates instead."
+                f"Claude ({settings.LLM_MODEL}) writes answers and recommendations."
+                if llm_enabled
+                else "No ANTHROPIC_API_KEY set. AI features quote passages and use "
+                "templates instead of written answers."
             ),
         }
     )

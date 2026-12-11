@@ -17,7 +17,7 @@ export interface KnowledgeQueryResponse {
   citations: Citation[]
   retrieved_chunk_count: number
   message: string
-  generator: 'extractive'
+  generator: 'extractive' | 'claude'
   indexed_document_count: number
   indexed_chunk_count: number
 }

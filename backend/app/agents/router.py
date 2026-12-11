@@ -57,3 +57,48 @@ def classify_query(query: str) -> set[str]:
         active.add("knowledge")
 
     return active if active else set(SPECIALISTS)
+
+
+ROUTING_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "specialists": {
+            "type": "array",
+            "items": {"type": "string", "enum": list(SPECIALISTS)},
+        }
+    },
+    "required": ["specialists"],
+    "additionalProperties": False,
+}
+
+ROUTING_SYSTEM_PROMPT = (
+    "You route a business question to the specialists that can answer it. "
+    "analytics: current figures from the database (campaign spend and revenue, "
+    "returns, department results such as revenue, margin, retention, headcount). "
+    "forecast: the campaign revenue prediction model (estimates, its accuracy, "
+    "what drives revenue). knowledge: written information about the company, its "
+    "clients, projects, staff and departments, and how this dashboard works. "
+    "Pick every specialist the question needs, and only those."
+)
+
+
+def route_query(query: str, llm_provider=None) -> tuple[set[str], str]:
+    """Which specialists to run, and how that was decided.
+
+    Uses Claude when a provider that supports JSON output is given; the
+    answer is constrained to the known specialist names. Falls back to the
+    keyword rules when there is no provider, Claude fails, or it picks none.
+    """
+    from backend.app.llm.claude import LLMError
+
+    if llm_provider is not None and hasattr(llm_provider, "generate_json"):
+        try:
+            result = llm_provider.generate_json(
+                ROUTING_SYSTEM_PROMPT, f"Question: {query}", ROUTING_SCHEMA
+            )
+            chosen = {name for name in result.get("specialists", []) if name in SPECIALISTS}
+            if chosen:
+                return chosen, "claude"
+        except LLMError:
+            pass
+    return classify_query(query), "keywords"

@@ -81,6 +81,8 @@ function ReportBlock({
 
 function DecisionResult({ data }: { data: DecisionQueryResponse }) {
   const { report } = data
+  // Claude writes a readable answer; the template only restates findings.
+  const written = data.synthesis_provider.startsWith('Claude') && Boolean(data.final_answer)
 
   return (
     <div className="space-y-6">
@@ -89,6 +91,19 @@ function DecisionResult({ data }: { data: DecisionQueryResponse }) {
           {data.message} No answer was generated. The details below show what each
           specialist found.
         </Notice>
+      ) : written ? (
+        <section
+          aria-labelledby="decision-answer"
+          className="rounded-xl border border-brand-100 bg-brand-50/60 p-5"
+        >
+          <h2 id="decision-answer" className="mb-2 text-sm font-semibold text-slate-800">
+            Answer
+          </h2>
+          <p className="whitespace-pre-line text-sm leading-relaxed text-slate-800">
+            {data.final_answer}
+          </p>
+          <p className="mt-3 text-xs text-slate-500">Written by {data.synthesis_provider} from the findings below.</p>
+        </section>
       ) : (
         <Notice tone="good" title="Answer assembled from specialist output">
           Synthesis: {data.synthesis_provider}.
@@ -132,7 +147,7 @@ function DecisionResult({ data }: { data: DecisionQueryResponse }) {
         </div>
       </div>
 
-      {data.final_answer && (
+      {data.final_answer && !written && (
         <details className="rounded-xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
           <summary className="cursor-pointer font-semibold text-slate-800">
             Raw synthesis output

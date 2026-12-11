@@ -42,6 +42,15 @@ class Settings(BaseSettings):
     # keyless `ddgs` metasearch library; with TAVILY_API_KEY set it uses
     # Tavily's search API instead (free plan: 1,000 searches a month)
     # and falls back to ddgs if Tavily fails.
+    # Claude writes answers and recommendations when a key is set; without
+    # one the app uses its deterministic fallbacks (templates, quotes).
+    ANTHROPIC_API_KEY: str | None = None
+    LLM_MODEL: str = "claude-opus-5-5"
+    # low | medium | high | xhigh | max: trades depth for cost and speed.
+    LLM_EFFORT: str = "medium"
+    LLM_MAX_TOKENS: int = 4000
+    LLM_TIMEOUT_SECONDS: float = 60.0
+
     # Knowledge assistant semantic search: a small local embedding model
     # (downloaded once, no API key). Falls back to keyword search when
     # disabled or when the model cannot be loaded.

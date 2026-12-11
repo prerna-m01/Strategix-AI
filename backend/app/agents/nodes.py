@@ -1,5 +1,5 @@
 from backend.app.agents.llm import LLMProvider, TemplateSynthesizer
-from backend.app.agents.router import classify_query
+from backend.app.agents.router import classify_query, route_query
 from backend.app.agents.state import AgentState
 from backend.app.agents.tools import (
     run_analytics_tool,
@@ -16,6 +16,17 @@ def router_node(state: AgentState) -> dict:
     query that doesn't need e.g. the forecast specialist doesn't pay
     for an ML pipeline run it has no use for."""
     return {"active_specialists": classify_query(state["query"])}
+
+
+def make_router_node(llm_provider: LLMProvider | None = None):
+    """Router that asks Claude which specialists a question needs, falling
+    back to keyword rules (router_node) without a usable provider."""
+
+    def llm_router_node(state: AgentState) -> dict:
+        active, _method = route_query(state["query"], llm_provider)
+        return {"active_specialists": active}
+
+    return llm_router_node
 
 
 def analytics_node(state: AgentState) -> dict:
@@ -51,7 +62,9 @@ def knowledge_node(state: AgentState) -> dict:
     result with an invented answer."""
     if "knowledge" not in state["active_specialists"]:
         return {"knowledge_result": None}
-    return {"knowledge_result": run_knowledge_tool(state["query"])}
+    # The database session lets the knowledge search include the live
+    # business records, not just the documentation.
+    return {"knowledge_result": run_knowledge_tool(state["query"], db=state.get("db"))}
 
 
 def _build_synthesis_prompt(state: AgentState) -> tuple[str, list[dict], bool]:
@@ -98,6 +111,42 @@ def _build_synthesis_prompt(state: AgentState) -> tuple[str, list[dict], bool]:
     return prompt, citations, has_evidence
 
 
+TEMPLATE_DESCRIPTION = "template (deterministic assembly of specialist output; no LLM configured)"
+TEMPLATE_SYSTEM_PROMPT = (
+    "Summarize the following specialist findings into a single "
+    "grounded answer. Do not add any fact not present below."
+)
+CLAUDE_SYSTEM_PROMPT = (
+    "You are a business analyst writing for a company executive who has no finance "
+    "background. Answer the question using only the findings provided, which come "
+    "from the company's database, its revenue model and its documentation.\n"
+    "Start with a direct answer in one or two sentences. Then give up to three short "
+    "bullet points of supporting facts, and up to three practical next steps that "
+    "follow from those facts. Use numbers exactly as given; write money with $ and "
+    "round large amounts (for example $47.1M). Explain any term a non-specialist may "
+    "not know in a few words. If the findings do not cover part of the question, say "
+    "so plainly instead of guessing. Never invent figures. Keep it under 200 words."
+)
+
+
+def _claude_brief(query: str, state: AgentState) -> str:
+    """Everything Claude may use: the question plus the specialists' facts."""
+    from backend.app.agents.report import analytics_digest, build_report
+
+    report = build_report(state)
+    parts = [f"Question: {query}"]
+    analytics = state.get("analytics_result")
+    if analytics is not None and analytics.status == "ok":
+        parts.append("Business figures:\n" + "\n".join(f"- {line}" for line in analytics_digest(analytics)))
+    for title, key in (
+        ("Revenue model", "predictions"),
+        ("Documentation and records", "retrieved_evidence"),
+    ):
+        if report[key]:
+            parts.append(f"{title}:\n" + "\n".join(f"- {line}" for line in report[key]))
+    return "\n\n".join(parts)
+
+
 def make_synthesis_node(llm_provider: LLMProvider | None = None):
     """Final synthesis node. Combines whatever the activated
     specialists returned into one answer, and reports source
@@ -125,17 +174,36 @@ def make_synthesis_node(llm_provider: LLMProvider | None = None):
                 ),
             }
 
-        system_prompt = (
-            "Summarize the following specialist findings into a single "
-            "grounded answer. Do not add any fact not present below."
-        )
-        answer = provider.generate(system_prompt, prompt)
+        if isinstance(provider, TemplateSynthesizer):
+            return {
+                "status": "answered",
+                "final_answer": provider.generate(TEMPLATE_SYSTEM_PROMPT, prompt),
+                "citations": citations,
+                "message": "Synthesized from specialist output.",
+                "synthesis_provider": TEMPLATE_DESCRIPTION,
+            }
+
+        from backend.app.llm.claude import LLMError
+
+        try:
+            answer = provider.generate(
+                CLAUDE_SYSTEM_PROMPT, _claude_brief(state.get("query", ""), state)
+            )
+        except LLMError as error:
+            return {
+                "status": "answered",
+                "final_answer": TemplateSynthesizer().generate(TEMPLATE_SYSTEM_PROMPT, prompt),
+                "citations": citations,
+                "message": f"Claude was unavailable ({error}); showing the template summary.",
+                "synthesis_provider": f"{TEMPLATE_DESCRIPTION} (Claude unavailable)",
+            }
 
         return {
             "status": "answered",
             "final_answer": answer,
             "citations": citations,
-            "message": "Synthesized from specialist output.",
+            "message": "Answer written by Claude from the specialists' findings.",
+            "synthesis_provider": getattr(provider, "name", type(provider).__name__),
         }
 
     return synthesis_node
