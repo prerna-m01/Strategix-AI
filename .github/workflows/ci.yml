@@ -59,6 +59,15 @@ jobs:
       - name: Run tests
         run: uv run pytest -q
 
+  docker:
+    name: Docker image (build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the deployment image
+        run: docker build -t strategix-ai:ci .
+
   frontend:
     name: Frontend (lint + tests + build)
     runs-on: ubuntu-latest

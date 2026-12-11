@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -70,6 +71,26 @@ class Settings(BaseSettings):
     # Per network call (search, and each page fetch).
     WEB_SEARCH_TIMEOUT_SECONDS: float = 8.0
     TAVILY_API_KEY: str | None = None
+
+    # Built dashboard (frontend/dist) to serve from the API's own address,
+    # as in the Docker image. Unset in local development (Vite serves it).
+    FRONTEND_DIST: str | None = None
+
+    # Demo deployment: load the bundled demo dataset into an empty database
+    # and create a read-only demo login. See backend/app/etl/prepare_demo.py.
+    DEMO_SEED: bool = False
+    DEMO_USER_EMAIL: str | None = None
+    DEMO_USER_PASSWORD: str | None = None
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def use_psycopg_driver(cls, value: str) -> str:
+        """Hosting providers hand out postgres:// or postgresql:// URLs;
+        SQLAlchemy needs the psycopg (v3) driver named explicitly."""
+        for prefix in ("postgres://", "postgresql://"):
+            if value.startswith(prefix):
+                return "postgresql+psycopg://" + value[len(prefix):]
+        return value
 
     @property
     def cors_origins(self) -> list[str]:

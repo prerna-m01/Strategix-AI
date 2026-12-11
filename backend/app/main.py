@@ -1,7 +1,10 @@
 import threading
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.router import router as api_router
@@ -113,9 +116,16 @@ app.include_router(api_router)
 # Root Endpoint
 # ============================================================
 
-@app.get("/")
-async def root():
-    return {
-        "message": "Welcome to Strategix AI",
-        "version": settings.APP_VERSION,
-    }
+if settings.FRONTEND_DIST and Path(settings.FRONTEND_DIST, "index.html").is_file():
+    # Deployed: the built dashboard is served from the same address as the
+    # API, so the session cookie needs no cross-site setup. Routing is
+    # hash-based (#/...), so index.html at "/" covers every page.
+    app.mount("/", StaticFiles(directory=settings.FRONTEND_DIST, html=True), name="dashboard")
+else:
+
+    @app.get("/")
+    async def root():
+        return {
+            "message": "Welcome to Strategix AI",
+            "version": settings.APP_VERSION,
+        }

@@ -8,6 +8,20 @@ from backend.app.database.session import get_db
 from backend.app.models.user import User
 
 
+# Accounts with this role (e.g. the public demo login) can read everything
+# and use the assistants, but cannot create, change or delete records.
+READ_ONLY_ROLE = "Viewer"
+_SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+# POST endpoints that only read data (questions and estimates).
+_READ_ONLY_POST_PREFIXES = ("/api/v1/ai/", "/api/v1/ml/campaign-revenue/estimate")
+
+
+def _allowed_for_viewers(request: Request) -> bool:
+    if request.method in _SAFE_METHODS:
+        return True
+    return request.method == "POST" and request.url.path.startswith(_READ_ONLY_POST_PREFIXES)
+
+
 # Optional: browsers authenticate with the session cookie instead.
 security = HTTPBearer(auto_error=False)
 
@@ -66,6 +80,12 @@ def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="User account is inactive",
+        )
+
+    if user.role == READ_ONLY_ROLE and not _allowed_for_viewers(request):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account can view data but not change it.",
         )
 
     return user

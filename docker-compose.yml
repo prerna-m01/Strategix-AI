@@ -1,0 +1,45 @@
+# The whole app with one command:
+#
+#   docker compose up --build
+#
+# Then open http://localhost:8000 and sign in with the demo login below.
+# Data is fictional (Corvane Group) and loaded on first start.
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: strategix
+      POSTGRES_PASSWORD: strategix-local-only
+      POSTGRES_DB: strategix_ai
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strategix -d strategix_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://strategix:strategix-local-only@db:5432/strategix_ai
+      # Local-only values. Use your own secrets for anything public.
+      SECRET_KEY: change-me-local-only-secret-key-0123456789abcdef
+      ENVIRONMENT: docker
+      DEBUG: "false"
+      COOKIE_SECURE: "false"   # plain http on localhost
+      DEMO_SEED: "true"
+      DEMO_USER_EMAIL: demo@corvane.example
+      DEMO_USER_PASSWORD: corvane-demo
+      SEMANTIC_SEARCH_ENABLED: "true"
+      # Optional: written answers from Claude.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+volumes:
+  db-data:
