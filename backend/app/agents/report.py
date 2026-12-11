@@ -144,12 +144,28 @@ def build_report(state: AgentState) -> dict:
 
     forecast = state.get("forecast_result")
     if forecast is not None:
-        if forecast.status == "trained" and forecast.metrics:
+        if forecast.status == "trained" and forecast.metrics and forecast.beats_baseline:
             metrics = forecast.metrics
+            baseline = forecast.baseline_metrics or {}
+            text = (
+                f"Campaign revenue model tested on {metrics['n_test']} campaign(s) it had not seen: "
+                f"typical error ${metrics['mae']:,.0f}"
+            )
+            if baseline:
+                text += f" versus ${baseline['mae']:,.0f} for always guessing the average"
+            if metrics.get("r2") is not None:
+                text += f"; it explains {metrics['r2']:.0%} of the variation in revenue"
+            predictions.append(text + ".")
+            if forecast.drivers:
+                top = ", ".join(
+                    f"{driver['feature'].replace('_', ' ')} ({driver['importance']:.0%})"
+                    for driver in forecast.drivers[:3]
+                )
+                predictions.append(f"What drives campaign revenue most: {top}.")
+        elif forecast.status == "trained" and forecast.metrics:
             predictions.append(
-                f"Mean-baseline revenue model evaluated on {metrics['n_test']} held-out campaign(s): "
-                f"MAE {metrics['mae']:,.2f}, RMSE {metrics['rmse']:,.2f}. This baseline always predicts "
-                "the training-set mean; it is a reference point, not a business forecast."
+                "The campaign revenue model did not beat always guessing the average on "
+                "unseen campaigns, so no forecast is offered."
             )
         else:
             predictions.append(f"No prediction available: {forecast.message}")

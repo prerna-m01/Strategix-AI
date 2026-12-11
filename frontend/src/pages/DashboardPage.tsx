@@ -10,6 +10,7 @@ import { ClientProjectTable } from '../components/tables/ClientProjectTable'
 import { DepartmentKpiTable } from '../components/tables/DepartmentKpiTable'
 import { Glossary } from '../components/ui/Glossary'
 import { Notice } from '../components/ui/Notice'
+import { RevenueEstimator } from '../components/RevenueEstimator'
 import { RefreshButton } from '../components/ui/RefreshButton'
 import { StageStrip } from '../components/ui/StageStrip'
 import { useAnalyticsBundle } from '../hooks/useAnalyticsBundle'
@@ -104,6 +105,18 @@ export function DashboardPage() {
           >
             {(data) => <CampaignBudgetVsRevenueChart data={data} />}
           </SectionCard>
+          <section
+            aria-labelledby="estimator-heading"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
+            <h3 id="estimator-heading" className="text-sm font-semibold text-slate-800">
+              What would a new campaign earn?
+            </h3>
+            <p className="mb-4 mt-0.5 text-xs text-slate-500">
+              A machine-learning model trained on our finished campaigns estimates the revenue.
+            </p>
+            <RevenueEstimator />
+          </section>
           <SectionCard
             title="Top campaigns by revenue"
             description="Net return is earned minus spent. ROI is that as a percentage of what was spent."

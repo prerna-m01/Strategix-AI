@@ -3,6 +3,8 @@ import type {
   CampaignRevenueModelStatus,
   DecisionQueryResponse,
   KnowledgeQueryResponse,
+  RevenueEstimate,
+  RevenueEstimateInput,
   SystemStatus,
 } from '../types/ai'
 
@@ -28,6 +30,9 @@ export const askDecisionAssistant = (token: string, question: string) =>
 
 export const getCampaignRevenueModelStatus = (token: string) =>
   apiFetch<CampaignRevenueModelStatus>('/ml/campaign-revenue/status', token)
+
+export const estimateCampaignRevenue = (token: string, input: RevenueEstimateInput) =>
+  apiPost<RevenueEstimate>('/ml/campaign-revenue/estimate', input, token)
 
 export const getSystemStatus = (token: string) =>
   apiFetch<SystemStatus>('/system/status', token, AI_TIMEOUT_MS)

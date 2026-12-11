@@ -142,6 +142,7 @@ def test_extract_campaign_revenue_dataset_joins_correctly():
         assert row["campaign_type"] == "Email"
         assert row["project_type"] == "Digital"
         assert row["company_industry"] == "Retail"
+        assert row["client_industry"] == "Test"
         assert row["company_id"] == company.id
     finally:
         _cleanup(
@@ -186,6 +187,7 @@ def test_build_feature_target_frame_separates_target_from_features():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             }
         ]
     )
@@ -213,6 +215,7 @@ def test_build_feature_target_frame_one_hot_encodes_categoricals():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
             {
                 "campaign_id": 2,
@@ -228,6 +231,7 @@ def test_build_feature_target_frame_one_hot_encodes_categoricals():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
         ]
     )
@@ -258,6 +262,7 @@ def test_build_feature_target_frame_drops_rows_with_null_feature_or_target():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
             {
                 # missing budget - must be dropped, not imputed
@@ -274,6 +279,7 @@ def test_build_feature_target_frame_drops_rows_with_null_feature_or_target():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
             {
                 # missing target - must be dropped
@@ -290,6 +296,7 @@ def test_build_feature_target_frame_drops_rows_with_null_feature_or_target():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
         ]
     )
@@ -318,6 +325,7 @@ def test_build_feature_target_frame_never_leaks_excluded_columns():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             }
         ]
     )
@@ -363,6 +371,7 @@ def _synthetic_xy(n: int) -> tuple[pd.DataFrame, pd.Series]:
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             }
         )
     return build_feature_target_frame(_raw_frame(rows))
@@ -489,6 +498,8 @@ def test_run_campaign_revenue_baseline_trains_when_enough_data_exists():
             campaign_type=campaign_types[i % len(campaign_types)],
             budget=10000 * (i + 1),
             revenue_generated=10000 * (i + 1) * 1.2,
+            # Only finished campaigns are learned from.
+            status="completed",
         )
         campaigns.append(campaign)
 

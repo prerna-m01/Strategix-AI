@@ -51,10 +51,13 @@ class ForecastToolResult:
     minimum_required: int
     message: str
     metrics: dict | None
+    baseline_metrics: dict | None = None
+    beats_baseline: bool = False
+    drivers: list | None = None
 
 
 def run_forecast_tool(db: Session) -> ForecastToolResult:
-    """Read-only wrapper around the existing ML baseline pipeline. No
+    """Read-only wrapper around the campaign revenue model pipeline. No
     model is trained differently here; an insufficient_data result is
     passed through as-is rather than reinterpreted as a prediction."""
     try:
@@ -74,6 +77,9 @@ def run_forecast_tool(db: Session) -> ForecastToolResult:
         minimum_required=result.minimum_required,
         message=result.message,
         metrics=asdict(result.metrics) if result.metrics else None,
+        baseline_metrics=asdict(result.baseline_metrics) if result.baseline_metrics else None,
+        beats_baseline=result.beats_baseline,
+        drivers=result.model.drivers if result.model else None,
     )
 
 

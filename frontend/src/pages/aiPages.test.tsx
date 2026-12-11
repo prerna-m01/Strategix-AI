@@ -185,15 +185,19 @@ describe('AI pages', () => {
         target: 'revenue_generated',
         features: ['budget', 'campaign_type'],
         excluded_columns: ['net_return'],
-        model_type: 'DummyRegressor (mean baseline)',
+        model_type: 'Gradient boosting (log scale), checked against a mean baseline',
         status: 'insufficient_data',
         row_count: 0,
         minimum_required: 30,
         recommended_for_production: 200,
         message: 'Only 0 usable campaign row(s) after cleaning. No model was trained.',
         metrics: null,
+        baseline_metrics: null,
+        beats_baseline: false,
+        drivers: [],
+        feature_options: {},
         prediction_available: false,
-        prediction_unavailable_reason: 'Per-campaign predictions are not offered.',
+        prediction_unavailable_reason: 'Not enough finished campaigns to train a model yet.',
       },
     })
     renderPage(<PredictionPage />)
@@ -204,5 +208,55 @@ describe('AI pages', () => {
     expect(screen.getByText('No evaluation metrics')).toBeInTheDocument()
     expect(screen.queryByText('MAE')).not.toBeInTheDocument()
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
+  })
+
+  it('revenue estimator shows the model accuracy and an estimate with a range', async () => {
+    const metrics = { mae: 178000, rmse: 242000, r2: 0.72, n_train: 527, n_test: 132 }
+    mockApi({
+      '/auth/me': ME,
+      '/ml/campaign-revenue/status': {
+        use_case: 'Campaign revenue prediction',
+        problem_type: 'Supervised regression',
+        target: 'revenue_generated',
+        features: ['budget', 'campaign_type', 'project_type', 'client_industry'],
+        excluded_columns: [],
+        model_type: 'Gradient boosting',
+        status: 'trained',
+        row_count: 659,
+        minimum_required: 30,
+        recommended_for_production: 200,
+        message: 'Trained.',
+        metrics,
+        baseline_metrics: { ...metrics, mae: 361000, r2: -0.01 },
+        beats_baseline: true,
+        drivers: [
+          { feature: 'budget', importance: 0.84 },
+          { feature: 'campaign_type', importance: 0.12 },
+        ],
+        feature_options: {
+          campaign_type: ['Email', 'Search'],
+          project_type: ['Brand Strategy'],
+          client_industry: ['Retail'],
+        },
+        prediction_available: true,
+        prediction_unavailable_reason: '',
+      },
+      '/ml/campaign-revenue/estimate': {
+        estimate: 476781,
+        low: 276270,
+        high: 749499,
+        currency: 'USD',
+      },
+    })
+    renderPage(<PredictionPage />)
+
+    expect(
+      await screen.findByText(/typical error \$178K, 51% smaller than guessing the average/),
+    ).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Estimate revenue' }))
+
+    expect(await screen.findByText('$476,781')).toBeInTheDocument()
+    expect(screen.getByText('Likely between $276,270 and $749,499')).toBeInTheDocument()
+    expect(screen.getByText('That is $2.38 back for every $1 spent')).toBeInTheDocument()
   })
 })

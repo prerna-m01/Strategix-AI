@@ -89,7 +89,7 @@ def _seed_campaigns(db, count):
         db.add(Campaign(campaign_id=f"FX-{number}", project_id=project.id,
                         campaign_name=f"Fixture Campaign {number}",
                         campaign_type="Social" if number % 2 else "Search",
-                        status="active", start_date=date(2024, 1, 1), budget=budget,
+                        status="completed", start_date=date(2024, 1, 1), budget=budget,
                         revenue_generated=budget * (0.5 if number == 0 else 1.5)))
     db.commit()
 
@@ -275,7 +275,55 @@ def test_ml_status_reports_real_metrics_when_enough_fixture_rows(api, headers, s
     assert body["row_count"] == 40
     assert body["metrics"]["n_test"] == 8
     assert body["metrics"]["n_train"] == 32
-    assert body["prediction_available"] is False
+    assert body["baseline_metrics"]["n_test"] == 8
+    # Estimates are offered exactly when the model beats the average.
+    assert body["prediction_available"] is body["beats_baseline"]
+
+
+def test_revenue_estimate_returns_a_range_for_known_inputs(api, headers, sqlite_db):
+    _seed_campaigns(sqlite_db, 40)
+    status_body = api.get("/api/v1/ml/campaign-revenue/status", headers=headers).json()
+    assert status_body["beats_baseline"] is True
+    assert status_body["feature_options"]["campaign_type"] == ["Search", "Social"]
+
+    response = api.post(
+        "/api/v1/ml/campaign-revenue/estimate",
+        headers=headers,
+        json={"budget": 3000, "campaign_type": "Search", "project_type": "Brand",
+              "client_industry": "i"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["currency"] == "USD"
+    assert 0 <= body["low"] <= body["estimate"] <= body["high"]
+
+
+def test_revenue_estimate_rejects_unknown_channel(api, headers, sqlite_db):
+    _seed_campaigns(sqlite_db, 40)
+
+    response = api.post(
+        "/api/v1/ml/campaign-revenue/estimate",
+        headers=headers,
+        json={"budget": 3000, "campaign_type": "Carrier pigeon", "project_type": "Brand",
+              "client_industry": "i"},
+    )
+
+    assert response.status_code == 422
+    assert "campaign type" in response.json()["detail"]
+
+
+def test_revenue_estimate_unavailable_without_enough_data(api, headers, sqlite_db):
+    _seed_campaigns(sqlite_db, 5)
+
+    response = api.post(
+        "/api/v1/ml/campaign-revenue/estimate",
+        headers=headers,
+        json={"budget": 3000, "campaign_type": "Search", "project_type": "Brand",
+              "client_industry": "i"},
+    )
+
+    assert response.status_code == 409
 
 
 # ------------------------------------------------------------------- system

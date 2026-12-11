@@ -70,8 +70,26 @@ export interface CampaignRevenueModelStatus {
   recommended_for_production: number
   message: string
   metrics: ModelMetrics | null
+  baseline_metrics: ModelMetrics | null
+  beats_baseline: boolean
+  drivers: { feature: string; importance: number }[]
+  feature_options: Record<string, string[]>
   prediction_available: boolean
   prediction_unavailable_reason: string
+}
+
+export interface RevenueEstimateInput {
+  budget: number
+  campaign_type: string
+  project_type: string
+  client_industry: string
+}
+
+export interface RevenueEstimate {
+  estimate: number
+  low: number
+  high: number
+  currency: 'USD'
 }
 
 export interface FeatureStatus {
