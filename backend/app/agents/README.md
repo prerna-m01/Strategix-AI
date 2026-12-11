@@ -1,4 +1,17 @@
-# Sprint 7 — LangGraph Multi-Agent System
+# Decision Assistant (multi-agent workflow)
+
+## Current state (December 2026)
+
+- **Claude routes and writes.** With `ANTHROPIC_API_KEY` set, Claude picks the specialists (structured output limited to analytics, forecast and knowledge) and writes the answer and next steps from a digest of their findings. Without a key, keyword routing and a deterministic template are used.
+- **Specialists are read-only:** analytics (AnalyticsService), forecast (the gradient-boosting revenue model) and knowledge (hybrid search including live business records).
+- **No evidence, no answer:** when no specialist finds real evidence the result is `insufficient_evidence` and Claude is not called.
+- Code: `graph.py`, `nodes.py`, `router.py`, `report.py`, and `backend/app/llm/claude.py`. See `docs/architecture.md`.
+
+The notes below are the original sprint write-up, kept for history.
+
+---
+
+## Sprint 7 — LangGraph Multi-Agent System
 
 This documents the decisions made building the first multi-agent
 workflow, grounded only in what the project already supports (Sprint

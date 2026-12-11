@@ -45,10 +45,6 @@ class Settings(BaseSettings):
     # Upper bound on natural-language questions sent to the AI endpoints.
     AI_MAX_QUESTION_LENGTH: int = 1000
 
-    # Knowledge assistant web search. Without a key it uses the free,
-    # keyless `ddgs` metasearch library; with TAVILY_API_KEY set it uses
-    # Tavily's search API instead (free plan: 1,000 searches a month)
-    # and falls back to ddgs if Tavily fails.
     # Claude writes answers and recommendations when a key is set; without
     # one the app uses its deterministic fallbacks (templates, quotes).
     ANTHROPIC_API_KEY: str | None = None
@@ -65,12 +61,6 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
     # Where the model files are cached; None uses fastembed's default.
     EMBEDDING_CACHE_DIR: str | None = None
-
-    WEB_SEARCH_ENABLED: bool = True
-    WEB_SEARCH_MAX_RESULTS: int = 5
-    # Per network call (search, and each page fetch).
-    WEB_SEARCH_TIMEOUT_SECONDS: float = 8.0
-    TAVILY_API_KEY: str | None = None
 
     # Built dashboard (frontend/dist) to serve from the API's own address,
     # as in the Docker image. Unset in local development (Vite serves it).

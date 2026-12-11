@@ -1,4 +1,18 @@
-# RAG Phase 1 — Retrieval Foundation
+# Knowledge Assistant (RAG)
+
+## Current state (December 2026)
+
+- **Search is hybrid.** Passages are split by markdown section and indexed for meaning (local `BAAI/bge-small-en-v1.5` embeddings through fastembed, no API key, vectors cached per passage) and for keywords (TF-IDF with stemming and two-word phrases). Ranking is 75% meaning, 25% keywords.
+- **Off-topic questions are refused.** A passage counts if its meaning is close (similarity at least 0.55) or it passes the keyword-coverage check; otherwise the answer is `no_context`.
+- **Business records are searchable.** A document generated from the live database (departments, staff, clients, projects, campaigns, KPIs) is indexed alongside the docs.
+- **Claude writes the answer** from the retrieved passages when `ANTHROPIC_API_KEY` is set; otherwise the best-matching lines are quoted.
+- Code: `pipeline.py`, `retriever.py`, `semantic.py`, `generator.py`, `business_data.py`. See `docs/architecture.md`.
+
+The notes below are the original phase write-up, kept for history.
+
+---
+
+## RAG Phase 1 — Retrieval Foundation
 
 This documents the decisions made while building the RAG (Retrieval-
 Augmented Generation) knowledge base, per the actual documents, models,

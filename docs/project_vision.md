@@ -13,10 +13,10 @@ brings together four kinds of capability in one product:
 
 | Capability | What it gives an executive | How it is built today |
 | --- | --- | --- |
-| **Business Intelligence** | KPI tiles, campaign budget vs. revenue, headcount, project status, client and department breakdowns | 9 read-only analytics endpoints and a 6-page React dashboard |
-| **Knowledge retrieval (RAG)** | Answers to questions about the documentation, each with the exact passage it came from | TF-IDF retrieval with extractive, cited answers |
-| **Multi-agent decision support** | A question sent to the right specialists (analytics, forecast, knowledge), with every step, fact and piece of evidence shown | Fixed LangGraph workflow plus a deterministic synthesis step |
-| **Machine learning** | Campaign revenue prediction, shown only once there is enough data to be honest about it | scikit-learn baseline pipeline with leakage-safe features |
+| **Business Intelligence** | Summary cards, campaign results by channel, yearly department results, people and clients | 9 read-only analytics endpoints and a one-page branded React dashboard |
+| **Knowledge retrieval (RAG)** | Plain-language answers about the company and the dashboard | Hybrid search (local embeddings + TF-IDF) over docs and live records; Claude writes the answer |
+| **Multi-agent decision support** | A question sent to the right specialists (analytics, forecast, knowledge), with an answer, next steps and every finding shown | LangGraph workflow; Claude routes and writes, with keyword and template fallbacks |
+| **Machine learning** | An estimate of what a new campaign would earn, with a likely range | Gradient boosting on finished campaigns, served only when it beats a mean baseline (R² 0.72 vs −0.01) |
 
 The demo client is **Corvane Group**, a fictional London-based agency
 with five client-facing divisions (Creative Studio, Media & Performance,
@@ -72,21 +72,22 @@ Synthetic CSV datasets ──► ETL (validate → transform → idempotent load
   idempotent (existing rows are skipped, never overwritten). If a
   company name is ambiguous, the load stops rather than guessing. It
   never merges or deletes data.
-- **Deterministic agents.** The LangGraph chain uses keyword routing
-  and specialists that can only read data. There is no generated SQL
-  and no autonomous loops. An `LLMProvider` hook lets an LLM be added
-  later without redesigning anything.
-- **Honest ML.** No model is trained until there are at least 30 usable
-  rows. Features that leak the target are excluded. Results are
-  measured with MAE, RMSE and R² on held-out rows.
-- **Quality gates.** 211 backend tests (pytest) and 44 frontend tests
-  (Vitest), plus oxlint, a TypeScript type check and an Alembic drift
-  check.
+- **Grounded agents.** The LangGraph chain runs specialists that can
+  only read data; Claude routes and writes from their findings only,
+  with no generated SQL and no autonomous loops. Without an API key the
+  same chain runs on keyword routing and templates.
+- **Honest ML.** The model learns from finished campaigns only, excludes
+  features that leak the target, and serves estimates only when it beats
+  a mean baseline on held-out campaigns.
+- **Quality gates.** 250 backend tests (pytest) and 50 frontend tests
+  (Vitest), oxlint, a TypeScript type check, an Alembic drift check and
+  a Docker build, all in CI.
 
 **Stack:** Python 3.11, FastAPI, SQLAlchemy 2.0, PostgreSQL (psycopg 3),
-Alembic, Pydantic, pandas, scikit-learn, LangGraph, JWT/bcrypt ·
+Alembic, Pydantic, pandas, scikit-learn, fastembed, LangGraph,
+Anthropic SDK (Claude), JWT/bcrypt ·
 React 19, TypeScript, Vite, Tailwind CSS 4, Recharts · pytest, Vitest,
-uv, npm.
+uv, npm, Docker, GitHub Actions, Render.
 
 ## When
 

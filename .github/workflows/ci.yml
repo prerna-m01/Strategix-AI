@@ -37,7 +37,6 @@ jobs:
       # CI-only values for a throwaway database; not real secrets.
       DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/strategix_ai_test
       SECRET_KEY: ci-only-signing-key-not-used-anywhere-else-0123456789
-      WEB_SEARCH_ENABLED: "false"
 
     steps:
       - uses: actions/checkout@v4

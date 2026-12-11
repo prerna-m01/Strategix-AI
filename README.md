@@ -1,642 +1,128 @@
-# 🚀 Strategix AI
+# Strategix AI
 
-> **AI Executive Decision Intelligence Platform**
-> **Demo client:** Corvane Group, a fictional marketing & communications agency
+**A business-insights dashboard with AI answers, semantic search and a revenue model, shown on a fictional marketing agency.**
 
-🚧 **Project Status: Under Active Development**. See [Status](#-status) and [Running Locally](#️-running-locally).
+[![CI](https://github.com/prerna-m01/Strategix-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/prerna-m01/Strategix-AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/prerna-m01/Strategix-AI)
 
-Strategix AI is an enterprise-focused AI platform being developed to demonstrate how **Business Intelligence, Machine Learning, Retrieval-Augmented Generation (RAG), and Multi-Agent AI** can be combined to support executive-level business decision-making.
+Strategix AI turns a company's operational data into a dashboard a non-specialist can read: what campaigns cost versus what they earned, how each department is doing year by year, who works where, and which clients matter most. On top of the numbers, a machine-learning model estimates what a new campaign would earn, and Claude answers questions in plain language using only the company's own records and documentation.
 
-The platform is being built incrementally, beginning with a modular backend and enterprise business data layer before progressing toward analytics, machine learning, AI agents, RAG, dashboards, and deployment.
+The demo client is **Corvane Group**, a fictional London agency. Every name and figure in the dataset is invented.
 
-All business data is fictional: Corvane Group, its people, clients and figures are invented for demonstration.
+![Dashboard](docs/screenshots/dashboard.png)
 
----
+| Campaign results by channel | Revenue estimator |
+|---|---|
+| ![Campaigns](docs/screenshots/campaigns.png) | ![Revenue estimator](docs/screenshots/revenue-estimator.png) |
 
-# 📌 Overview
-
-Strategix AI aims to transform enterprise business data into actionable intelligence.
-
-The long-term platform will allow executives to:
-
-* Monitor business KPIs
-* Analyze companies, employees, clients, projects, and campaigns
-* Identify business risks
-* Detect opportunities
-* Forecast business performance
-* Query organizational knowledge
-* Receive AI-generated strategic recommendations
-* Interact with specialized AI agents
-
-The current implementation provides the enterprise backend and business data layer, an executive analytics dashboard, a documentation knowledge assistant, and a multi-agent decision workflow. Each one reports honestly when the data or evidence is insufficient.
+![Yearly results](docs/screenshots/yearly-results.png)
 
 ---
 
-# 🎯 Problem Statement
+## What it does
 
-Large organizations generate data across multiple business functions including:
+| Feature | How it works |
+|---|---|
+| **Dashboard** | One branded page with a sticky section menu: summary cards (including "return per $1 spent"), campaign results by channel, yearly department results and trends, people and clients. Plain-language titles and a built-in glossary. |
+| **Revenue estimator** | A gradient-boosting model trained on finished campaigns estimates revenue from budget, channel, project type and client industry, with a likely range. It is scored against a "guess the average" baseline on campaigns it has not seen (R² 0.72 vs −0.01, 51% smaller error on the demo data) and only serves estimates when it beats it. |
+| **Ask a question** (`#/knowledge`) | Hybrid search over the documentation and the live business records: a local embedding model (bge-small, no API key) for meaning plus TF-IDF for keywords. Claude writes the answer from the retrieved passages; unrelated questions are refused without calling it. |
+| **Get a recommendation** (`#/decision`) | A LangGraph workflow: Claude routes the question to analytics, forecast and knowledge specialists, then writes an answer and next steps from their findings. |
+| **Works without a key** | With no `ANTHROPIC_API_KEY`, routing falls back to keyword rules, answers are quoted lines and recommendations come from templates. |
+| **Security** | Sessions in an HttpOnly, SameSite=Strict cookie (no tokens in the browser); bcrypt passwords; a read-only "Viewer" role for the public demo login. |
 
-* Finance
-* Marketing
-* Operations
-* Human Resources
-* Client Management
-* Projects
-* Campaigns
-
-Traditional reporting systems primarily present information through dashboards and reports.
-
-Executives still need to manually connect information across different business areas to understand:
-
-* What is happening?
-* Why is it happening?
-* What risks exist?
-* Where are opportunities?
-* What should happen next?
-
-Strategix AI is designed to eventually provide an intelligent layer over this business data.
-
----
-
-# 💡 Vision
-
-The long-term vision is to build an **Executive Decision Intelligence Platform** capable of combining structured enterprise data with AI reasoning.
-
-The intended flow is:
+## Architecture
 
 ```text
-Enterprise Data
-       │
-       ▼
-Data & Business Intelligence Layer
-       │
-       ▼
-Analytics + Machine Learning
-       │
-       ▼
-Knowledge Retrieval (RAG)
-       │
-       ▼
-Specialized AI Agents
-       │
-       ▼
-Executive Strategy Agent
-       │
-       ▼
-Strategic Recommendations
+Browser ──► FastAPI ─┬─ /api/v1 (JWT in an HttpOnly cookie, or Bearer for scripts)
+                     │    ├─ Analytics API ───────► services ─► repositories ─► PostgreSQL
+                     │    ├─ Revenue model ───────► scikit-learn (trained on finished campaigns)
+                     │    ├─ Ask a question ──────► hybrid search (fastembed + TF-IDF) ─► Claude
+                     │    └─ Recommendations ─────► LangGraph: router ─► specialists ─► Claude
+                     └─ / (the built React dashboard, same origin)
 ```
 
-The project is intentionally being developed in stages so that the AI layer is built on top of a reliable enterprise data and software architecture.
+More detail: [docs/architecture.md](docs/architecture.md).
 
----
+**Stack:** Python 3.11, FastAPI, SQLAlchemy 2, PostgreSQL, Alembic, pandas, scikit-learn, fastembed, LangGraph, Anthropic SDK (Claude Opus 5.5) · React 19, TypeScript, Vite, Tailwind CSS 4, Recharts · pytest, Vitest, GitHub Actions, Docker.
 
-# 🏗️ Current Architecture
+## Run it
 
-```text
-                React + TypeScript dashboard (frontend/)
-                            │  /api/v1 via the Vite dev proxy
-                            ▼
-                     FastAPI application
-                            │  JWT bearer auth on every business & AI route
-     ┌──────────────┬───────┴───────┬───────────────┬──────────────┐
-     ▼              ▼               ▼               ▼              ▼
- Business APIs  Analytics API  Knowledge assistant  Decision      Revenue model
- (CRUD)         (BI aggregates) (RAG, TF-IDF,       assistant     status (ML
-                                extractive answers) (LangGraph)   baseline)
-     │              │               │               │              │
-     └──────────────┴───── Service / Repository layers ────────────┘
-                            │
-                     SQLAlchemy 2.0 ORM
-                            │
-                PostgreSQL (schema managed by Alembic)
+### With Docker (one command)
+
+```bash
+docker compose up --build
 ```
 
-A fuller description of each component, including the ETL pipeline,
-the multi-agent graph, and the security model, is in
-[`docs/architecture.md`](docs/architecture.md).
+Open http://localhost:8000 and sign in as `demo@corvane.example` / `corvane-demo` (a read-only, local-only demo login). The first start creates the database and loads the demo data. To get written answers from Claude, set `ANTHROPIC_API_KEY` in your shell before starting.
 
----
+### Deploy a live demo (Render)
 
-# ✨ Planned Capabilities
+Click **Deploy to Render** above, or in Render choose **New → Blueprint** and pick this repository. [`render.yaml`](render.yaml) creates the web service and a PostgreSQL database; Render asks for the demo password and, optionally, an Anthropic API key. The first start loads the demo data and creates the read-only demo login `demo@corvane.example`.
 
-## Executive Intelligence
+On Render's free plan the service sleeps when idle (the first visit then takes a minute) and semantic search is switched off to fit in 512 MB of memory; keyword search and Claude answers still work.
 
-* Executive decision support
-* Strategic recommendations
-* Cross-functional analysis
-* KPI monitoring
-* Risk detection
-* Opportunity identification
-* Executive reporting
+### For development
 
-## Business Intelligence
-
-* Revenue analytics
-* Marketing analytics
-* Client intelligence
-* Project analytics
-* Campaign performance
-* Workforce analytics
-* Department performance
-* Financial analytics
-
-## Artificial Intelligence
-
-* Multi-Agent AI
-* LangGraph workflows
-* Retrieval-Augmented Generation
-* Business knowledge retrieval
-* AI reasoning
-* Executive summarization
-* Strategic planning assistance
-
-## Machine Learning
-
-Planned capabilities include:
-
-* Revenue forecasting
-* Customer segmentation
-* Campaign prediction
-* Risk prediction
-* Trend forecasting
-* Time-series analysis
-
----
-
-# 🧩 Current Business Domain Model
-
-The current backend is being developed around the following business entities:
-
-```text
-Company
-   │
-   ├── Departments
-   ├── Employees
-   ├── Clients
-   │      │
-   │      └── Projects
-   │             │
-   │             └── Campaigns
-   │
-   └── Business KPIs
-```
-
-Current core entities include:
-
-| Entity       | Purpose                                  |
-| ------------ | ---------------------------------------- |
-| User         | Authentication and authorization         |
-| Company      | Enterprise/company information           |
-| Department   | Organizational departments               |
-| Employee     | Workforce information                    |
-| Client       | Client/business relationship information |
-| Project      | Client/company project information       |
-| Campaign     | Marketing/campaign information           |
-| Business KPI | Business performance metrics             |
-
----
-
-# 🛠️ Technology Stack
-
-## Implemented
-
-* **Backend:** Python 3.11+, FastAPI, SQLAlchemy 2.0, PostgreSQL (psycopg v3), Alembic, Pydantic Settings, Uvicorn
-* **Auth:** JWT (python-jose), bcrypt password hashing (passlib)
-* **Data & ML:** pandas, scikit-learn (TF-IDF retrieval, baseline regression)
-* **Agents:** LangGraph (fixed, read-only specialist workflow)
-* **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, Recharts
-* **Testing:** pytest + FastAPI TestClient, Vitest + Testing Library
-
-## Planned (not installed)
-
-* An LLM provider for abstractive answers (the code has an `LLMProvider` seam; nothing is configured)
-* A semantic embedding model / vector database for retrieval
-* Power BI reports, Docker, cloud deployment, CI
-
----
-
-# 📂 Project Structure
-
-```text
-Strategix-AI/
-├── backend/
-│   ├── app/
-│   │   ├── api/          # Routers: auth, business entities, analytics, ai, ml, system, health
-│   │   ├── agents/       # LangGraph decision workflow (router, specialists, synthesis, report)
-│   │   ├── auth/         # JWT, hashing, current-user dependency
-│   │   ├── config/       # Pydantic settings (reads .env)
-│   │   ├── core/         # Exceptions, handlers, logging
-│   │   ├── database/     # Engine, session, declarative base
-│   │   ├── etl/          # CSV ETL pipeline, orchestrator, opt-in demo data
-│   │   ├── ml/           # Campaign-revenue baseline pipeline
-│   │   ├── models/       # SQLAlchemy models
-│   │   ├── rag/          # Document loading, chunking, TF-IDF retrieval, extractive answers
-│   │   ├── repositories/ # Queries
-│   │   ├── schemas/      # Request/response models
-│   │   ├── services/     # Business logic
-│   │   └── main.py
-│   └── alembic/versions/ # Migrations
-├── frontend/             # React dashboard (src/pages, src/components, src/api)
-├── datasets/raw/         # Synthetic case-study CSVs + SOURCES.md
-├── docs/architecture.md
-├── scripts/smoke_check.py
-├── tests/                # Backend tests
-├── .env.example
-└── pyproject.toml
-```
-
----
-
-# 🔄 Status
-
-| Area | Status |
-| --- | --- |
-| Backend foundation, business entities, auth | ✅ Implemented |
-| ETL for all seven datasets | ✅ Implemented |
-| Analytics API (9 endpoints) | ✅ Implemented |
-| Client dashboard (one page, branded) | ✅ Implemented |
-| Knowledge assistant (RAG, extractive) | ✅ Implemented |
-| Decision assistant (LangGraph multi-agent) | ✅ Implemented, template synthesis (no LLM) |
-| Campaign revenue model | ⚠️ Trains on 729 campaigns; still a mean baseline |
-| LLM provider, deployment | ⏳ Planned |
-
----
-
-# ⚙️ Running Locally
-
-## Prerequisites
-
-* Python 3.11+ and [uv](https://docs.astral.sh/uv/)
-* Node.js 20+ and npm
-* PostgreSQL with a database for the app (e.g. `strategix_ai`)
-
-## 1. Configure the environment
+Prerequisites: Python 3.11+ with [uv](https://docs.astral.sh/uv/), Node.js 20+, PostgreSQL.
 
 ```powershell
-cd C:\Strategix-AI
-copy .env.example .env      # then edit DATABASE_URL and SECRET_KEY
+copy .env.example .env          # then set DATABASE_URL and SECRET_KEY
 uv sync
-cd frontend
-npm install
-```
-
-`.env` must sit in the repository root: the backend reads it from the
-current working directory. It is git-ignored; never commit it.
-
-## 2. Create or upgrade the database schema
-
-```powershell
-cd C:\Strategix-AI
 uv run alembic upgrade head
-uv run alembic check          # "No new upgrade operations detected."
+uv run python -m backend.app.etl.orchestrator     # load the demo data
+uv run uvicorn backend.app.main:app --reload      # API on :8000
+cd frontend; npm install; npm run dev             # dashboard on :5173
 ```
 
-## 3. Start the backend (terminal 1, from the repository root)
+Regenerate the demo dataset with `uv run python scripts/generate_demo_company.py --write` (deterministic).
+
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL`, `SECRET_KEY` | Required. PostgreSQL URL (any `postgres://` form works) and the JWT signing key. |
+| `ANTHROPIC_API_KEY` | Optional. Enables Claude (`LLM_MODEL`, default `claude-opus-5-5`; `LLM_EFFORT`, default `medium`). |
+| `SEMANTIC_SEARCH_ENABLED` | Meaning-based search with a local model (default on; about 70 MB, downloaded once). |
+| `COOKIE_SECURE` | Set `true` anywhere served over https. |
+| `DEMO_SEED`, `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | Load the demo data into an empty database and create a read-only demo login at startup. |
+
+All settings are listed in [`.env.example`](.env.example).
+
+## Tests
 
 ```powershell
-cd C:\Strategix-AI
-uv run uvicorn backend.app.main:app --reload
+uv run pytest -q                                  # backend (PostgreSQL + isolated SQLite)
+cd frontend; npm run lint; npm test; npm run build
 ```
 
-* API: http://127.0.0.1:8000/api/v1
-* OpenAPI docs: http://127.0.0.1:8000/docs
+CI runs the backend suite against a fresh PostgreSQL, the frontend checks, and a Docker image build on every pull request. Tests never call Claude or download the embedding model; they use fakes.
 
-## 4. Start the frontend (terminal 2)
-
-```powershell
-cd C:\Strategix-AI\frontend
-npm run dev
-```
-
-Open the **Local** URL that Vite prints, normally http://localhost:5173/.
-If 5173 is busy, Vite picks the next free port (5174, ...). The dev server
-proxies `/api` to `http://127.0.0.1:8000`. To point it elsewhere, set
-`STRATEGIX_BACKEND_URL` (environment or `frontend/.env.local`). No source
-edits are needed.
-
-## 5. Sign in
-
-Sign in with an existing user account from the `users` table. Local
-test credentials live in your git-ignored `.env`
-(`STRATEGIX_SMOKE_EMAIL` / `STRATEGIX_SMOKE_PASSWORD`); no password is
-stored in this repository. Tokens expire after `ACCESS_TOKEN_EXPIRE_MINUTES`, after which the app
-returns to the sign-in page and says the session expired.
-
-## 6. Loading data (optional, explicit)
-
-Nothing is seeded automatically.
-
-```powershell
-# (Re)generate the Corvane Group dataset in datasets/raw (deterministic)
-uv run python scripts/generate_demo_company.py --write
-
-# Load datasets/raw/*.csv (idempotent; stops with a clear message on a problem)
-uv run python -m backend.app.etl.orchestrator
-
-# OR add clearly labelled synthetic demo data (dry run first, then --apply)
-uv run python -m backend.app.etl.demo_seed
-uv run python -m backend.app.etl.demo_seed --apply
-uv run python -m backend.app.etl.demo_seed --remove   # deletes only demo rows
-```
-
-Demo rows use `DEMO-` codes and the company
-"Strategix Demo Co (synthetic demo data)". The System & Data Status page
-counts them separately. The demo set deliberately has fewer campaigns
-than the ML minimum, so it never makes the revenue model look trained.
-
----
-
-# 🖥️ Using the Application
-
-The menu shows one page, the **Dashboard**: summary cards, campaign
-results by channel, yearly department results and trends, people, and
-clients and projects. The sidebar jumps between those sections. The
-pages below still work at their address but are not in the menu.
-
-| Page | What it does | Data source |
-| --- | --- | --- |
-| Dashboard (`#/`) | Everything above, in plain language, amounts in US dollars | Analytics API |
-| Overview (`#/overview`) | Earlier one-page summary | Analytics API |
-| Knowledge Assistant | Ask about the project documentation; returns cited passages verbatim or says nothing relevant was found | `POST /api/v1/ai/knowledge/query` |
-| Decision Assistant | Routes a question to analytics / forecast / knowledge specialists and shows each step, facts, evidence, predictions and rule-based recommendations | `POST /api/v1/ai/decision/query` |
-| Revenue Prediction | Model status, data requirement progress, real metrics only if trained | `GET /api/v1/ml/campaign-revenue/status` |
-| System & Data Status | DB connectivity, schema revision, row counts, demo rows, ETL readiness, feature availability | `GET /api/v1/system/status` |
-
-No external API key is needed for any feature.
-
----
-
-# 🧪 Testing and Checks
-
-```powershell
-cd C:\Strategix-AI
-uv run pytest -q                 # backend suite
-uv run alembic check
-
-cd frontend
-npm test                         # Vitest
-npm run lint                     # oxlint
-npx tsc -b                       # type check
-npm run build                    # production build
-```
-
-Backend tests that touch PostgreSQL create uniquely named fixture rows
-and delete only those rows. Newer API, analytics and demo-data tests use
-an isolated in-memory SQLite database (`tests/conftest.py`).
-
-### Smoke check against a running backend
-
-```powershell
-$env:STRATEGIX_SMOKE_EMAIL = "dev@strategix.local"
-$env:STRATEGIX_SMOKE_PASSWORD = "<password>"
-uv run python scripts/smoke_check.py
-```
-
-It is read-only and never prints tokens. Without the two variables it
-runs only the unauthenticated checks.
-
----
-
-# 🩺 Troubleshooting
-
-| Symptom | Likely cause / fix |
-| --- | --- |
-| `ValidationError: 2 validation errors for Settings ... Field required` on startup | The backend was not started from the repository root, so `.env` was not found. `cd C:\Strategix-AI` first. |
-| Sign-in page says "Unable to reach the Strategix AI backend" | Backend not running on port 8000, or `STRATEGIX_BACKEND_URL` points elsewhere. Check http://127.0.0.1:8000/api/v1/health/live. |
-| `/api/v1/health/` returns 503 | Application is up but PostgreSQL is unreachable. Check the service and `DATABASE_URL`. |
-| Vite opened on 5174 instead of 5173 | Port 5173 was busy. Use the URL Vite prints; the proxy works on any port. |
-| Calling the API directly from another origin fails with CORS errors | Add that origin to `CORS_ORIGINS` in `.env`. The Vite proxy does not need CORS. |
-| Dashboard mostly zeros/empty | The database has little business data. See System & Data Status for what is loaded and what blocks the ETL. |
-| `npm test` fails with "Timeout waiting for worker" | Machine under heavy load (e.g. tests run in parallel with a build). Re-run on its own. |
-
----
-
-# ⚠️ Known Limitations
-
-* **Revenue model is a baseline.** It trains on the 729 demo campaigns
-  but always predicts the average, so no per-campaign prediction is
-  offered.
-* **No LLM.** Knowledge answers are extractive quotes and decision
-  answers are deterministic templates. Routing is keyword-based and
-  retrieval is lexical (TF-IDF) over a small documentation corpus. The
-  assistants do not "know" the whole business.
-* **Currency is assumed.** The schema stores no currency; the demo
-  data is all in US dollars and the dashboard shows it that way.
-* **Local-development security only.** The JWT is kept in
-  localStorage, there is no login rate limiting or refresh token, and
-  `DEBUG`/CORS defaults target localhost. Use a strong `SECRET_KEY` (at
-  least 32 random bytes). This is not a production deployment.
-
----
-
-# 🗄️ Database Architecture
-
-Strategix AI uses PostgreSQL as its primary relational database.
-
-SQLAlchemy provides the ORM layer while Alembic manages database schema versioning.
+## Project structure
 
 ```text
-FastAPI
-   │
-   ▼
-Service Layer
-   │
-   ▼
-Repository Layer
-   │
-   ▼
-SQLAlchemy
-   │
-   ▼
-PostgreSQL
-   │
-   ▲
-   │
-Alembic Migrations
+backend/app/
+  api/          FastAPI routers (auth, business data, analytics, ai, ml, system)
+  agents/       LangGraph recommendation workflow
+  llm/          Claude provider
+  rag/          Document loading, chunking, hybrid search, answer writing
+  ml/           Campaign revenue model
+  etl/          CSV loading, demo preparation
+  models/ schemas/ services/ repositories/
+frontend/src/   React dashboard (pages, components, charts)
+datasets/raw/   Corvane Group demo data (see SOURCES.md)
+scripts/        Data generator, smoke check, container start script
 ```
 
-Current database entities include:
+## Limitations
 
-```text
-users
-companies
-departments
-employees
-business_kpis
-clients
-projects
-campaigns
-```
+- **Demo data only.** The dataset is generated; the numbers follow a designed story (growth, a margin dip, losing channels) rather than real business behaviour.
+- **Roles are basic.** Only the read-only Viewer role is enforced; every other signed-in user can change records. There is no login rate limiting yet.
+- **No currency column.** The schema stores amounts without a currency; the dashboard assumes US dollars, which is true of the demo data.
+- **AI pages are reachable by address** (`#/knowledge`, `#/decision`) but not in the dashboard menu.
 
----
+## Author
 
-# 🧱 Engineering Architecture
+**Prerna Mishra** · [GitHub](https://github.com/prerna-m01) · [LinkedIn](https://linkedin.com/in/prernamishra01)
 
-Strategix AI follows a layered backend architecture.
-
-```text
-API Layer
-    │
-    ▼
-Schema / Validation Layer
-    │
-    ▼
-Service Layer
-    │
-    ▼
-Repository Layer
-    │
-    ▼
-SQLAlchemy Models
-    │
-    ▼
-PostgreSQL
-```
-
-### API Layer
-
-Responsible for:
-
-* HTTP endpoints
-* Authentication dependencies
-* Request handling
-* Response serialization
-
-### Schema Layer
-
-Responsible for:
-
-* Request validation
-* Response validation
-* Data contracts
-
-### Service Layer
-
-Responsible for:
-
-* Business logic
-* Workflow coordination
-* Business rules
-
-### Repository Layer
-
-Responsible for:
-
-* Database queries
-* CRUD operations
-* Persistence
-
-### Model Layer
-
-Responsible for:
-
-* Database tables
-* Relationships
-* Constraints
-
----
-
-# 🧠 AI Architecture
-
-The implemented multi-agent workflow (see `backend/app/agents/README.md`):
-
-| Node | Responsibility | Backed by |
-| --- | --- | --- |
-| Router | Picks the relevant specialists with deterministic keyword rules | `agents/router.py` |
-| Analytics specialist | Campaign performance and latest department KPIs | `AnalyticsService` (read-only) |
-| Forecast specialist | Whether a revenue baseline can be trained, and its metrics if so | ML baseline pipeline |
-| Knowledge specialist | Cited passages from the project documentation | RAG pipeline |
-| Synthesis | Combines real specialist output; returns `insufficient_evidence` when none is usable | Template synthesizer (no LLM) |
-
-The broader agent roster (CEO strategy, finance, marketing, operations,
-risk) remains a planned extension.
-
----
-
-# 📖 Case Study
-
-The demo client is **Corvane Group**, a fictional London-based marketing and communications agency with five client-facing divisions and three support teams.
-
-The dataset (420 employees, 40 clients, 147 projects, 729 campaigns and five years of department results) is generated by `scripts/generate_demo_company.py` and documented in `datasets/raw/SOURCES.md`. Every name and figure is invented; any resemblance to real organisations is coincidental.
-
-To rebrand the dashboard for another client, change `frontend/src/lib/brand.ts` and the brand palette in `frontend/src/index.css`.
-
----
-
-# 🛣️ Future Roadmap
-
-```text
-Backend Foundation
-       │
-       ▼
-Business Data Platform
-       │
-       ▼
-ETL & Data Engineering
-       │
-       ▼
-Business Intelligence
-       │
-       ▼
-Machine Learning
-       │
-       ▼
-RAG Knowledge Base
-       │
-       ▼
-Multi-Agent AI
-       │
-       ▼
-Executive Intelligence
-       │
-       ▼
-Dashboard & Deployment
-```
-
-The objective is to evolve Strategix AI from a structured enterprise backend into an integrated **AI-powered Executive Decision Intelligence Platform**.
-
----
-
-# 🌍 Future Industry Applications
-
-The architecture is intended to be adaptable to multiple industries, including:
-
-* Marketing & Communications
-* Retail
-* Banking
-* Healthcare
-* Manufacturing
-* Supply Chain
-* Consulting
-* Telecommunications
-
----
-
-# 👩‍💻 Author
-
-**Prerna Mishra**
-
-GitHub:
-https://github.com/prerna-m01
-
-LinkedIn:
-https://linkedin.com/in/prernamishra01
-
----
-
-# 📜 License
-
-Strategix AI is licensed under the **MIT License**.
-
-See the `LICENSE` file for the complete license text.
-
----
-
-# ⭐ Project Status
-
-🚧 **Strategix AI is under active development.**
-
-The backend, ETL, analytics API, executive dashboard, knowledge
-assistant, and decision assistant are implemented and covered by
-automated tests. The revenue model awaits sufficient campaign data, and
-an LLM provider and deployment are planned for later phases.
+Licensed under the [MIT License](LICENSE).
