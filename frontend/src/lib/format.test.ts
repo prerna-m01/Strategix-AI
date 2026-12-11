@@ -4,6 +4,7 @@ import {
   formatAmount,
   formatCompact,
   formatCurrency,
+  formatMoneyCompact,
   formatNumber,
   formatRoi,
   formatStatus,
@@ -97,5 +98,14 @@ describe('stageLabel', () => {
     expect(stageLabel('active')).toBe('Running')
     expect(stageLabel('completed')).toBe('Finished')
     expect(stageLabel('under_review')).toBe('Under review')
+  })
+})
+
+describe('short number formats', () => {
+  it('never shows a trailing .0, on any ICU version', () => {
+    expect(formatMoneyCompact(178000)).toBe('$178K')
+    expect(formatMoneyCompact(177602)).toBe('$177.6K')
+    expect(formatMoneyCompact(47100000)).toBe('$47.1M')
+    expect(formatCompact(178000)).toBe('178K')
   })
 })

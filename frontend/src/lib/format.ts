@@ -13,6 +13,9 @@ export function formatAmount(value: number): string {
 export function formatCompact(value: number): string {
   return new Intl.NumberFormat('en-US', {
     notation: 'compact',
+    // Explicit minimum: older ICU data (e.g. Node 22) otherwise renders
+    // 178000 as "178.0K" instead of "178K".
+    minimumFractionDigits: 0,
     maximumFractionDigits: 1,
   }).format(value)
 }
@@ -23,6 +26,7 @@ export function formatMoneyCompact(value: number): string {
     style: 'currency',
     currency: 'USD',
     notation: 'compact',
+    minimumFractionDigits: 0,
     maximumFractionDigits: 1,
   }).format(value)
 }
