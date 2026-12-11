@@ -247,11 +247,16 @@ describe('AI pages', () => {
     renderPage(<PredictionPage />)
 
     expect(
-      await screen.findByText(/typical error \$178K, 51% smaller than guessing the average/),
+      // Session check, then the model status: allow for slower CI machines.
+      await screen.findByText(
+        /typical error \$178K, 51% smaller than guessing the average/,
+        {},
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Estimate revenue' }))
 
-    expect(await screen.findByText('$476,781')).toBeInTheDocument()
+    expect(await screen.findByText('$476,781', {}, { timeout: 5000 })).toBeInTheDocument()
     expect(screen.getByText('Likely between $276,270 and $749,499')).toBeInTheDocument()
     expect(screen.getByText('That is $2.38 back for every $1 spent')).toBeInTheDocument()
   })
