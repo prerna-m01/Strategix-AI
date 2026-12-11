@@ -1,3 +1,41 @@
 client_id,company_name,client_name,industry,contact_person,email,location,contract_start_date,contract_end_date,annual_contract_value,status
-CLI001,Publicis Groupe,Acme Retail Inc.,Retail,Jordan Lee,jordan.lee@example.com,New York,2023-03-01,2025-03-01,2500000,active
-CLI002,Publicis Groupe,Nova Financial Group,Finance,Sam Patel,sam.patel@example.com,London,2022-07-15,,1800000,active
+CLI001,Corvane Group,Harborline Retail,Retail,Jamie Brooks,jamie.brooks.cli001@example.com,Berlin,2019-03-20,,7310000,active
+CLI002,Corvane Group,Crestview Bank,Financial Services,Morgan Hughes,morgan.hughes.cli002@example.com,London,2025-01-06,,3500000,active
+CLI003,Corvane Group,Novagen Therapeutics,Healthcare,Rowan Chen,rowan.chen.cli003@example.com,Berlin,2021-02-07,,6230000,active
+CLI004,Corvane Group,Velora Motors,Automotive,Jordan Jensen,jordan.jensen.cli004@example.com,London,2021-05-22,2024-04-18,6160000,inactive
+CLI005,Corvane Group,Brightpath Telecom,Telecommunications,Jordan Ibrahim,jordan.ibrahim.cli005@example.com,New York,2021-11-18,,8350000,active
+CLI006,Corvane Group,Summit Outdoor Co.,Retail,Robin Gupta,robin.gupta.cli006@example.com,Toronto,2022-03-12,,2590000,active
+CLI007,Corvane Group,Lumen Grid Energy,Energy,Alex Gupta,alex.gupta.cli007@example.com,New York,2020-02-24,,2150000,active
+CLI008,Corvane Group,Orchid & Ash Cosmetics,Consumer Goods,Robin Hughes,robin.hughes.cli008@example.com,New York,2021-01-25,,2000000,active
+CLI009,Corvane Group,Pinnacle Mutual Insurance,Financial Services,Jamie Chen,jamie.chen.cli009@example.com,Singapore,2019-12-28,,8940000,active
+CLI010,Corvane Group,Bluewave Airways,Travel,Taylor Brooks,taylor.brooks.cli010@example.com,London,2022-09-12,2025-06-18,2010000,inactive
+CLI011,Corvane Group,Cedarfield Foods,Consumer Goods,Rowan Diaz,rowan.diaz.cli011@example.com,New York,2024-01-13,,730000,active
+CLI012,Corvane Group,Quantix Software,Technology,Sam Gupta,sam.gupta.cli012@example.com,New York,2019-06-16,2022-10-24,8910000,inactive
+CLI013,Corvane Group,Meridian Stay Hotels,Travel,Avery Evans,avery.evans.cli013@example.com,Sydney,2022-04-22,,6880000,active
+CLI014,Corvane Group,Alto Spring Beverages,Consumer Goods,Avery Foster,avery.foster.cli014@example.com,London,2023-03-04,,930000,active
+CLI015,Corvane Group,Northgate Freight,Logistics,Casey Lopez,casey.lopez.cli015@example.com,Berlin,2023-05-26,,3060000,active
+CLI016,Corvane Group,Silverleaf Clinics,Healthcare,Sam Lopez,sam.lopez.cli016@example.com,London,2020-05-26,,2020000,active
+CLI017,Corvane Group,Everstone Homes,Real Estate,Morgan Lopez,morgan.lopez.cli017@example.com,London,2021-07-02,,2770000,active
+CLI018,Corvane Group,Kitebird Toys,Retail,Jordan Foster,jordan.foster.cli018@example.com,Dubai,2020-10-28,,4560000,active
+CLI019,Corvane Group,Arcadia Streaming,Media & Entertainment,Charlie Lopez,charlie.lopez.cli019@example.com,Toronto,2024-06-08,,960000,active
+CLI020,Corvane Group,Ironbridge Machinery,Manufacturing,Sam Park,sam.park.cli020@example.com,Sydney,2020-03-19,,3380000,active
+CLI021,Corvane Group,Solace Wellness,Healthcare,Casey Evans,casey.evans.cli021@example.com,London,2019-09-10,,3760000,active
+CLI022,Corvane Group,Tidewater Apparel,Retail,Sam Foster,sam.foster.cli022@example.com,Sydney,2024-11-10,,3730000,active
+CLI023,Corvane Group,Fernhill Organics,Consumer Goods,Jordan Chen,jordan.chen.cli023@example.com,London,2019-02-24,2022-01-15,1170000,inactive
+CLI024,Corvane Group,Marlowe Private Bank,Financial Services,Casey Kim,casey.kim.cli024@example.com,Sydney,2019-07-25,2022-03-26,7190000,inactive
+CLI025,Corvane Group,Polaris Cloudworks,Technology,Quinn Hughes,quinn.hughes.cli025@example.com,London,2019-05-26,,1640000,active
+CLI026,Corvane Group,Redwood Pharmacy Group,Healthcare,Quinn Kim,quinn.kim.cli026@example.com,New York,2020-03-23,,3760000,active
+CLI027,Corvane Group,Saltmarsh Seafood,Consumer Goods,Sam Gupta,sam.gupta.cli027@example.com,Sydney,2019-08-21,2022-01-25,6880000,inactive
+CLI028,Corvane Group,Tessera Payments,Financial Services,Morgan Brooks,morgan.brooks.cli028@example.com,Toronto,2019-07-04,,8940000,active
+CLI029,Corvane Group,Upland Coffee Roasters,Consumer Goods,Robin Foster,robin.foster.cli029@example.com,London,2021-09-15,,8320000,active
+CLI030,Corvane Group,Vantage Fitness Clubs,Consumer Services,Jamie Gupta,jamie.gupta.cli030@example.com,London,2020-02-23,,3600000,active
+CLI031,Corvane Group,Willowby Furniture,Retail,Robin Murphy,robin.murphy.cli031@example.com,Toronto,2023-04-27,,8830000,active
+CLI032,Corvane Group,Zenith Learning,Education,Charlie Jensen,charlie.jensen.cli032@example.com,Berlin,2018-11-15,,1490000,active
+CLI033,Corvane Group,Aurora Electric Vehicles,Automotive,Morgan Ibrahim,morgan.ibrahim.cli033@example.com,New York,2023-02-03,,2070000,active
+CLI034,Corvane Group,Beacon Health Insurance,Healthcare,Rowan Lopez,rowan.lopez.cli034@example.com,London,2020-05-17,,1630000,active
+CLI035,Corvane Group,Copperline Telecom,Telecommunications,Rowan Lopez,rowan.lopez.cli035@example.com,New York,2020-07-09,,790000,active
+CLI036,Corvane Group,Driftwood Resorts,Travel,Rowan Kim,rowan.kim.cli036@example.com,London,2019-11-22,,1340000,active
+CLI037,Corvane Group,Evergreen Grocers,Retail,Sam Diaz,sam.diaz.cli037@example.com,Toronto,2020-03-04,,3700000,active
+CLI038,Corvane Group,Foxglove Fashion,Retail,Jordan Diaz,jordan.diaz.cli038@example.com,Sydney,2020-12-18,2022-09-02,5000000,inactive
+CLI039,Corvane Group,Granite Peak Bank,Financial Services,Avery Foster,avery.foster.cli039@example.com,London,2020-12-30,,2990000,active
+CLI040,Corvane Group,Helix Biotech,Healthcare,Alex Brooks,alex.brooks.cli040@example.com,London,2025-02-05,,3380000,active

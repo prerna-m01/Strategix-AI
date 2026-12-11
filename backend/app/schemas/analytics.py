@@ -31,6 +31,7 @@ class CampaignBudgetVsRevenueResponse(BaseModel):
     campaign_id: int
     campaign_code: str
     campaign_name: str
+    campaign_type: str
     status: str
     project_id: int
     project_name: str

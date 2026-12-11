@@ -8,11 +8,11 @@ interface QuestionState<T> {
   error: string | null
 }
 
-/** Submit-on-demand request state for the AI pages. */
-export function useQuestion<T>(
-  ask: (token: string, question: string) => Promise<T>,
+/** Submit-on-demand request state (AI questions, estimate forms). */
+export function useQuestion<T, I = string>(
+  ask: (input: I) => Promise<T>,
 ) {
-  const { token, expireSession } = useAuth()
+  const { expireSession } = useAuth()
   const [state, setState] = useState<QuestionState<T>>({
     data: null,
     loading: false,
@@ -21,16 +21,12 @@ export function useQuestion<T>(
   const latest = useRef(0)
 
   const submit = useCallback(
-    async (question: string) => {
-      if (!token) {
-        return
-      }
-
+    async (input: I) => {
       const requestId = ++latest.current
       setState({ data: null, loading: true, error: null })
 
       try {
-        const data = await ask(token, question)
+        const data = await ask(input)
         if (requestId === latest.current) {
           setState({ data, loading: false, error: null })
         }
@@ -48,11 +44,11 @@ export function useQuestion<T>(
           error:
             error instanceof ApiError
               ? error.message
-              : 'Unable to reach the Strategix AI backend.',
+              : 'Unable to reach the server. Check that the backend is running.',
         })
       }
     },
-    [ask, token, expireSession],
+    [ask, expireSession],
   )
 
   return { ...state, submit }

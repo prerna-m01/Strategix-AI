@@ -1,4 +1,19 @@
-# ML Phase 1 — Use-Case Evaluation & Data-Preparation Pipeline
+# Campaign Revenue Model
+
+## Current model (December 2026)
+
+- **Task:** estimate a campaign's revenue from what is known when it is planned: budget, channel (`campaign_type`), `project_type` and the client's industry.
+- **Training data:** finished campaigns only (`status = completed`); planned, running and paused campaigns have not earned their full revenue yet.
+- **Model:** `GradientBoostingRegressor` on a log scale (`TransformedTargetRegressor` with `log1p`/`expm1`), in `revenue_model.py`.
+- **Check against a baseline:** the same held-out split is scored for the model and for a mean baseline (`DummyRegressor`). Estimates are only served when the model's MAE beats the baseline's.
+- **Result on the Corvane demo data:** trained on 527 campaigns, tested on 132 unseen ones: R² 0.72 and MAE about $178k, versus R² −0.01 and MAE about $361k for the mean baseline (51% smaller error). Budget drives most decisions (about 84%), then channel (about 12%).
+- **Serving:** `GET /api/v1/ml/campaign-revenue/status` (accuracy, baseline, drivers, valid inputs) and `POST /api/v1/ml/campaign-revenue/estimate` (estimate plus a likely range: the middle 80% of held-out actual/estimate ratios). The trained model is cached until the finished-campaign data changes.
+
+The notes below are the original phase-1 use-case evaluation, kept for history.
+
+---
+
+## ML Phase 1 — Use-Case Evaluation & Data-Preparation Pipeline
 
 This documents the ML use-case selection required before writing any
 model code, per the current schema and actual data volume (checked

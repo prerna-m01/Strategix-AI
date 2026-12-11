@@ -42,7 +42,7 @@ class KnowledgeQueryResponse(BaseModel):
     message: str
     # How the answer text was produced. "extractive" = verbatim quotes
     # of the retrieved chunks; no language model is involved.
-    generator: Literal["extractive"] = "extractive"
+    generator: Literal["extractive", "claude"] = "extractive"
     indexed_document_count: int
     indexed_chunk_count: int
 

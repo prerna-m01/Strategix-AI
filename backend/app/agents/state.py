@@ -20,3 +20,5 @@ class AgentState(TypedDict, total=False):
     final_answer: str | None
     citations: list[dict]
     message: str
+    # Which writer produced final_answer (Claude, or the template fallback).
+    synthesis_provider: str

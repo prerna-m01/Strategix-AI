@@ -6,10 +6,11 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "alembic>=1.18.5",
+    "anthropic>=2.20.0",
     "bcrypt==4.0.1",
-    "ddgs>=9.16.1",
     "email-validator>=2.3.0",
     "fastapi>=0.141.1",
+    "fastembed>=0.9.1",
     "httpx2>=2.9.1",
     "langgraph>=1.2.11",
     "pandas>=3.0.5",

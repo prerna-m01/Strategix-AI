@@ -1,10 +1,11 @@
 import { getCampaignRevenueModelStatus } from '../api/ai'
+import { RevenueEstimator } from '../components/RevenueEstimator'
 import { AppShell } from '../components/layout/AppShell'
 import { Notice } from '../components/ui/Notice'
 import { PageActions } from '../components/ui/PageActions'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { useApiData } from '../hooks/useAnalyticsData'
-import { formatNumber } from '../lib/format'
+import { formatCurrency, formatNumber } from '../lib/format'
 import type { CampaignRevenueModelStatus } from '../types/ai'
 
 function DataProgress({ status }: { status: CampaignRevenueModelStatus }) {
@@ -95,7 +96,7 @@ export function PredictionPage() {
                   </p>
                 </div>
                 {status.status === 'trained' ? (
-                  <StatusBadge tone="good">Baseline trained</StatusBadge>
+                  <StatusBadge tone="good">Model trained</StatusBadge>
                 ) : (
                   <StatusBadge tone="warning">Insufficient data, not trained</StatusBadge>
                 )}
@@ -108,17 +109,24 @@ export function PredictionPage() {
               <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <h2 className="mb-1 text-sm font-semibold text-slate-800">Held-out evaluation</h2>
                 <p className="mb-4 text-xs text-slate-500">
-                  Computed now on a {status.metrics.n_test}-row test split (trained on{' '}
-                  {status.metrics.n_train}). The baseline predicts the training mean for every
-                  campaign; better models must beat these numbers.
+                  Tested on {status.metrics.n_test} finished campaigns it had not seen (trained on{' '}
+                  {status.metrics.n_train}), next to always guessing the average on the same campaigns.
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <Metric label="MAE" value={formatNumber(Math.round(status.metrics.mae))} hint="Mean absolute error" />
-                  <Metric label="RMSE" value={formatNumber(Math.round(status.metrics.rmse))} hint="Root mean squared error" />
+                  <Metric
+                    label="Typical error (MAE)"
+                    value={formatCurrency(status.metrics.mae)}
+                    hint={status.baseline_metrics ? `Average guess: ${formatCurrency(status.baseline_metrics.mae)}` : 'Mean absolute error'}
+                  />
+                  <Metric
+                    label="RMSE"
+                    value={formatCurrency(status.metrics.rmse)}
+                    hint={status.baseline_metrics ? `Average guess: ${formatCurrency(status.baseline_metrics.rmse)}` : 'Root mean squared error'}
+                  />
                   <Metric
                     label="R²"
-                    value={status.metrics.r2 === null ? 'N/A' : status.metrics.r2.toFixed(3)}
-                    hint={status.metrics.r2 === null ? 'Undefined for < 2 test rows' : 'Variance explained'}
+                    value={status.metrics.r2 === null ? 'N/A' : status.metrics.r2.toFixed(2)}
+                    hint={status.metrics.r2 === null ? 'Undefined for < 2 test rows' : 'Share of variation explained'}
                   />
                 </div>
               </section>
@@ -136,7 +144,7 @@ export function PredictionPage() {
                 <ul className="flex flex-wrap gap-2">
                   {status.features.map((feature) => (
                     <li key={feature}>
-                      <code className="rounded bg-blue-50 px-2 py-1 text-xs text-blue-800">{feature}</code>
+                      <code className="rounded bg-brand-50 px-2 py-1 text-xs text-brand-800">{feature}</code>
                     </li>
                   ))}
                 </ul>
@@ -156,9 +164,10 @@ export function PredictionPage() {
               </section>
             </div>
 
-            <Notice tone="neutral" title="Why there is no per-campaign prediction form">
-              {status.prediction_unavailable_reason}
-            </Notice>
+            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="mb-4 text-sm font-semibold text-slate-800">Estimate a campaign</h2>
+              <RevenueEstimator />
+            </section>
           </>
         )}
       </div>

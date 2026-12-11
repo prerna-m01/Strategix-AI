@@ -26,7 +26,7 @@ PRODUCTION_DOCUMENT_FILES = [
 CHUNK_SIZE_WORDS = 180
 CHUNK_OVERLAP_WORDS = 40
 
-TOP_K = 3
+TOP_K = 5
 
 # TF-IDF cosine similarity is exactly 0 for a query that shares no
 # vocabulary at all with the corpus, and only edges up from there with
@@ -41,3 +41,12 @@ MIN_SIMILARITY_SCORE = 0.05
 # passage as an answer (e.g. "capital of France ... Jupiter" matching
 # only the company headquarters line that mentions France).
 MIN_QUERY_COVERAGE = 0.5
+
+# Hybrid search: share of the ranking score that comes from meaning
+# (semantic similarity); the rest comes from keyword (TF-IDF) overlap.
+SEMANTIC_WEIGHT = 0.75
+# A passage whose meaning is at least this close to the question counts
+# as relevant even without shared words ("income" vs "revenue"). Chosen
+# on the demo corpus: real matches scored 0.59-0.65, off-topic questions
+# ("capital of France", "moons of Jupiter") at most 0.45.
+SEMANTIC_MIN_SCORE = 0.55

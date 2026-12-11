@@ -1,0 +1,50 @@
+# Render Blueprint: one-click demo deployment.
+#
+# In Render: New > Blueprint > pick this repository. Render creates the
+# database and the web service, then asks for the values marked sync: false.
+# The first start loads the fictional Corvane Group dataset and creates the
+# read-only demo login.
+
+services:
+  - type: web
+    name: strategix-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: strategix-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      # Served over https, so the session cookie is https-only.
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_SEED
+        value: "true"
+      - key: DEMO_USER_EMAIL
+        value: demo@corvane.example
+      # Choose the demo password when Render asks; share it with visitors.
+      - key: DEMO_USER_PASSWORD
+        sync: false
+      # Optional: Claude writes answers and recommendations. Leave empty to
+      # run without it (answers are then quoted, recommendations templated).
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # The free plan has 512 MB of memory and a small CPU share: embedding
+      # every passage there is slow, so semantic search is off. Set to "true"
+      # on a plan with at least 1 GB of memory.
+      - key: SEMANTIC_SEARCH_ENABLED
+        value: "false"
+
+databases:
+  - name: strategix-db
+    plan: free
+    databaseName: strategix_ai
+    user: strategix

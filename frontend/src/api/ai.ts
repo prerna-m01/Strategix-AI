@@ -3,6 +3,8 @@ import type {
   CampaignRevenueModelStatus,
   DecisionQueryResponse,
   KnowledgeQueryResponse,
+  RevenueEstimate,
+  RevenueEstimateInput,
   SystemStatus,
 } from '../types/ai'
 
@@ -10,24 +12,25 @@ import type {
 // the default request timeout.
 const AI_TIMEOUT_MS = 90_000
 
-export const askKnowledgeBase = (token: string, question: string) =>
+export const askKnowledgeBase = (question: string) =>
   apiPost<KnowledgeQueryResponse>(
     '/ai/knowledge/query',
     { question },
-    token,
     AI_TIMEOUT_MS,
   )
 
-export const askDecisionAssistant = (token: string, question: string) =>
+export const askDecisionAssistant = (question: string) =>
   apiPost<DecisionQueryResponse>(
     '/ai/decision/query',
     { question },
-    token,
     AI_TIMEOUT_MS,
   )
 
-export const getCampaignRevenueModelStatus = (token: string) =>
-  apiFetch<CampaignRevenueModelStatus>('/ml/campaign-revenue/status', token)
+export const getCampaignRevenueModelStatus = () =>
+  apiFetch<CampaignRevenueModelStatus>('/ml/campaign-revenue/status')
 
-export const getSystemStatus = (token: string) =>
-  apiFetch<SystemStatus>('/system/status', token, AI_TIMEOUT_MS)
+export const estimateCampaignRevenue = (input: RevenueEstimateInput) =>
+  apiPost<RevenueEstimate>('/ml/campaign-revenue/estimate', input)
+
+export const getSystemStatus = () =>
+  apiFetch<SystemStatus>('/system/status', AI_TIMEOUT_MS)

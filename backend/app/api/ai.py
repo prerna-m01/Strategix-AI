@@ -7,6 +7,7 @@ from backend.app.agents.graph import run_strategix_agent_query
 from backend.app.auth.dependencies import get_current_user
 from backend.app.core.logger import logger
 from backend.app.database.session import get_db
+from backend.app.llm.claude import get_llm_provider
 from backend.app.models.user import User
 from backend.app.rag.pipeline import build_knowledge_base, run_rag_query
 from backend.app.schemas.ai import (
@@ -30,16 +31,15 @@ def query_knowledge_base(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Answers from the indexed project documentation and the live
-    business records (read-only).
-
-    The answer is extractive: verbatim retrieved passages with their
-    source citations. `no_context` is returned instead of an answer
-    when nothing indexed is relevant to the question.
+    """Answers from the project documentation and the live business
+    records (read-only). With an Anthropic API key, Claude writes the
+    answer from the retrieved passages; otherwise the best-matching lines
+    are quoted. `no_context` is returned, without calling Claude, when
+    nothing indexed is relevant to the question.
     """
     try:
         knowledge_base = build_knowledge_base(db=db)
-        result = run_rag_query(request.question, knowledge_base)
+        result = run_rag_query(request.question, knowledge_base, get_llm_provider())
     except Exception:
         logger.exception("Knowledge retrieval failed")
         raise HTTPException(
@@ -54,6 +54,7 @@ def query_knowledge_base(
         "citations": [asdict(citation) for citation in result.citations],
         "retrieved_chunk_count": result.retrieved_chunk_count,
         "message": result.message,
+        "generator": result.generator,
         "indexed_document_count": len(
             {chunk.doc_id for chunk in knowledge_base.chunks}
         ),
@@ -73,7 +74,7 @@ def query_decision_workflow(
     """Runs the read-only multi-agent workflow (router -> analytics /
     forecast / knowledge specialists -> synthesis) for one question."""
     try:
-        result = run_strategix_agent_query(request.question, db)
+        result = run_strategix_agent_query(request.question, db, get_llm_provider())
     except Exception:
         logger.exception("Decision workflow failed")
         raise HTTPException(

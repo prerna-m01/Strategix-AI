@@ -1,4 +1,10 @@
+import threading
+from contextlib import asynccontextmanager
+
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.router import router as api_router
@@ -24,9 +30,38 @@ logger.info("Strategix AI Started Successfully")
 # Starlette's debug mode returns full stack traces to API clients on
 # unhandled errors. Tracebacks are logged server-side instead (see
 # unhandled_exception_handler).
+def _warm_knowledge_base() -> None:
+    """Embed the knowledge base once in the background, so the first
+    question does not wait for the model to load and every passage to be
+    embedded (about a minute on first start, under a second after)."""
+    from backend.app.database.session import SessionLocal
+    from backend.app.rag.pipeline import build_knowledge_base
+
+    db = SessionLocal()
+    try:
+        knowledge_base = build_knowledge_base(db=db)
+        logger.info(
+            "Knowledge base ready: %d passages, semantic search %s",
+            len(knowledge_base.chunks),
+            "on" if knowledge_base.semantic else "off",
+        )
+    except Exception:
+        logger.exception("Knowledge base warm-up failed; it will be built on first use")
+    finally:
+        db.close()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if settings.SEMANTIC_SEARCH_ENABLED:
+        threading.Thread(target=_warm_knowledge_base, daemon=True).start()
+    yield
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    lifespan=lifespan,
 )
 
 
@@ -81,9 +116,16 @@ app.include_router(api_router)
 # Root Endpoint
 # ============================================================
 
-@app.get("/")
-async def root():
-    return {
-        "message": "Welcome to Strategix AI",
-        "version": settings.APP_VERSION,
-    }
+if settings.FRONTEND_DIST and Path(settings.FRONTEND_DIST, "index.html").is_file():
+    # Deployed: the built dashboard is served from the same address as the
+    # API, so the session cookie needs no cross-site setup. Routing is
+    # hash-based (#/...), so index.html at "/" covers every page.
+    app.mount("/", StaticFiles(directory=settings.FRONTEND_DIST, html=True), name="dashboard")
+else:
+
+    @app.get("/")
+    async def root():
+        return {
+            "message": "Welcome to Strategix AI",
+            "version": settings.APP_VERSION,
+        }

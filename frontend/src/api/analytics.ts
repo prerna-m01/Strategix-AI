@@ -14,50 +14,43 @@ import type {
 // No business calculations happen here — every value is exactly what
 // the API returned.
 
-export const getHeadcountByDepartment = (token: string) =>
+export const getHeadcountByDepartment = () =>
   apiFetch<HeadcountByDepartment[]>(
     '/analytics/headcount-by-department',
-    token,
   )
 
-export const getAverageSalaryByDepartment = (token: string) =>
+export const getAverageSalaryByDepartment = () =>
   apiFetch<AverageSalaryByDepartment[]>(
     '/analytics/average-salary-by-department',
-    token,
   )
 
-export const getProjectCountsByStatus = (token: string) =>
+export const getProjectCountsByStatus = () =>
   apiFetch<ProjectCountByStatus[]>(
     '/analytics/project-counts-by-status',
-    token,
   )
 
-export const getProjectCountsByCompany = (token: string) =>
+export const getProjectCountsByCompany = () =>
   apiFetch<ProjectCountByCompany[]>(
     '/analytics/project-counts-by-company',
-    token,
   )
 
-export const getCampaignBudgetVsRevenue = (token: string) =>
+export const getCampaignBudgetVsRevenue = () =>
   apiFetch<CampaignBudgetVsRevenue[]>(
     '/analytics/campaign-budget-vs-revenue',
-    token,
   )
 
-export const getClientProjectSummary = (token: string) =>
+export const getClientProjectSummary = () =>
   apiFetch<ClientProjectSummary[]>(
     '/analytics/client-project-summary',
-    token,
   )
 
-export const getDepartmentKPILatest = (token: string) =>
-  apiFetch<DepartmentKPI[]>('/analytics/department-kpi-latest', token)
+export const getDepartmentKPILatest = () =>
+  apiFetch<DepartmentKPI[]>('/analytics/department-kpi-latest')
 
-export const getDepartmentKPIByYear = (token: string) =>
-  apiFetch<DepartmentKPI[]>('/analytics/department-kpi-by-year', token)
+export const getDepartmentKPIByYear = () =>
+  apiFetch<DepartmentKPI[]>('/analytics/department-kpi-by-year')
 
-export const getKPIYearlyAggregates = (token: string) =>
+export const getKPIYearlyAggregates = () =>
   apiFetch<KPIYearlyAggregate[]>(
     '/analytics/kpi-yearly-aggregates',
-    token,
   )

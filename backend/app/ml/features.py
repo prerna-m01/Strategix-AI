@@ -2,6 +2,7 @@ import pandas as pd
 from sqlalchemy.orm import Session
 
 from backend.app.models.campaign import Campaign
+from backend.app.models.client import Client
 from backend.app.models.company import Company
 from backend.app.models.project import Project
 
@@ -19,11 +20,12 @@ RAW_COLUMNS = [
     "company_id",
     "company_name",
     "company_industry",
+    "client_industry",
 ]
 
 
 def extract_campaign_revenue_dataset(db: Session) -> pd.DataFrame:
-    """One row per campaign, joined to its project and company.
+    """One row per campaign, joined to its project, company and client.
 
     This is a read-only query against the same SQLAlchemy models used
     everywhere else in the app (Campaign -> Project -> Company, the
@@ -51,10 +53,12 @@ def extract_campaign_revenue_dataset(db: Session) -> pd.DataFrame:
             Company.id.label("company_id"),
             Company.name.label("company_name"),
             Company.industry.label("company_industry"),
+            Client.industry.label("client_industry"),
         )
         .select_from(Campaign)
         .join(Project, Campaign.project_id == Project.id)
         .join(Company, Project.company_id == Company.id)
+        .join(Client, Project.client_id == Client.id)
         .all()
     )
 

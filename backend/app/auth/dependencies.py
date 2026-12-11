@@ -1,20 +1,49 @@
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from backend.app.auth.jwt import verify_token
+from backend.app.config.settings import settings
 from backend.app.database.session import get_db
 from backend.app.models.user import User
 
 
-security = HTTPBearer()
+# Accounts with this role (e.g. the public demo login) can read everything
+# and use the assistants, but cannot create, change or delete records.
+READ_ONLY_ROLE = "Viewer"
+_SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+# POST endpoints that only read data (questions and estimates).
+_READ_ONLY_POST_PREFIXES = ("/api/v1/ai/", "/api/v1/ml/campaign-revenue/estimate")
+
+
+def _allowed_for_viewers(request: Request) -> bool:
+    if request.method in _SAFE_METHODS:
+        return True
+    return request.method == "POST" and request.url.path.startswith(_READ_ONLY_POST_PREFIXES)
+
+
+# Optional: browsers authenticate with the session cookie instead.
+security = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
+    request: Request,
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
     db: Session = Depends(get_db),
 ):
-    token = credentials.credentials
+    """The signed-in user, from a Bearer token (API clients, scripts) or
+    the HttpOnly session cookie (the browser app)."""
+    token = (
+        credentials.credentials
+        if credentials is not None
+        else request.cookies.get(settings.SESSION_COOKIE_NAME)
+    )
+    if not token:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
     payload = verify_token(token)
 
@@ -51,6 +80,12 @@ def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="User account is inactive",
+        )
+
+    if user.role == READ_ONLY_ROLE and not _allowed_for_viewers(request):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account can view data but not change it.",
         )
 
     return user

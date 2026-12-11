@@ -28,14 +28,20 @@ FEATURE_COLUMNS = [
     "budget",
     "campaign_type",
     "project_type",
-    "company_industry",
+    "client_industry",
 ]
 
 CATEGORICAL_FEATURE_COLUMNS = [
     "campaign_type",
     "project_type",
-    "company_industry",
+    "client_industry",
 ]
+
+# Only campaigns whose revenue is final are learned from. Planned,
+# running and paused campaigns have not earned their full revenue yet,
+# so training on them would teach the model that campaigns earn less
+# than they do.
+TRAINING_STATUSES = ("completed",)
 
 # Columns that exist on the raw extracted dataset but must never be
 # used as model features: identifiers (no predictive meaning, and
@@ -54,6 +60,9 @@ EXCLUDED_COLUMNS = [
     "project_name",
     "company_id",
     "company_name",
+    # The agency's own industry is the same for every campaign it runs,
+    # so it carries no signal; the client's industry is used instead.
+    "company_industry",
     "status",
     "net_return",
     "roi_percent",

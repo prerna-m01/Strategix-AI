@@ -70,6 +70,7 @@ class AnalyticsService:
                     "campaign_id": row.campaign_id,
                     "campaign_code": row.campaign_code,
                     "campaign_name": row.campaign_name,
+                    "campaign_type": row.campaign_type,
                     "status": row.status,
                     "project_id": row.project_id,
                     "project_name": row.project_name,

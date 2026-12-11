@@ -3,6 +3,7 @@ and error handling. The database dependency is overridden with the
 isolated SQLite fixture, so the real JWT auth path is exercised without
 touching the shared development database."""
 
+import csv
 from datetime import date
 
 import pytest
@@ -14,6 +15,7 @@ from backend.app.auth.hashing import hash_password
 from backend.app.auth.jwt import create_access_token
 from backend.app.config.settings import settings
 from backend.app.database.session import get_db
+from backend.app.etl.config import CAMPAIGN_RAW_FILE, COMPANY_RAW_FILE
 from backend.app.main import app
 from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.campaign import Campaign
@@ -87,7 +89,7 @@ def _seed_campaigns(db, count):
         db.add(Campaign(campaign_id=f"FX-{number}", project_id=project.id,
                         campaign_name=f"Fixture Campaign {number}",
                         campaign_type="Social" if number % 2 else "Search",
-                        status="active", start_date=date(2024, 1, 1), budget=budget,
+                        status="completed", start_date=date(2024, 1, 1), budget=budget,
                         revenue_generated=budget * (0.5 if number == 0 else 1.5)))
     db.commit()
 
@@ -273,15 +275,67 @@ def test_ml_status_reports_real_metrics_when_enough_fixture_rows(api, headers, s
     assert body["row_count"] == 40
     assert body["metrics"]["n_test"] == 8
     assert body["metrics"]["n_train"] == 32
-    assert body["prediction_available"] is False
+    assert body["baseline_metrics"]["n_test"] == 8
+    # Estimates are offered exactly when the model beats the average.
+    assert body["prediction_available"] is body["beats_baseline"]
+
+
+def test_revenue_estimate_returns_a_range_for_known_inputs(api, headers, sqlite_db):
+    _seed_campaigns(sqlite_db, 40)
+    status_body = api.get("/api/v1/ml/campaign-revenue/status", headers=headers).json()
+    assert status_body["beats_baseline"] is True
+    assert status_body["feature_options"]["campaign_type"] == ["Search", "Social"]
+
+    response = api.post(
+        "/api/v1/ml/campaign-revenue/estimate",
+        headers=headers,
+        json={"budget": 3000, "campaign_type": "Search", "project_type": "Brand",
+              "client_industry": "i"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["currency"] == "USD"
+    assert 0 <= body["low"] <= body["estimate"] <= body["high"]
+
+
+def test_revenue_estimate_rejects_unknown_channel(api, headers, sqlite_db):
+    _seed_campaigns(sqlite_db, 40)
+
+    response = api.post(
+        "/api/v1/ml/campaign-revenue/estimate",
+        headers=headers,
+        json={"budget": 3000, "campaign_type": "Carrier pigeon", "project_type": "Brand",
+              "client_industry": "i"},
+    )
+
+    assert response.status_code == 422
+    assert "campaign type" in response.json()["detail"]
+
+
+def test_revenue_estimate_unavailable_without_enough_data(api, headers, sqlite_db):
+    _seed_campaigns(sqlite_db, 5)
+
+    response = api.post(
+        "/api/v1/ml/campaign-revenue/estimate",
+        headers=headers,
+        json={"budget": 3000, "campaign_type": "Search", "project_type": "Brand",
+              "client_industry": "i"},
+    )
+
+    assert response.status_code == 409
 
 
 # ------------------------------------------------------------------- system
 
 
 def test_system_status_reports_counts_duplicates_and_etl_blocker(api, headers, sqlite_db):
+    # Duplicate the company the source CSVs reference, so the data load
+    # cannot tell which record they mean.
+    with open(COMPANY_RAW_FILE, encoding="utf-8", newline="") as source:
+        company_name = next(csv.DictReader(source))["name"]
     for _ in range(2):
-        sqlite_db.add(Company(name="Publicis Groupe", industry="i", headquarters="h", ceo="c"))
+        sqlite_db.add(Company(name=company_name, industry="i", headquarters="h", ceo="c"))
     sqlite_db.commit()
 
     response = api.get("/api/v1/system/status", headers=headers)
@@ -290,12 +344,14 @@ def test_system_status_reports_counts_duplicates_and_etl_blocker(api, headers, s
     body = response.json()
     assert body["database"] == "connected"
     assert body["table_row_counts"]["companies"] == 2
-    assert body["duplicate_company_names"] == ["Publicis Groupe"]
+    assert body["duplicate_company_names"] == [company_name]
     assert body["etl"]["ready"] is False
     assert "departments" in body["etl"]["message"]
     assert body["demo_row_counts"]["campaigns"] == 0
     # Every source file is still validated and counted.
-    assert body["etl"]["source_record_counts"]["campaigns"] == 2
+    with open(CAMPAIGN_RAW_FILE, encoding="utf-8", newline="") as source:
+        expected_campaigns = sum(1 for _ in csv.DictReader(source))
+    assert body["etl"]["source_record_counts"]["campaigns"] == expected_campaigns
     names = {feature["name"]: feature for feature in body["features"]}
     assert names["LLM provider"]["available"] is False
     assert names["Revenue prediction model"]["available"] is False

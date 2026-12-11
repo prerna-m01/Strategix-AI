@@ -4,8 +4,11 @@ import {
   formatAmount,
   formatCompact,
   formatCurrency,
+  formatMoneyCompact,
   formatNumber,
   formatRoi,
+  formatStatus,
+  stageLabel,
 } from './format'
 
 describe('formatCurrency', () => {
@@ -50,17 +53,59 @@ describe('formatRoi', () => {
 
 describe('disambiguateLabel', () => {
   it('leaves a unique name untouched', () => {
-    const names = ['Acme Corp', 'Nova Financial']
-    expect(disambiguateLabel('Acme Corp', 1, names)).toBe('Acme Corp')
+    const entries = [
+      { name: 'Acme Corp', id: 1 },
+      { name: 'Nova Financial', id: 2 },
+    ]
+    expect(disambiguateLabel('Acme Corp', 1, entries)).toBe('Acme Corp')
   })
 
-  it('appends the id when the same name appears more than once', () => {
-    const names = ['Publicis Groupe', 'Publicis Groupe', 'Google']
-    expect(disambiguateLabel('Publicis Groupe', 2, names)).toBe(
+  it('appends the id when different records share a name', () => {
+    const entries = [
+      { name: 'Publicis Groupe', id: 2 },
+      { name: 'Publicis Groupe', id: 6 },
+      { name: 'Google', id: 3 },
+    ]
+    expect(disambiguateLabel('Publicis Groupe', 2, entries)).toBe(
       'Publicis Groupe (#2)',
     )
-    expect(disambiguateLabel('Publicis Groupe', 6, names)).toBe(
+    expect(disambiguateLabel('Publicis Groupe', 6, entries)).toBe(
       'Publicis Groupe (#6)',
     )
+  })
+
+  it('keeps the plain name when one record appears in several rows', () => {
+    const entries = [
+      { name: 'Epsilon', id: 738 },
+      { name: 'Epsilon', id: 738 },
+      { name: 'Epsilon', id: 738 },
+    ]
+    expect(disambiguateLabel('Epsilon', 738, entries)).toBe('Epsilon')
+  })
+})
+
+describe('formatStatus', () => {
+  it('turns status codes into readable words', () => {
+    expect(formatStatus('on_hold')).toBe('On hold')
+    expect(formatStatus('completed')).toBe('Completed')
+    expect(formatStatus('in-progress')).toBe('In progress')
+  })
+})
+
+describe('stageLabel', () => {
+  it('uses everyday words for stages and falls back to readable codes', () => {
+    expect(stageLabel('planned')).toBe('Not started')
+    expect(stageLabel('active')).toBe('Running')
+    expect(stageLabel('completed')).toBe('Finished')
+    expect(stageLabel('under_review')).toBe('Under review')
+  })
+})
+
+describe('short number formats', () => {
+  it('never shows a trailing .0, on any ICU version', () => {
+    expect(formatMoneyCompact(178000)).toBe('$178K')
+    expect(formatMoneyCompact(177602)).toBe('$177.6K')
+    expect(formatMoneyCompact(47100000)).toBe('$47.1M')
+    expect(formatCompact(178000)).toBe('178K')
   })
 })

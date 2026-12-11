@@ -3,8 +3,9 @@ import { createContext, useContext } from 'react'
 export type SignedOutReason = 'signed_out' | 'expired' | null
 
 export interface AuthContextValue {
-  token: string | null
   isAuthenticated: boolean
+  /** True while the app asks the backend whether a session exists. */
+  isCheckingSession: boolean
   loginError: string | null
   isLoggingIn: boolean
   /** Why the user is looking at the sign-in page, if not a fresh visit. */
@@ -12,7 +13,7 @@ export interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>
   /** User-initiated sign out. */
   logout: () => void
-  /** The backend rejected the token (expired, revoked, invalid). */
+  /** The backend rejected the session (expired, revoked, missing). */
   expireSession: () => void
 }
 

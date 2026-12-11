@@ -1,4 +1,116 @@
 metric_name,metric_value,unit,year,department_name,company_name
-Revenue,125000000,USD,2024,Publicis Communications,Publicis Groupe
-Client Retention Rate,92.5,%,2024,Publicis Media,Publicis Groupe
-Headcount,1450,count,2024,Epsilon,Publicis Groupe
+Revenue,53300000,USD,2021,Creative Studio,Corvane Group
+Operating Margin,16.8,%,2021,Creative Studio,Corvane Group
+Client Retention Rate,90.0,%,2021,Creative Studio,Corvane Group
+Headcount,525,count,2021,Creative Studio,Corvane Group
+Revenue,55600000,USD,2022,Creative Studio,Corvane Group
+Operating Margin,15.7,%,2022,Creative Studio,Corvane Group
+Client Retention Rate,86.5,%,2022,Creative Studio,Corvane Group
+Headcount,547,count,2022,Creative Studio,Corvane Group
+Revenue,58500000,USD,2023,Creative Studio,Corvane Group
+Operating Margin,16.3,%,2023,Creative Studio,Corvane Group
+Client Retention Rate,91.2,%,2023,Creative Studio,Corvane Group
+Headcount,571,count,2023,Creative Studio,Corvane Group
+Revenue,61600000,USD,2024,Creative Studio,Corvane Group
+Operating Margin,17.0,%,2024,Creative Studio,Corvane Group
+Client Retention Rate,86.9,%,2024,Creative Studio,Corvane Group
+Headcount,593,count,2024,Creative Studio,Corvane Group
+Revenue,63100000,USD,2025,Creative Studio,Corvane Group
+Operating Margin,18.5,%,2025,Creative Studio,Corvane Group
+Client Retention Rate,90.7,%,2025,Creative Studio,Corvane Group
+Headcount,599,count,2025,Creative Studio,Corvane Group
+Revenue,62800000,USD,2021,Media & Performance,Corvane Group
+Operating Margin,13.6,%,2021,Media & Performance,Corvane Group
+Client Retention Rate,86.1,%,2021,Media & Performance,Corvane Group
+Headcount,443,count,2021,Media & Performance,Corvane Group
+Revenue,67000000,USD,2022,Media & Performance,Corvane Group
+Operating Margin,13.2,%,2022,Media & Performance,Corvane Group
+Client Retention Rate,89.7,%,2022,Media & Performance,Corvane Group
+Headcount,470,count,2022,Media & Performance,Corvane Group
+Revenue,72100000,USD,2023,Media & Performance,Corvane Group
+Operating Margin,13.7,%,2023,Media & Performance,Corvane Group
+Client Retention Rate,88.9,%,2023,Media & Performance,Corvane Group
+Headcount,491,count,2023,Media & Performance,Corvane Group
+Revenue,75200000,USD,2024,Media & Performance,Corvane Group
+Operating Margin,13.8,%,2024,Media & Performance,Corvane Group
+Client Retention Rate,86.5,%,2024,Media & Performance,Corvane Group
+Headcount,522,count,2024,Media & Performance,Corvane Group
+Revenue,81300000,USD,2025,Media & Performance,Corvane Group
+Operating Margin,12.9,%,2025,Media & Performance,Corvane Group
+Client Retention Rate,89.7,%,2025,Media & Performance,Corvane Group
+Headcount,539,count,2025,Media & Performance,Corvane Group
+Revenue,23800000,USD,2021,Data & Analytics,Corvane Group
+Operating Margin,21.0,%,2021,Data & Analytics,Corvane Group
+Client Retention Rate,85.5,%,2021,Data & Analytics,Corvane Group
+Headcount,235,count,2021,Data & Analytics,Corvane Group
+Revenue,28900000,USD,2022,Data & Analytics,Corvane Group
+Operating Margin,20.7,%,2022,Data & Analytics,Corvane Group
+Client Retention Rate,87.1,%,2022,Data & Analytics,Corvane Group
+Headcount,269,count,2022,Data & Analytics,Corvane Group
+Revenue,33200000,USD,2023,Data & Analytics,Corvane Group
+Operating Margin,21.4,%,2023,Data & Analytics,Corvane Group
+Client Retention Rate,86.2,%,2023,Data & Analytics,Corvane Group
+Headcount,298,count,2023,Data & Analytics,Corvane Group
+Revenue,39400000,USD,2024,Data & Analytics,Corvane Group
+Operating Margin,21.3,%,2024,Data & Analytics,Corvane Group
+Client Retention Rate,90.8,%,2024,Data & Analytics,Corvane Group
+Headcount,337,count,2024,Data & Analytics,Corvane Group
+Revenue,47100000,USD,2025,Data & Analytics,Corvane Group
+Operating Margin,23.4,%,2025,Data & Analytics,Corvane Group
+Client Retention Rate,93.2,%,2025,Data & Analytics,Corvane Group
+Headcount,379,count,2025,Data & Analytics,Corvane Group
+Revenue,41900000,USD,2021,Digital Experience,Corvane Group
+Operating Margin,16.5,%,2021,Digital Experience,Corvane Group
+Client Retention Rate,84.6,%,2021,Digital Experience,Corvane Group
+Headcount,375,count,2021,Digital Experience,Corvane Group
+Revenue,45000000,USD,2022,Digital Experience,Corvane Group
+Operating Margin,18.5,%,2022,Digital Experience,Corvane Group
+Client Retention Rate,86.3,%,2022,Digital Experience,Corvane Group
+Headcount,398,count,2022,Digital Experience,Corvane Group
+Revenue,48500000,USD,2023,Digital Experience,Corvane Group
+Operating Margin,17.3,%,2023,Digital Experience,Corvane Group
+Client Retention Rate,91.4,%,2023,Digital Experience,Corvane Group
+Headcount,411,count,2023,Digital Experience,Corvane Group
+Revenue,53300000,USD,2024,Digital Experience,Corvane Group
+Operating Margin,18.1,%,2024,Digital Experience,Corvane Group
+Client Retention Rate,91.0,%,2024,Digital Experience,Corvane Group
+Headcount,443,count,2024,Digital Experience,Corvane Group
+Revenue,57500000,USD,2025,Digital Experience,Corvane Group
+Operating Margin,19.9,%,2025,Digital Experience,Corvane Group
+Client Retention Rate,92.2,%,2025,Digital Experience,Corvane Group
+Headcount,475,count,2025,Digital Experience,Corvane Group
+Revenue,24700000,USD,2021,Health Communications,Corvane Group
+Operating Margin,19.5,%,2021,Health Communications,Corvane Group
+Client Retention Rate,89.7,%,2021,Health Communications,Corvane Group
+Headcount,222,count,2021,Health Communications,Corvane Group
+Revenue,25500000,USD,2022,Health Communications,Corvane Group
+Operating Margin,18.7,%,2022,Health Communications,Corvane Group
+Client Retention Rate,91.8,%,2022,Health Communications,Corvane Group
+Headcount,227,count,2022,Health Communications,Corvane Group
+Revenue,27700000,USD,2023,Health Communications,Corvane Group
+Operating Margin,12.1,%,2023,Health Communications,Corvane Group
+Client Retention Rate,87.6,%,2023,Health Communications,Corvane Group
+Headcount,240,count,2023,Health Communications,Corvane Group
+Revenue,29200000,USD,2024,Health Communications,Corvane Group
+Operating Margin,21.3,%,2024,Health Communications,Corvane Group
+Client Retention Rate,91.1,%,2024,Health Communications,Corvane Group
+Headcount,247,count,2024,Health Communications,Corvane Group
+Revenue,31100000,USD,2025,Health Communications,Corvane Group
+Operating Margin,21.4,%,2025,Health Communications,Corvane Group
+Client Retention Rate,92.8,%,2025,Health Communications,Corvane Group
+Headcount,260,count,2025,Health Communications,Corvane Group
+Headcount,85,count,2021,Finance,Corvane Group
+Headcount,86,count,2022,Finance,Corvane Group
+Headcount,89,count,2023,Finance,Corvane Group
+Headcount,91,count,2024,Finance,Corvane Group
+Headcount,93,count,2025,Finance,Corvane Group
+Headcount,62,count,2021,People & Culture,Corvane Group
+Headcount,64,count,2022,People & Culture,Corvane Group
+Headcount,66,count,2023,People & Culture,Corvane Group
+Headcount,69,count,2024,People & Culture,Corvane Group
+Headcount,71,count,2025,People & Culture,Corvane Group
+Headcount,160,count,2021,Operations,Corvane Group
+Headcount,165,count,2022,Operations,Corvane Group
+Headcount,167,count,2023,Operations,Corvane Group
+Headcount,176,count,2024,Operations,Corvane Group
+Headcount,182,count,2025,Operations,Corvane Group

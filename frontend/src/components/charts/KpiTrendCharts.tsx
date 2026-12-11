@@ -10,7 +10,13 @@ import {
 } from 'recharts'
 import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/chartTheme'
 import type { DepartmentKPI } from '../../types/analytics'
-import { disambiguateLabel } from '../../lib/format'
+import {
+  disambiguateLabel,
+  formatAmount,
+  formatCompact,
+  formatCurrency,
+  formatMoneyCompact,
+} from '../../lib/format'
 
 
 /**
@@ -20,7 +26,10 @@ import { disambiguateLabel } from '../../lib/format'
  */
 export function KpiTrendCharts({ data }: { data: DepartmentKPI[] }) {
   const metricNames = [...new Set(data.map((row) => row.metric_name))]
-  const allDepartmentNames = data.map((row) => row.department_name)
+  const allDepartmentNames = data.map((row) => ({
+    name: row.department_name,
+    id: row.department_id,
+  }))
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -71,8 +80,30 @@ export function KpiTrendCharts({ data }: { data: DepartmentKPI[] }) {
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} vertical={false} />
                 <XAxis dataKey="year" tick={AXIS_TICK} />
-                <YAxis tick={AXIS_TICK} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <YAxis
+                  tick={AXIS_TICK}
+                  width={48}
+                  // Percentages sit in a narrow band (e.g. 84-95%); zoom to it
+                  // so year-to-year changes are visible. Lines, not bars, so a
+                  // non-zero baseline does not exaggerate.
+                  domain={
+                    unit === '%'
+                      ? [
+                          (min: number) => Math.max(0, Math.floor(min - 3)),
+                          (max: number) => Math.min(100, Math.ceil(max + 3)),
+                        ]
+                      : undefined
+                  }
+                  tickFormatter={(value: number) =>
+                    unit === 'USD' ? formatMoneyCompact(value) : formatCompact(value)
+                  }
+                />
+                <Tooltip
+                  contentStyle={TOOLTIP_STYLE}
+                  formatter={(value) =>
+                    unit === 'USD' ? formatCurrency(Number(value)) : formatAmount(Number(value))
+                  }
+                />
                 {departmentKeys.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
                 {departmentKeys.map((key, index) => (
                   <Line

@@ -32,7 +32,7 @@ export function SectionCard<T>({
     <section
       aria-labelledby={headingId}
       aria-busy={loading}
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
     >
       <div className="mb-4">
         <h2 id={headingId} className="text-sm font-semibold text-slate-800">
@@ -75,7 +75,11 @@ export function SectionCard<T>({
         </p>
       )}
 
-      {!loading && !error && data && data.length > 0 && children(data)}
+      {!loading && !error && data && data.length > 0 && (
+        // flex-1: a chart grows to its row partner's height, so cards
+        // side by side line up instead of leaving an empty gap.
+        <div className="min-h-0 flex-1">{children(data)}</div>
+      )}
     </section>
   )
 }

@@ -1,9 +1,10 @@
-// Validated categorical palette (light surface), assigned in this fixed
-// order and never cycled by rank. See the data-viz reference palette.
+// Categorical palette led by the Corvane brand teal, validated with the
+// data-viz palette checker (lightness, chroma, colour-blind separation).
+// Assigned in this fixed order and never cycled by rank.
 export const SERIES_COLORS = [
-  '#2a78d6', // 1 blue
+  '#009a8a', // 1 brand teal
   '#eb6834', // 2 orange
-  '#1baf7a', // 3 aqua
+  '#2a78d6', // 3 blue
   '#eda100', // 4 yellow
   '#e87ba4', // 5 magenta
   '#008300', // 6 green

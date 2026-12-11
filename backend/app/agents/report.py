@@ -19,6 +19,7 @@ SPECIALIST_LABELS = {
 
 MAX_KPI_FACTS = 8
 MAX_EVIDENCE_CHARS = 400
+MAX_LOSS_RECOMMENDATIONS = 3
 
 
 def _amount(value: float) -> str:
@@ -71,6 +72,61 @@ def _realized_campaigns(campaigns: list[dict]) -> list[dict]:
     return [row for row in campaigns if row["status"] != "planned"]
 
 
+def analytics_digest(analytics) -> list[str]:
+    """Compact facts for an LLM: totals, return by channel, best and worst
+    campaigns and the latest department results. Finished campaigns only
+    for returns, since running ones have not earned their full revenue."""
+    lines: list[str] = []
+    campaigns = analytics.campaign_performance
+    finished = [row for row in campaigns if row["status"] == "completed"]
+    if campaigns:
+        spent = sum(row["budget"] for row in campaigns)
+        earned = sum(row["revenue_generated"] for row in campaigns)
+        lines.append(
+            f"{len(campaigns)} campaigns in total ({len(finished)} finished): "
+            f"budgets {_amount(spent)}, revenue so far {_amount(earned)}."
+        )
+    if finished:
+        budget = sum(row["budget"] for row in finished)
+        revenue = sum(row["revenue_generated"] for row in finished)
+        losing = [row for row in finished if row["net_return"] < 0]
+        lines.append(
+            f"Finished campaigns earned {revenue / budget:.2f} for every 1 spent; "
+            f"{len(losing)} of {len(finished)} earned less than they cost."
+        )
+        by_channel: dict[str, list[float]] = {}
+        for row in finished:
+            totals = by_channel.setdefault(row.get("campaign_type") or "Other", [0.0, 0.0])
+            totals[0] += row["budget"]
+            totals[1] += row["revenue_generated"]
+        ranked = sorted(by_channel.items(), key=lambda item: -item[1][1] / item[1][0])
+        lines.append(
+            "Return per 1 spent by channel (finished campaigns): "
+            + ", ".join(f"{name} {totals[1] / totals[0]:.2f}" for name, totals in ranked)
+            + "."
+        )
+        rated = sorted(
+            (row for row in finished if row["roi_percent"] is not None),
+            key=lambda row: row["roi_percent"],
+        )
+        for label, rows in (("Best", rated[-3:][::-1]), ("Worst", rated[:3])):
+            lines.append(
+                f"{label} finished campaigns by ROI: "
+                + "; ".join(
+                    f"{row['campaign_name']} (spent {_amount(row['budget'])}, "
+                    f"earned {_amount(row['revenue_generated'])}, ROI {row['roi_percent']:.0f}%)"
+                    for row in rows
+                )
+                + "."
+            )
+    for row in analytics.department_kpis:
+        lines.append(
+            f"{row['metric_name']} for {row['department_name']} in {row['year']}: "
+            f"{row['metric_value']:,} {row['unit']}."
+        )
+    return lines
+
+
 def build_report(state: AgentState) -> dict:
     facts: list[str] = []
     evidence: list[str] = []
@@ -103,12 +159,20 @@ def build_report(state: AgentState) -> dict:
                         "point when comparing campaign budget allocations."
                     )
 
-            for row in _realized_campaigns(campaigns):
-                if row["net_return"] < 0:
-                    recommendations.append(
-                        f"Review {row['campaign_name']}: revenue generated ({_amount(row['revenue_generated'])}) "
-                        f"is below its budget ({_amount(row['budget'])})."
-                    )
+            losing = sorted(
+                (row for row in _realized_campaigns(campaigns) if row["net_return"] < 0),
+                key=lambda row: row["net_return"],
+            )
+            for row in losing[:MAX_LOSS_RECOMMENDATIONS]:
+                recommendations.append(
+                    f"Review {row['campaign_name']}: revenue generated ({_amount(row['revenue_generated'])}) "
+                    f"is below its budget ({_amount(row['budget'])})."
+                )
+            if len(losing) > MAX_LOSS_RECOMMENDATIONS:
+                recommendations.append(
+                    f"{len(losing)} running or finished campaigns earned less than they cost; "
+                    f"the {MAX_LOSS_RECOMMENDATIONS} largest losses are listed above."
+                )
         else:
             facts.append("No campaign records exist in the database.")
 
@@ -144,12 +208,28 @@ def build_report(state: AgentState) -> dict:
 
     forecast = state.get("forecast_result")
     if forecast is not None:
-        if forecast.status == "trained" and forecast.metrics:
+        if forecast.status == "trained" and forecast.metrics and forecast.beats_baseline:
             metrics = forecast.metrics
+            baseline = forecast.baseline_metrics or {}
+            text = (
+                f"Campaign revenue model tested on {metrics['n_test']} campaign(s) it had not seen: "
+                f"typical error ${metrics['mae']:,.0f}"
+            )
+            if baseline:
+                text += f" versus ${baseline['mae']:,.0f} for always guessing the average"
+            if metrics.get("r2") is not None:
+                text += f"; it explains {metrics['r2']:.0%} of the variation in revenue"
+            predictions.append(text + ".")
+            if forecast.drivers:
+                top = ", ".join(
+                    f"{driver['feature'].replace('_', ' ')} ({driver['importance']:.0%})"
+                    for driver in forecast.drivers[:3]
+                )
+                predictions.append(f"What drives campaign revenue most: {top}.")
+        elif forecast.status == "trained" and forecast.metrics:
             predictions.append(
-                f"Mean-baseline revenue model evaluated on {metrics['n_test']} held-out campaign(s): "
-                f"MAE {metrics['mae']:,.2f}, RMSE {metrics['rmse']:,.2f}. This baseline always predicts "
-                "the training-set mean; it is a reference point, not a business forecast."
+                "The campaign revenue model did not beat always guessing the average on "
+                "unseen campaigns, so no forecast is offered."
             )
         else:
             predictions.append(f"No prediction available: {forecast.message}")

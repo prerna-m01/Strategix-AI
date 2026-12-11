@@ -8,8 +8,8 @@ from backend.app.agents.nodes import (
     analytics_node,
     forecast_node,
     knowledge_node,
+    make_router_node,
     make_synthesis_node,
-    router_node,
 )
 from backend.app.agents.report import build_report, build_steps
 from backend.app.agents.state import AgentState
@@ -33,7 +33,7 @@ def build_agent_graph(llm_provider: LLMProvider | None = None):
     """
     graph = StateGraph(AgentState)
 
-    graph.add_node("router", router_node)
+    graph.add_node("router", make_router_node(llm_provider))
     graph.add_node("analytics", analytics_node)
     graph.add_node("forecast", forecast_node)
     graph.add_node("knowledge", knowledge_node)
@@ -69,7 +69,7 @@ def describe_provider(llm_provider: LLMProvider | None) -> str:
     provider = llm_provider or TemplateSynthesizer()
     if isinstance(provider, TemplateSynthesizer):
         return "template (deterministic assembly of specialist output; no LLM configured)"
-    return type(provider).__name__
+    return getattr(provider, "name", type(provider).__name__)
 
 
 def run_strategix_agent_query(
@@ -115,5 +115,6 @@ def run_strategix_agent_query(
         message=result_state["message"],
         steps=build_steps(result_state),
         report=build_report(result_state),
-        synthesis_provider=describe_provider(llm_provider),
+        synthesis_provider=result_state.get("synthesis_provider")
+        or describe_provider(llm_provider),
     )

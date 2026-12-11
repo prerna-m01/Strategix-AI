@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '../context/AuthContext'
 import { ME, mockApi } from '../test/mockApi'
 import { DecisionPage } from './DecisionPage'
@@ -33,16 +33,12 @@ const KNOWLEDGE_BASE_SIZE = {
 }
 
 describe('AI pages', () => {
-  beforeEach(() => {
-    localStorage.setItem('strategix_ai_token', 'test-token')
-  })
-
   afterEach(() => {
     localStorage.clear()
     vi.unstubAllGlobals()
   })
 
-  it('knowledge assistant shows retrieved passages with their sources', async () => {
+  it('knowledge assistant shows the answer without where it came from', async () => {
     mockApi({
       '/auth/me': ME,
       '/ai/knowledge/query': {
@@ -59,13 +55,11 @@ describe('AI pages', () => {
 
     ask('What is Strategix AI?')
 
-    // Once as the best-matching answer line, once as the source passage.
-    expect(await screen.findAllByText(CITATION.excerpt)).toHaveLength(2)
-    expect(
-      screen.getByRole('list', { name: 'Best-matching lines' }),
-    ).toBeInTheDocument()
-    expect(screen.getByText('Extractive · no LLM')).toBeInTheDocument()
-    expect(screen.getAllByText('README.md').length).toBeGreaterThan(0)
+    // The answer line appears once; its "[README.md]" source prefix and
+    // the source passages are not shown.
+    expect(await screen.findAllByText(CITATION.excerpt)).toHaveLength(1)
+    expect(screen.getByRole('list', { name: 'Answer' })).toBeInTheDocument()
+    expect(screen.queryByText(/README\.md/)).not.toBeInTheDocument()
   })
 
   it('knowledge assistant reports no relevant context instead of an answer', async () => {
@@ -85,10 +79,8 @@ describe('AI pages', () => {
 
     ask('moons of Jupiter')
 
-    expect(
-      await screen.findByText('No relevant documentation found'),
-    ).toBeInTheDocument()
-    expect(screen.queryByText('Retrieved answer')).not.toBeInTheDocument()
+    expect(await screen.findByText('No answer found')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Answer' })).not.toBeInTheDocument()
   })
 
   it('knowledge assistant shows backend errors', async () => {
@@ -189,15 +181,19 @@ describe('AI pages', () => {
         target: 'revenue_generated',
         features: ['budget', 'campaign_type'],
         excluded_columns: ['net_return'],
-        model_type: 'DummyRegressor (mean baseline)',
+        model_type: 'Gradient boosting (log scale), checked against a mean baseline',
         status: 'insufficient_data',
         row_count: 0,
         minimum_required: 30,
         recommended_for_production: 200,
         message: 'Only 0 usable campaign row(s) after cleaning. No model was trained.',
         metrics: null,
+        baseline_metrics: null,
+        beats_baseline: false,
+        drivers: [],
+        feature_options: {},
         prediction_available: false,
-        prediction_unavailable_reason: 'Per-campaign predictions are not offered.',
+        prediction_unavailable_reason: 'Not enough finished campaigns to train a model yet.',
       },
     })
     renderPage(<PredictionPage />)
@@ -208,5 +204,60 @@ describe('AI pages', () => {
     expect(screen.getByText('No evaluation metrics')).toBeInTheDocument()
     expect(screen.queryByText('MAE')).not.toBeInTheDocument()
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
+  })
+
+  it('revenue estimator shows the model accuracy and an estimate with a range', async () => {
+    const metrics = { mae: 178000, rmse: 242000, r2: 0.72, n_train: 527, n_test: 132 }
+    mockApi({
+      '/auth/me': ME,
+      '/ml/campaign-revenue/status': {
+        use_case: 'Campaign revenue prediction',
+        problem_type: 'Supervised regression',
+        target: 'revenue_generated',
+        features: ['budget', 'campaign_type', 'project_type', 'client_industry'],
+        excluded_columns: [],
+        model_type: 'Gradient boosting',
+        status: 'trained',
+        row_count: 659,
+        minimum_required: 30,
+        recommended_for_production: 200,
+        message: 'Trained.',
+        metrics,
+        baseline_metrics: { ...metrics, mae: 361000, r2: -0.01 },
+        beats_baseline: true,
+        drivers: [
+          { feature: 'budget', importance: 0.84 },
+          { feature: 'campaign_type', importance: 0.12 },
+        ],
+        feature_options: {
+          campaign_type: ['Email', 'Search'],
+          project_type: ['Brand Strategy'],
+          client_industry: ['Retail'],
+        },
+        prediction_available: true,
+        prediction_unavailable_reason: '',
+      },
+      '/ml/campaign-revenue/estimate': {
+        estimate: 476781,
+        low: 276270,
+        high: 749499,
+        currency: 'USD',
+      },
+    })
+    renderPage(<PredictionPage />)
+
+    expect(
+      // Session check, then the model status: allow for slower CI machines.
+      await screen.findByText(
+        /typical error \$178K, 51% smaller than guessing the average/,
+        {},
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Estimate revenue' }))
+
+    expect(await screen.findByText('$476,781', {}, { timeout: 5000 })).toBeInTheDocument()
+    expect(screen.getByText('Likely between $276,270 and $749,499')).toBeInTheDocument()
+    expect(screen.getByText('That is $2.38 back for every $1 spent')).toBeInTheDocument()
   })
 })

@@ -6,7 +6,7 @@ const TONE_CLASSES: Record<StatusTone, string> = {
   warning: 'border-amber-200 bg-amber-50 text-amber-900',
   critical: 'border-red-200 bg-red-50 text-red-900',
   neutral: 'border-slate-200 bg-white text-slate-700',
-  info: 'border-blue-200 bg-blue-50 text-blue-900',
+  info: 'border-brand-200 bg-brand-50 text-brand-900',
 }
 
 export function Notice({

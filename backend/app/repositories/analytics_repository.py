@@ -93,6 +93,7 @@ class AnalyticsRepository:
                 Campaign.id.label("campaign_id"),
                 Campaign.campaign_id.label("campaign_code"),
                 Campaign.campaign_name.label("campaign_name"),
+                Campaign.campaign_type.label("campaign_type"),
                 Campaign.status.label("status"),
                 Campaign.budget.label("budget"),
                 Campaign.revenue_generated.label("revenue_generated"),

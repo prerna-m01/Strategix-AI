@@ -142,6 +142,7 @@ def test_extract_campaign_revenue_dataset_joins_correctly():
         assert row["campaign_type"] == "Email"
         assert row["project_type"] == "Digital"
         assert row["company_industry"] == "Retail"
+        assert row["client_industry"] == "Test"
         assert row["company_id"] == company.id
     finally:
         _cleanup(
@@ -186,6 +187,7 @@ def test_build_feature_target_frame_separates_target_from_features():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             }
         ]
     )
@@ -213,6 +215,7 @@ def test_build_feature_target_frame_one_hot_encodes_categoricals():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
             {
                 "campaign_id": 2,
@@ -228,6 +231,7 @@ def test_build_feature_target_frame_one_hot_encodes_categoricals():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
         ]
     )
@@ -258,6 +262,7 @@ def test_build_feature_target_frame_drops_rows_with_null_feature_or_target():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
             {
                 # missing budget - must be dropped, not imputed
@@ -274,6 +279,7 @@ def test_build_feature_target_frame_drops_rows_with_null_feature_or_target():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
             {
                 # missing target - must be dropped
@@ -290,6 +296,7 @@ def test_build_feature_target_frame_drops_rows_with_null_feature_or_target():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             },
         ]
     )
@@ -318,6 +325,7 @@ def test_build_feature_target_frame_never_leaks_excluded_columns():
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             }
         ]
     )
@@ -363,6 +371,7 @@ def _synthetic_xy(n: int) -> tuple[pd.DataFrame, pd.Series]:
                 "company_id": 1,
                 "company_name": "Acme",
                 "company_industry": "Retail",
+                "client_industry": "Retail",
             }
         )
     return build_feature_target_frame(_raw_frame(rows))
@@ -444,18 +453,24 @@ def test_evaluate_model_r2_is_none_for_single_test_row():
 # ---------------------------------------------------------------------------
 
 
-def test_run_campaign_revenue_baseline_reports_insufficient_data_on_real_db():
-    """The real database currently has far fewer than MIN_TRAINING_ROWS
-    permanently-loaded campaigns (0, per every prior ETL phase report).
-    This must be reported honestly, not papered over with fake metrics."""
+def test_run_campaign_revenue_baseline_reports_status_honestly_on_real_db():
+    """Whatever the real database holds, the status must match the data:
+    below MIN_TRAINING_ROWS it reports insufficient_data with no metrics
+    (never papered over with fake numbers); at or above it, it trains
+    and reports real held-out metrics. Does not assume how much data the
+    shared development database happens to contain."""
     db = SessionLocal()
 
     try:
         result = run_campaign_revenue_baseline(db)
 
-        assert result.status == "insufficient_data"
-        assert result.metrics is None
-        assert result.row_count < MIN_TRAINING_ROWS
+        if result.row_count < MIN_TRAINING_ROWS:
+            assert result.status == "insufficient_data"
+            assert result.metrics is None
+        else:
+            assert result.status == "trained"
+            assert result.metrics is not None
+            assert result.metrics.n_test > 0
     finally:
         db.close()
 
@@ -483,6 +498,8 @@ def test_run_campaign_revenue_baseline_trains_when_enough_data_exists():
             campaign_type=campaign_types[i % len(campaign_types)],
             budget=10000 * (i + 1),
             revenue_generated=10000 * (i + 1) * 1.2,
+            # Only finished campaigns are learned from.
+            status="completed",
         )
         campaigns.append(campaign)
 

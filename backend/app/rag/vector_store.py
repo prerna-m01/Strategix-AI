@@ -9,6 +9,8 @@ from backend.app.rag.chunker import Chunk
 class ScoredChunk:
     chunk: Chunk
     score: float
+    # Meaning-based similarity to the query, when semantic search ran.
+    semantic: float | None = None
 
 
 class InMemoryVectorStore:
@@ -32,6 +34,16 @@ class InMemoryVectorStore:
 
     def is_empty(self) -> bool:
         return len(self._chunks) == 0
+
+    @property
+    def chunks(self) -> list[Chunk]:
+        return self._chunks
+
+    def scores(self, query_vector):
+        """Cosine similarity of the query to every indexed chunk, in index order."""
+        if self.is_empty():
+            return []
+        return cosine_similarity(query_vector, self._vectors)[0]
 
     def search(self, query_vector, top_k: int) -> list[ScoredChunk]:
         if self.is_empty():

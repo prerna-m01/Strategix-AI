@@ -1,18 +1,16 @@
 import { apiFetch, apiPost } from './client'
 import type { CurrentUser } from '../types/ai'
 
-export interface TokenResponse {
-  access_token: string
-  token_type: string
+/** Starts a session: the backend sets an HttpOnly cookie. */
+export function login(email: string, password: string): Promise<unknown> {
+  return apiPost<unknown>('/auth/login', { email, password })
 }
 
-export function login(
-  email: string,
-  password: string,
-): Promise<TokenResponse> {
-  return apiPost<TokenResponse>('/auth/login', { email, password })
+/** Ends the session: the backend clears the cookie. */
+export function logout(): Promise<void> {
+  return apiPost<void>('/auth/logout', {})
 }
 
-export function getCurrentUser(token: string): Promise<CurrentUser> {
-  return apiFetch<CurrentUser>('/auth/me', token)
+export function getCurrentUser(): Promise<CurrentUser> {
+  return apiFetch<CurrentUser>('/auth/me')
 }
