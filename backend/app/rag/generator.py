@@ -33,17 +33,25 @@ def _line_overlap(query_terms: set[str], line: str) -> int:
 
 
 class ExtractiveAnswerGenerator:
-    """Assembles an answer strictly from retrieved chunk text -- there
-    is no LLM call here. No LLM provider (Google Gemini or otherwise,
-    per the README's "Planned AI Stack") is configured anywhere in this
-    project yet, so this generator never invents wording beyond what
-    is already in the indexed source documents: it quotes the
-    retrieved chunks verbatim and cites where each one came from.
+    """Assembles an answer strictly from retrieved chunk text: it quotes
+    the best-matching lines verbatim and cites where each came from, and
+    never writes wording of its own. Used when no LLM is configured, and
+    as the fallback when the LLM call fails.
 
-    It conforms to the same interface a future real LLM-based
-    generator would need (`generate(retrieval_result) -> GroundedAnswer`),
-    so swapping in one later doesn't require changing pipeline.py.
+    With a semantic embedder, lines are chosen by meaning, so a question
+    that shares no words with the answer ("income" vs "revenue") still
+    gets the right line instead of a passage's opening line.
     """
+
+    # Lines this much less similar than the best line are dropped.
+    SEMANTIC_MARGIN = 0.08
+    SEMANTIC_LINE_FLOOR = 0.45
+    MIN_LINE_WORDS = 3
+    OVERLAP_BOOST = 0.04
+    MAX_OVERLAP_BOOST = 0.2
+
+    def __init__(self, semantic_embedder=None):
+        self.semantic_embedder = semantic_embedder
 
     def generate(self, retrieval_result: RetrievalResult) -> GroundedAnswer:
         if retrieval_result.status == "empty_knowledge_base":
@@ -81,13 +89,13 @@ class ExtractiveAnswerGenerator:
 
         return GroundedAnswer(
             status="answered",
-            answer=self._best_lines(retrieval_result),
+            answer=self._best_lines(retrieval_result, self.semantic_embedder),
             citations=citations,
             message=f"Answer grounded in {len(citations)} source chunk(s).",
         )
 
-    @staticmethod
-    def _best_lines(retrieval_result: RetrievalResult) -> str:
+    @classmethod
+    def _best_lines(cls, retrieval_result: RetrievalResult, semantic_embedder=None) -> str:
         """Picks the retrieved lines that share the most terms with the
         question, quoted verbatim and prefixed with their source.
         Ties go to the higher-ranked passage. Falls back to the top
@@ -114,6 +122,11 @@ class ExtractiveAnswerGenerator:
                 overlap = _line_overlap(query_terms, f"{chunk.section}\n{line}")
                 candidates.append((overlap, -rank, -position, line, source))
 
+        if semantic_embedder is not None:
+            chosen = cls._semantic_lines(retrieval_result.query, candidates, semantic_embedder)
+            if chosen:
+                return "\n".join(f"[{source}] {line}" for *_, line, source in chosen)
+
         best = max(candidate[0] for candidate in candidates)
         if best:
             chosen = sorted(
@@ -128,3 +141,34 @@ class ExtractiveAnswerGenerator:
                 :MAX_ANSWER_LINES
             ]
         return "\n".join(f"[{source}] {line}" for *_, line, source in chosen)
+
+    @classmethod
+    def _semantic_lines(cls, query, candidates, semantic_embedder):
+        """Lines closest in meaning to the question (ties: shared words,
+        then passage rank). Empty when no line is close enough."""
+        # Very short lines ("Revenue analytics") score high on meaning alone
+        # while saying nothing; skip them.
+        candidates = [c for c in candidates if len(c[3].split()) >= cls.MIN_LINE_WORDS]
+        if not candidates:
+            return []
+        lines = [candidate[3] for candidate in candidates]
+        query_terms = set(analyze(query))
+        # Meaning first, plus a small boost for words actually shared with
+        # the question, so "Data & Analytics revenue in 2025" prefers the
+        # line naming that department and year.
+        similarity = semantic_embedder.passages(lines) @ semantic_embedder.query(query) + [
+            min(cls.OVERLAP_BOOST * _line_overlap(query_terms, line), cls.MAX_OVERLAP_BOOST)
+            for line in lines
+        ]
+        best = float(similarity.max())
+        floor = max(best - cls.SEMANTIC_MARGIN, cls.SEMANTIC_LINE_FLOOR)
+        ranked = sorted(
+            (
+                (float(score), candidate)
+                for score, candidate in zip(similarity, candidates, strict=True)
+                if score >= floor
+            ),
+            key=lambda pair: (pair[0], pair[1][0], pair[1][1]),
+            reverse=True,
+        )
+        return [candidate for _, candidate in ranked[:MAX_ANSWER_LINES]]

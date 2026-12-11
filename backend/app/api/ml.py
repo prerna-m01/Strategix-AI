@@ -13,7 +13,11 @@ from backend.app.ml.config import (
     TARGET_COLUMN,
     TRAINING_STATUSES,
 )
-from backend.app.ml.pipeline import MODEL_TYPE, RevenueModelResult, run_campaign_revenue_model
+from backend.app.ml.pipeline import (
+    MODEL_TYPE,
+    RevenueModelResult,
+    run_campaign_revenue_model,
+)
 from backend.app.models.campaign import Campaign
 from backend.app.models.user import User
 from backend.app.schemas.ml import (

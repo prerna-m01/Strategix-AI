@@ -42,6 +42,14 @@ class Settings(BaseSettings):
     # keyless `ddgs` metasearch library; with TAVILY_API_KEY set it uses
     # Tavily's search API instead (free plan: 1,000 searches a month)
     # and falls back to ddgs if Tavily fails.
+    # Knowledge assistant semantic search: a small local embedding model
+    # (downloaded once, no API key). Falls back to keyword search when
+    # disabled or when the model cannot be loaded.
+    SEMANTIC_SEARCH_ENABLED: bool = True
+    EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
+    # Where the model files are cached; None uses fastembed's default.
+    EMBEDDING_CACHE_DIR: str | None = None
+
     WEB_SEARCH_ENABLED: bool = True
     WEB_SEARCH_MAX_RESULTS: int = 5
     # Per network call (search, and each page fetch).

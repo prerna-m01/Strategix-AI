@@ -15,7 +15,11 @@ from sklearn.compose import TransformedTargetRegressor
 from sklearn.ensemble import GradientBoostingRegressor
 
 from backend.app.ml.baseline_model import EvaluationMetrics, evaluate_model
-from backend.app.ml.config import CATEGORICAL_FEATURE_COLUMNS, FEATURE_COLUMNS, RANDOM_STATE
+from backend.app.ml.config import (
+    CATEGORICAL_FEATURE_COLUMNS,
+    FEATURE_COLUMNS,
+    RANDOM_STATE,
+)
 
 # Width of the range shown around an estimate: the middle 80% of how far
 # actual revenue landed from the model's estimate on held-out campaigns.

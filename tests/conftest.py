@@ -7,6 +7,15 @@ import backend.app.models  # noqa: F401  (registers every model on Base)
 from backend.app.database.base import Base
 
 
+@pytest.fixture(autouse=True)
+def keyword_search_only(monkeypatch):
+    """Tests never download the embedding model: semantic search is off
+    unless a test passes its own (fake) embedder explicitly."""
+    from backend.app.config.settings import settings
+
+    monkeypatch.setattr(settings, "SEMANTIC_SEARCH_ENABLED", False)
+
+
 @pytest.fixture
 def sqlite_db():
     """An isolated, empty in-memory database with the full schema.
