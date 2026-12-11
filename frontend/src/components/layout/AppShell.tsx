@@ -94,14 +94,82 @@ function SectionLinks({
   )
 }
 
-function BackToDashboard() {
+/** Every page except the dashboard, grouped as they appear in the menu. */
+const MENU_GROUPS: { title: string; paths: RoutePath[] }[] = [
+  { title: 'Smart tools', paths: ['/knowledge', '/decision', '/prediction'] },
+  { title: 'More', paths: ['/overview', '/system'] },
+]
+
+const linkClass = (isActive: boolean) =>
+  `block rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-300 ${
+    isActive ? 'bg-brand-600 text-white' : 'text-brand-100 hover:bg-brand-900 hover:text-white'
+  }`
+
+function PageLink({
+  path,
+  current,
+  onNavigate,
+}: {
+  path: RoutePath
+  current: RoutePath
+  onNavigate: () => void
+}) {
+  const route = ROUTES.find((candidate) => candidate.path === path)!
+  const isActive = path === current
   return (
     <a
-      href="#/"
-      className="block rounded-lg px-3 py-2 text-sm font-medium text-brand-100 hover:bg-brand-900 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-300"
+      href={`#${path}`}
+      aria-current={isActive ? 'page' : undefined}
+      onClick={onNavigate}
+      className={linkClass(isActive)}
     >
-      ← Back to dashboard
+      {route.label}
+      <span className={`block text-xs font-normal ${isActive ? 'text-brand-100' : 'text-brand-300'}`}>
+        {route.hint}
+      </span>
     </a>
+  )
+}
+
+/** The menu: the dashboard (with its sections when open) and every other page. */
+function Navigation({
+  current,
+  sections,
+  onNavigate,
+}: {
+  current: RoutePath
+  sections: PageSection[]
+  onNavigate: () => void
+}) {
+  return (
+    <nav aria-label="Pages" className="space-y-6">
+      <div>
+        {current === '/' && sections.length > 0 ? (
+          <>
+            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-brand-300">
+              Dashboard
+            </p>
+            <SectionLinks sections={sections} onNavigate={onNavigate} />
+          </>
+        ) : (
+          <PageLink path="/" current={current} onNavigate={onNavigate} />
+        )}
+      </div>
+      {MENU_GROUPS.map((group) => (
+        <div key={group.title}>
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-brand-300">
+            {group.title}
+          </p>
+          <ul className="space-y-1">
+            {group.paths.map((path) => (
+              <li key={path}>
+                <PageLink path={path} current={current} onNavigate={onNavigate} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
   )
 }
 
@@ -154,12 +222,9 @@ export function AppShell({
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
-  const navigation = (onNavigate: () => void) =>
-    sections.length > 0 ? (
-      <SectionLinks sections={sections} onNavigate={onNavigate} />
-    ) : (
-      <BackToDashboard />
-    )
+  const navigation = (onNavigate: () => void) => (
+    <Navigation current={current} sections={sections} onNavigate={onNavigate} />
+  )
 
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
@@ -178,7 +243,7 @@ export function AppShell({
           if the window is too short for every link. */}
       <aside className="hidden w-60 shrink-0 flex-col bg-brand-950 py-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
         <Brand />
-        <div className="mt-10 flex-1 px-3">{navigation(() => {})}</div>
+        <div className="mt-8 flex-1 px-3">{navigation(() => {})}</div>
       </aside>
 
       {/* Mobile top bar + drawer */}

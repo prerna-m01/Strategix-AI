@@ -119,7 +119,6 @@ scripts/        Data generator, smoke check, container start script
 - **Demo data only.** The dataset is generated; the numbers follow a designed story (growth, a margin dip, losing channels) rather than real business behaviour.
 - **Roles are basic.** Only the read-only Viewer role is enforced; every other signed-in user can change records. There is no login rate limiting yet.
 - **No currency column.** The schema stores amounts without a currency; the dashboard assumes US dollars, which is true of the demo data.
-- **AI pages are reachable by address** (`#/knowledge`, `#/decision`) but not in the dashboard menu.
 
 ## Author
 

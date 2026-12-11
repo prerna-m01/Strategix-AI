@@ -5,8 +5,7 @@ import { useEffect, useState } from 'react'
  * under both `vite` and `vite preview` without a router dependency or
  * any server rewrite configuration.
  *
- * Only the dashboard is in the menu. The other pages still work at their
- * address (e.g. #/knowledge) but are kept out of the client-facing menu.
+ * Every page is linked from the sidebar menu (see AppShell).
  */
 export const ROUTES = [
   {

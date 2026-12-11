@@ -80,6 +80,16 @@ describe('App routing and protection', () => {
     for (const label of ['Summary', 'Campaigns', 'Yearly results', 'People', 'Clients & projects']) {
       expect(screen.getAllByRole('button', { name: label }).length).toBeGreaterThan(0)
     }
+    // Every other page has a link in the menu.
+    for (const [name, href] of [
+      [/ask a question/i, '#/knowledge'],
+      [/get a recommendation/i, '#/decision'],
+      [/revenue forecast/i, '#/prediction'],
+      [/overview/i, '#/overview'],
+      [/system health/i, '#/system'],
+    ] as const) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
+    }
     // Empty database: the dashboard says so instead of showing fake values.
     expect(await screen.findByText('No business data yet')).toBeInTheDocument()
   })
