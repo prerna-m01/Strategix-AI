@@ -66,7 +66,7 @@ The response also carries per-step status and a report separating verified facts
 
 ## Frontend
 
-A React single-page app with hash routes. The menu shows one dashboard page with a sticky section list (summary, campaigns, yearly results, people, clients); other pages (knowledge, decision, forecast, system) remain reachable by address. Brand name and colours come from `frontend/src/lib/brand.ts` and the `@theme` palette in `index.css`; the chart palette is checked for colour-blind separation.
+A React single-page app with hash routes. A sticky sidebar menu lists the dashboard (with its sections: summary, campaigns, yearly results, people, clients when it is open) and every other page, grouped as "Smart tools" (ask a question, get a recommendation, revenue forecast) and "More" (overview, system health). Brand name and colours come from `frontend/src/lib/brand.ts` and the `@theme` palette in `index.css`; the chart palette is checked for colour-blind separation.
 
 ## Security
 
