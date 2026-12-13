@@ -57,6 +57,29 @@ def test_classify_query_falls_back_to_all_specialists_when_no_keyword_matches():
     assert classify_query("xyzzy plugh qux") == {"analytics", "forecast", "knowledge"}
 
 
+def test_classify_query_matches_whole_words_only():
+    # "roi" sits inside "heroic" and "android"; neither is a financial question.
+    assert classify_query("Tell me about the heroic android launch") == {
+        "analytics",
+        "forecast",
+        "knowledge",
+    }
+    assert classify_query("What is our ROI?") == {"analytics"}
+
+
+def test_classify_query_still_matches_plurals_and_word_endings():
+    assert classify_query("Which campaigns and clients cost the most?") == {"analytics"}
+    assert classify_query("Show spending by department") == {"analytics"}
+    assert classify_query("Is forecasting reliable here?") == {"forecast"}
+
+
+def test_classify_query_generic_openers_do_not_add_knowledge_to_specific_questions():
+    assert classify_query("What is the forecast for next year?") == {"forecast"}
+    assert classify_query("Explain the revenue trend") == {"analytics", "forecast"}
+    assert classify_query("What is Strategix AI?") == {"knowledge"}
+    assert classify_query("Explain how the login works") == {"knowledge"}
+
+
 # ---------------------------------------------------------------------------
 # 2 & 3. Individual tool behavior + input/output schema (real DB / real RAG,
 # no mocking of business logic)

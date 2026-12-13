@@ -1,3 +1,5 @@
+import re
+
 ANALYTICS_KEYWORDS = (
     "revenue",
     "budget",
@@ -25,9 +27,6 @@ FORECAST_KEYWORDS = (
 )
 
 KNOWLEDGE_KEYWORDS = (
-    "what is",
-    "explain",
-    "describe",
     "documentation",
     "architecture",
     "overview",
@@ -35,7 +34,30 @@ KNOWLEDGE_KEYWORDS = (
     "roadmap",
 )
 
+# Openers that almost every question starts with. They only point to the
+# knowledge specialist when nothing more specific matched, so "What is the
+# forecast?" goes to forecast alone.
+GENERIC_KNOWLEDGE_KEYWORDS = (
+    "what is",
+    "explain",
+    "describe",
+)
+
 SPECIALISTS = ("analytics", "forecast", "knowledge")
+
+
+def _keyword_pattern(keywords: tuple[str, ...]) -> re.Pattern[str]:
+    """Whole words only, so "roi" no longer matches inside "heroic" or
+    "android". Common endings are still allowed: "campaigns", "costs",
+    "forecasting", "spending"."""
+    alternatives = "|".join(re.escape(keyword) for keyword in keywords)
+    return re.compile(rf"\b(?:{alternatives})(?:s|es|ed|ing)?\b")
+
+
+_ANALYTICS = _keyword_pattern(ANALYTICS_KEYWORDS)
+_FORECAST = _keyword_pattern(FORECAST_KEYWORDS)
+_KNOWLEDGE = _keyword_pattern(KNOWLEDGE_KEYWORDS)
+_GENERIC_KNOWLEDGE = _keyword_pattern(GENERIC_KNOWLEDGE_KEYWORDS)
 
 
 def classify_query(query: str) -> set[str]:
@@ -49,11 +71,13 @@ def classify_query(query: str) -> set[str]:
     lowered = query.lower()
     active = set()
 
-    if any(keyword in lowered for keyword in ANALYTICS_KEYWORDS):
+    if _ANALYTICS.search(lowered):
         active.add("analytics")
-    if any(keyword in lowered for keyword in FORECAST_KEYWORDS):
+    if _FORECAST.search(lowered):
         active.add("forecast")
-    if any(keyword in lowered for keyword in KNOWLEDGE_KEYWORDS):
+    if _KNOWLEDGE.search(lowered) or (
+        not active and _GENERIC_KNOWLEDGE.search(lowered)
+    ):
         active.add("knowledge")
 
     return active if active else set(SPECIALISTS)
