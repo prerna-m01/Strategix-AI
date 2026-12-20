@@ -8,6 +8,24 @@ from backend.app.database.base import Base
 
 
 @pytest.fixture(autouse=True)
+def reset_rate_limits():
+    """Each test starts with empty login and AI question counters."""
+    from backend.app.api import ai, auth
+
+    limiters = (
+        auth.failed_logins_per_account,
+        auth.failed_logins_per_ip,
+        ai.questions_per_minute,
+        ai.questions_per_day,
+    )
+    for limiter in limiters:
+        limiter.clear()
+    yield
+    for limiter in limiters:
+        limiter.clear()
+
+
+@pytest.fixture(autouse=True)
 def keyword_search_only(monkeypatch):
     """Tests never download the embedding model: semantic search is off
     unless a test passes its own (fake) embedder explicitly."""

@@ -5,7 +5,9 @@ from sqlalchemy.orm import Session
 
 from backend.app.agents.graph import run_strategix_agent_query
 from backend.app.auth.dependencies import get_current_user
+from backend.app.config.settings import settings
 from backend.app.core.logger import logger
+from backend.app.core.rate_limit import SlidingWindowLimiter
 from backend.app.database.session import get_db
 from backend.app.llm.claude import get_llm_provider
 from backend.app.models.user import User
@@ -15,6 +17,25 @@ from backend.app.schemas.ai import (
     KnowledgeQueryResponse,
     QuestionRequest,
 )
+
+questions_per_minute = SlidingWindowLimiter(settings.AI_QUESTIONS_PER_MINUTE, 60)
+questions_per_day = SlidingWindowLimiter(settings.AI_QUESTIONS_PER_DAY, 24 * 60 * 60)
+
+
+def limit_ai_questions(current_user: User = Depends(get_current_user)) -> User:
+    """Caps questions per user: each one can be a paid Claude request,
+    and the demo login is shared with the public."""
+    key = str(current_user.id)
+    wait = questions_per_day.retry_after(key) or questions_per_minute.hit(key)
+    if wait:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many questions. Please wait a moment and try again.",
+            headers={"Retry-After": str(wait)},
+        )
+    questions_per_day.record(key)
+    return current_user
+
 
 router = APIRouter(
     prefix="/ai",
@@ -29,7 +50,7 @@ router = APIRouter(
 def query_knowledge_base(
     request: QuestionRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(limit_ai_questions),
 ):
     """Answers from the project documentation and the live business
     records (read-only). With an Anthropic API key, Claude writes the
@@ -69,7 +90,7 @@ def query_knowledge_base(
 def query_decision_workflow(
     request: QuestionRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(limit_ai_questions),
 ):
     """Runs the read-only multi-agent workflow (router -> analytics /
     forecast / knowledge specialists -> synthesis) for one question."""
