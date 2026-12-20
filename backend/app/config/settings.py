@@ -45,6 +45,16 @@ class Settings(BaseSettings):
     # Upper bound on natural-language questions sent to the AI endpoints.
     AI_MAX_QUESTION_LENGTH: int = 1000
 
+    # Abuse limits. Failed logins are counted per IP address and email
+    # (so a stranger cannot lock out the shared demo login) and per IP
+    # address across all emails. AI questions are counted per user: each
+    # one can be a paid Claude request.
+    LOGIN_MAX_FAILED_ATTEMPTS: int = 5
+    LOGIN_MAX_FAILED_PER_IP: int = 30
+    LOGIN_LOCKOUT_WINDOW_SECONDS: int = 900
+    AI_QUESTIONS_PER_MINUTE: int = 10
+    AI_QUESTIONS_PER_DAY: int = 200
+
     # Claude writes answers and recommendations when a key is set; without
     # one the app uses its deterministic fallbacks (templates, quotes).
     ANTHROPIC_API_KEY: str | None = None

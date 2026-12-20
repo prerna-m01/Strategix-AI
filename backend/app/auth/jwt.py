@@ -1,9 +1,8 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
-from jose import JWTError, jwt
+import jwt
 
 from backend.app.config.settings import settings
-
 
 ALGORITHM = "HS256"
 
@@ -11,7 +10,7 @@ ALGORITHM = "HS256"
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
 
-    expire = datetime.now(timezone.utc) + timedelta(
+    expire = datetime.now(UTC) + timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
 
@@ -38,5 +37,5 @@ def verify_token(token: str):
 
         return payload
 
-    except JWTError:
+    except jwt.PyJWTError:
         return None
