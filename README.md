@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/prerna-m01/Strategix-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/prerna-m01/Strategix-AI/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/prerna-m01/Strategix-AI)
 
 Strategix AI turns a company's operational data into a dashboard a non-specialist can read: what campaigns cost versus what they earned, how each department is doing year by year, who works where, and which clients matter most. On top of the numbers, a machine-learning model estimates what a new campaign would earn, and Claude answers questions in plain language using only the company's own records and documentation.
 
@@ -28,7 +29,7 @@ The demo client is **Corvane Group**, a fictional London agency. Every name and 
 | **Ask a question** (`#/knowledge`) | Hybrid search over the documentation and the live business records: a local embedding model (bge-small, no API key) for meaning plus TF-IDF for keywords. Claude writes the answer from the retrieved passages; unrelated questions are refused without calling it. |
 | **Get a recommendation** (`#/decision`) | A LangGraph workflow: Claude routes the question to analytics, forecast and knowledge specialists, then writes an answer and next steps from their findings. |
 | **Works without a key** | With no `ANTHROPIC_API_KEY`, routing falls back to keyword rules, answers are quoted lines and recommendations come from templates. |
-| **Security** | Sessions in an HttpOnly, SameSite=Strict cookie (no tokens in the browser); bcrypt passwords; a read-only "Viewer" role for the public demo login. |
+| **Security** | Sessions in an HttpOnly, SameSite=Strict cookie (no tokens in the browser); bcrypt passwords; tokens signed with PyJWT; a read-only "Viewer" role for the public demo login. Failed logins are rate limited (5 per IP address and email, 30 per IP address, in 15 minutes; then HTTP 429 with `Retry-After`), and AI questions are capped per user (10 a minute, 200 a day). |
 
 ## Architecture
 
@@ -84,6 +85,8 @@ Regenerate the demo dataset with `uv run python scripts/generate_demo_company.py
 | `ANTHROPIC_API_KEY` | Optional. Enables Claude (`LLM_MODEL`, default `claude-opus-5-5`; `LLM_EFFORT`, default `medium`). |
 | `SEMANTIC_SEARCH_ENABLED` | Meaning-based search with a local model (default on; about 70 MB, downloaded once). |
 | `COOKIE_SECURE` | Set `true` anywhere served over https. |
+| `LOGIN_MAX_FAILED_ATTEMPTS`, `LOGIN_MAX_FAILED_PER_IP`, `LOGIN_LOCKOUT_WINDOW_SECONDS` | Failed-login limits per IP address and email, per IP address, and the window (defaults 5, 30, 900 seconds). |
+| `AI_QUESTIONS_PER_MINUTE`, `AI_QUESTIONS_PER_DAY` | Per-user cap on AI questions (defaults 10 and 200). |
 | `DEMO_SEED`, `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD` | Load the demo data into an empty database and create a read-only demo login at startup. |
 
 All settings are listed in [`.env.example`](.env.example).
@@ -116,7 +119,8 @@ scripts/        Data generator, smoke check, container start script
 ## Limitations
 
 - **Demo data only.** The dataset is generated; the numbers follow a designed story (growth, a margin dip, losing channels) rather than real business behaviour.
-- **Roles are basic.** Only the read-only Viewer role is enforced; every other signed-in user can change records. There is no login rate limiting yet.
+- **Roles are basic.** Only the read-only Viewer role is enforced; every other signed-in user can change records.
+- **Rate limits are per process.** Login and AI-question counts are kept in memory: they reset on restart and are not shared between instances, which fits the single-instance Render deployment but would need a shared store such as Redis to scale out.
 - **No currency column.** The schema stores amounts without a currency; the dashboard assumes US dollars, which is true of the demo data.
 
 ## Author
