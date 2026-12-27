@@ -25,7 +25,7 @@ def run_analytics_tool(db: Session) -> AnalyticsToolResult:
         service = AnalyticsService(db)
         campaign_performance = service.campaign_budget_vs_revenue()
         department_kpis = service.department_kpi_latest()
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         return AnalyticsToolResult(
             status="error",
             campaign_performance=[],
@@ -62,7 +62,7 @@ def run_forecast_tool(db: Session) -> ForecastToolResult:
     passed through as-is rather than reinterpreted as a prediction."""
     try:
         result = run_campaign_revenue_baseline(db)
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         return ForecastToolResult(
             status="error",
             row_count=0,
@@ -101,7 +101,7 @@ def run_knowledge_tool(query: str, db: Session | None = None) -> KnowledgeToolRe
             result = run_rag_query(query)
         else:
             result = run_rag_query(query, build_knowledge_base(db=db))
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         return KnowledgeToolResult(
             status="error",
             answer=None,

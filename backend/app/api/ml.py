@@ -79,7 +79,7 @@ def get_campaign_revenue_model_status(
     baseline's, or `insufficient_data` with the actual row count."""
     try:
         result = _current_result(db)
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("Campaign revenue pipeline failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -123,7 +123,7 @@ def estimate_campaign_revenue(
     type and industry must be values the model was trained on."""
     try:
         result = _current_result(db)
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("Campaign revenue pipeline failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

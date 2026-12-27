@@ -1,11 +1,10 @@
 import threading
 from contextlib import asynccontextmanager
-
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from backend.app.api.router import router as api_router
 from backend.app.config.settings import settings
@@ -45,7 +44,7 @@ def _warm_knowledge_base() -> None:
             len(knowledge_base.chunks),
             "on" if knowledge_base.semantic else "off",
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("Knowledge base warm-up failed; it will be built on first use")
     finally:
         db.close()

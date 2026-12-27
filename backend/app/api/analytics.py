@@ -16,7 +16,6 @@ from backend.app.schemas.analytics import (
 )
 from backend.app.services.analytics_service import AnalyticsService
 
-
 router = APIRouter(
     prefix="/analytics",
     tags=["Analytics"],

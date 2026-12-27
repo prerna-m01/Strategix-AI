@@ -10,7 +10,6 @@ from backend.app.schemas.campaign import (
 )
 from backend.app.services.campaign_service import CampaignService
 
-
 router = APIRouter(
     prefix="/campaigns",
     tags=["Campaigns"],

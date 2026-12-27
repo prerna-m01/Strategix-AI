@@ -1,13 +1,13 @@
 from sqlalchemy.orm import configure_mappers
 
 from backend.app.main import app
-from backend.app.models import Project, Campaign
-from backend.app.repositories.project_repository import ProjectRepository
+from backend.app.models import Campaign, Project
 from backend.app.repositories.campaign_repository import CampaignRepository
-from backend.app.services.project_service import ProjectService
-from backend.app.services.campaign_service import CampaignService
-from backend.app.schemas.project import ProjectCreate, ProjectResponse
+from backend.app.repositories.project_repository import ProjectRepository
 from backend.app.schemas.campaign import CampaignCreate, CampaignResponse
+from backend.app.schemas.project import ProjectCreate, ProjectResponse
+from backend.app.services.campaign_service import CampaignService
+from backend.app.services.project_service import ProjectService
 
 
 def test_project_campaign_integration():

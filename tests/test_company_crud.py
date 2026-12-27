@@ -1,7 +1,7 @@
-from backend.app.main import app
-from backend.app.auth.jwt import create_access_token
 from fastapi.testclient import TestClient
 
+from backend.app.auth.jwt import create_access_token
+from backend.app.main import app
 
 client = TestClient(app)
 

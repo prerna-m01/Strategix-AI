@@ -2,6 +2,7 @@ from datetime import date
 
 import pandas as pd
 import pytest
+
 from backend.app.database.session import SessionLocal
 from backend.app.etl.loaders import (
     load_business_kpis,

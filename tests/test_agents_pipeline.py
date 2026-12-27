@@ -1,4 +1,3 @@
-import pytest
 
 from backend.app.agents.graph import build_agent_graph, run_strategix_agent_query
 from backend.app.agents.llm import TemplateSynthesizer
@@ -258,7 +257,7 @@ def test_build_synthesis_prompt_reports_no_evidence_when_all_specialists_empty()
         ),
     }
 
-    prompt, citations, has_evidence = _build_synthesis_prompt(state)
+    _prompt, citations, has_evidence = _build_synthesis_prompt(state)
 
     assert has_evidence is False
     assert citations == []

@@ -12,7 +12,6 @@ from backend.app.schemas.company import (
 from backend.app.services.company_service import CompanyService
 from backend.app.services.employee_service import EmployeeService
 
-
 router = APIRouter(
     prefix="/companies",
     tags=["Companies"],
@@ -115,4 +114,3 @@ def delete_company(
 
     service.delete_company(company_id)
 
-    return None

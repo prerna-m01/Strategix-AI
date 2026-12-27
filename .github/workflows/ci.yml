@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   backend:
-    name: Backend (tests + migrations)
+    name: Backend (lint + tests + migrations)
     runs-on: ubuntu-latest
 
     services:
@@ -48,6 +48,9 @@ jobs:
 
       - name: Install dependencies (Python from .python-version)
         run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
 
       - name: Apply database migrations
         run: uv run alembic upgrade head

@@ -70,7 +70,7 @@ def get_semantic_embedder() -> SemanticEmbedder | None:
                 _instance = SemanticEmbedder(
                     settings.EMBEDDING_MODEL, cache_dir=settings.EMBEDDING_CACHE_DIR
                 )
-            except Exception as error:  # missing package, no network, bad cache
+            except Exception as error:  # missing package, no network, bad cache  # noqa: BLE001
                 _unavailable = True
                 logger.warning(
                     "Semantic search unavailable, using keyword search only: %s", error

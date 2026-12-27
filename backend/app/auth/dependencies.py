@@ -7,7 +7,6 @@ from backend.app.config.settings import settings
 from backend.app.database.session import get_db
 from backend.app.models.user import User
 
-
 # Only this role can create, change or delete records. Every other role
 # (e.g. "Analyst", or "Viewer" for the public demo login) can read
 # everything and use the assistants. The check is part of

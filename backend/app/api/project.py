@@ -10,7 +10,6 @@ from backend.app.schemas.project import (
 )
 from backend.app.services.project_service import ProjectService
 
-
 router = APIRouter(
     prefix="/projects",
     tags=["Projects"],

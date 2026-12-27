@@ -29,7 +29,7 @@ The demo client is **Corvane Group**, a fictional London agency. Every name and 
 | **Ask a question** (`#/knowledge`) | Hybrid search over the documentation and the live business records: a local embedding model (bge-small, no API key) for meaning plus TF-IDF for keywords. Claude writes the answer from the retrieved passages; unrelated questions are refused without calling it. |
 | **Get a recommendation** (`#/decision`) | A LangGraph workflow: Claude routes the question to analytics, forecast and knowledge specialists, then writes an answer and next steps from their findings. |
 | **Works without a key** | With no `ANTHROPIC_API_KEY`, routing falls back to keyword rules, answers are quoted lines and recommendations come from templates. |
-| **Security** | Sessions in an HttpOnly, SameSite=Strict cookie (no tokens in the browser); bcrypt passwords; tokens signed with PyJWT; a read-only "Viewer" role for the public demo login. Failed logins are rate limited (5 per IP address and email, 30 per IP address, in 15 minutes; then HTTP 429 with `Retry-After`), and AI questions are capped per user (10 a minute, 200 a day). |
+| **Security** | Sessions in an HttpOnly, SameSite=Strict cookie (no tokens in the browser); bcrypt passwords; tokens signed with PyJWT; only the Admin role can change records, and the public demo login is a read-only "Viewer". Failed logins are rate limited (5 per IP address and email, 30 per IP address, in 15 minutes; then HTTP 429 with `Retry-After`), and AI questions are capped per user (10 a minute, 200 a day). |
 
 ## Architecture
 
@@ -94,7 +94,8 @@ All settings are listed in [`.env.example`](.env.example).
 ## Tests
 
 ```powershell
-uv run pytest -q                                  # backend (PostgreSQL + isolated SQLite)
+uv run ruff check .                               # backend lint
+uv run pytest -q                                  # backend (creates and drops its own PostgreSQL database)
 cd frontend; npm run lint; npm test; npm run build
 ```
 
@@ -119,7 +120,7 @@ scripts/        Data generator, smoke check, container start script
 ## Limitations
 
 - **Demo data only.** The dataset is generated; the numbers follow a designed story (growth, a margin dip, losing channels) rather than real business behaviour.
-- **Roles are basic.** Only the read-only Viewer role is enforced; every other signed-in user can change records.
+- **Roles are basic.** Admins can change records; every other role can only read, ask and estimate. There are no per-company or per-department permissions.
 - **Rate limits are per process.** Login and AI-question counts are kept in memory: they reset on restart and are not shared between instances, which fits the single-instance Render deployment but would need a shared store such as Redis to scale out.
 - **No currency column.** The schema stores amounts without a currency; the dashboard assumes US dollars, which is true of the demo data.
 

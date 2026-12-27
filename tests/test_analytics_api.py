@@ -9,7 +9,6 @@ from backend.app.models.client import Client
 from backend.app.models.company import Company
 from backend.app.models.project import Project
 
-
 client = TestClient(app)
 
 

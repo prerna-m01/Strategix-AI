@@ -10,7 +10,6 @@ from backend.app.schemas.employee import (
 )
 from backend.app.services.employee_service import EmployeeService
 
-
 router = APIRouter(
     prefix="/employees",
     tags=["Employees"],
