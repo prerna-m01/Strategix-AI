@@ -39,6 +39,10 @@ Clients, projects, campaigns and employees each store the ISO 4217 `currency` of
 
 Read-only aggregation queries group by primary keys, use outer joins where zero counts matter and order results deterministically. ROI is null when a budget is zero. The dashboard totals campaigns per channel and computes "return per $1 spent" from finished campaigns only, since running ones have not earned their full revenue.
 
+### Editing records
+
+`PUT /clients|projects|campaigns|business-kpis/{id}` replaces a record and applies the same checks as creating one: field types and limits in `schemas/fields.py`, then unique codes (409) and existing references (422, in the shape of FastAPI's own errors). The Company records page draws its lists and forms from one description per kind of record, `frontend/src/lib/records.ts`.
+
 ### Alerts
 
 `GET /analytics/alerts` (`services/alert_service.py`) applies four fixed rules to the current records: finished campaigns with a negative ROI, contracts ending within 90 days, KPIs below the previous year, and departments with no employees. Each alert is a risk or an opportunity (a contract to renew), has a severity, and names the record behind it, which the Overview page links to on the Company records page (`#/records?type=…&id=…`).
@@ -76,7 +80,7 @@ The response also carries per-step status and a report separating verified facts
 
 ## Frontend
 
-A React single-page app with hash routes. A sticky sidebar menu lists the dashboard (with its sections: summary, campaigns, yearly results, people, clients when it is open) and every other page, grouped as "Smart tools" (ask a question, get a recommendation, revenue forecast) and "More" (overview, system health). Brand name and colours come from `frontend/src/lib/brand.ts` and the `@theme` palette in `index.css`; the chart palette is checked for colour-blind separation.
+A React single-page app with hash routes. A sticky sidebar menu lists the dashboard (with its sections: summary, campaigns, yearly results, people, clients when it is open) and every other page, grouped as "Smart tools" (ask a question, get a recommendation, revenue forecast) and "More" (overview, company records, system health). Brand name and colours come from `frontend/src/lib/brand.ts` and the `@theme` palette in `index.css`; the chart palette is checked for colour-blind separation.
 
 ## Security
 

@@ -1,4 +1,4 @@
-import { formatCurrency, formatNumber, stageLabel } from './format'
+import { disambiguateLabel, formatCurrency, formatNumber, stageLabel } from './format'
 
 /** A record as the API returns it. */
 export type RecordRow = { id: number } & Record<string, string | number | null>
@@ -16,6 +16,8 @@ export interface Field {
   optional?: boolean
   /** Left out of the list to keep it readable. */
   hidden?: boolean
+  /** Identifies the record in imports, so it is set once and then kept. */
+  fixed?: boolean
 }
 
 export interface Entity {
@@ -27,6 +29,8 @@ export interface Entity {
   /** The field that names a record in lists and choices. */
   nameField: string
   fields: Field[]
+  /** Admins can add and edit records of this kind here. */
+  editable?: boolean
 }
 
 const STAGES = ['planned', 'active', 'paused', 'on_hold', 'completed']
@@ -47,8 +51,9 @@ export const ENTITIES: Record<EntityKey, Entity> = {
     singular: 'client',
     path: '/clients/',
     nameField: 'client_name',
+    editable: true,
     fields: [
-      { name: 'client_id', label: 'Code', kind: 'text' },
+      { name: 'client_id', label: 'Code', kind: 'text', fixed: true },
       { name: 'client_name', label: 'Client', kind: 'text' },
       { name: 'industry', label: 'Industry', kind: 'text' },
       { name: 'location', label: 'Location', kind: 'text', hidden: true },
@@ -68,8 +73,9 @@ export const ENTITIES: Record<EntityKey, Entity> = {
     singular: 'project',
     path: '/projects/',
     nameField: 'project_name',
+    editable: true,
     fields: [
-      { name: 'project_id', label: 'Code', kind: 'text' },
+      { name: 'project_id', label: 'Code', kind: 'text', fixed: true },
       { name: 'project_name', label: 'Project', kind: 'text' },
       { name: 'client_id', label: 'Client', kind: 'reference', entity: 'clients' },
       COMPANY,
@@ -88,8 +94,9 @@ export const ENTITIES: Record<EntityKey, Entity> = {
     singular: 'campaign',
     path: '/campaigns/',
     nameField: 'campaign_name',
+    editable: true,
     fields: [
-      { name: 'campaign_id', label: 'Code', kind: 'text' },
+      { name: 'campaign_id', label: 'Code', kind: 'text', fixed: true },
       { name: 'campaign_name', label: 'Campaign', kind: 'text' },
       { name: 'project_id', label: 'Project', kind: 'reference', entity: 'projects', hidden: true },
       { name: 'campaign_type', label: 'Channel', kind: 'text' },
@@ -107,6 +114,7 @@ export const ENTITIES: Record<EntityKey, Entity> = {
     singular: 'yearly result',
     path: '/business-kpis/',
     nameField: 'metric_name',
+    editable: true,
     fields: [
       { name: 'metric_name', label: 'Measure', kind: 'text' },
       { name: 'department_id', label: 'Department', kind: 'reference', entity: 'departments' },
@@ -167,4 +175,54 @@ export function displayValue(field: Field, row: RecordRow, references: Reference
     default:
       return String(value)
   }
+}
+
+/** Choices for a reference field, by name; equal names get their id. */
+export function referenceChoices(
+  field: Field,
+  references: References,
+): { value: string; label: string }[] {
+  const { nameField } = ENTITIES[field.entity!]
+  const entries = (references[field.entity!] ?? []).map((row) => ({
+    id: row.id,
+    name: String(row[nameField]),
+  }))
+  return entries
+    .map(({ id, name }) => ({ value: String(id), label: disambiguateLabel(name, id, entries) }))
+    .sort((a, b) => a.label.localeCompare(b.label))
+}
+
+/** What the form starts with: the record's values, or sensible defaults. */
+export function formValues(
+  entity: Entity,
+  row: RecordRow | null,
+  references: References,
+): Record<string, string> {
+  return Object.fromEntries(
+    entity.fields.map((field) => {
+      if (row) return [field.name, String(row[field.name] ?? '')]
+      if (field.kind === 'currency') return [field.name, 'USD']
+      if (field.kind === 'status') return [field.name, field.options![0]]
+      if (field.kind === 'reference') {
+        const choices = referenceChoices(field, references)
+        return [field.name, choices.length === 1 ? choices[0].value : '']
+      }
+      return [field.name, '']
+    }),
+  )
+}
+
+/** Form text as the API expects it: numbers as numbers, blanks as null. */
+export function toPayload(
+  entity: Entity,
+  values: Record<string, string>,
+): Record<string, string | number | null> {
+  return Object.fromEntries(
+    entity.fields.map((field) => {
+      const value = values[field.name].trim()
+      if (value === '') return [field.name, null]
+      // Amounts stay text, so the API reads every digit exactly.
+      return [field.name, ['number', 'reference'].includes(field.kind) ? Number(value) : value]
+    }),
+  )
 }

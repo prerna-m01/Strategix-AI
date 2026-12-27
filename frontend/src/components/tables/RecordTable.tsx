@@ -9,11 +9,13 @@ export function RecordTable({
   rows,
   references,
   search,
+  onEdit,
 }: {
   entity: Entity
   rows: RecordRow[]
   references: References
   search?: { value: string; onChange: (value: string) => void }
+  onEdit?: (row: RecordRow) => void
 }) {
   const [limit, setLimit] = useState(PAGE_SIZE)
   const columns = entity.fields.filter((field) => !field.hidden)
@@ -60,6 +62,11 @@ export function RecordTable({
                   {field.label}
                 </th>
               ))}
+              {onEdit && (
+                <th className="py-2 font-medium">
+                  <span className="sr-only">Actions</span>
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -75,6 +82,18 @@ export function RecordTable({
                     {displayValue(field, row, references)}
                   </td>
                 ))}
+                {onEdit && (
+                  <td className="py-2 text-right">
+                    <button
+                      type="button"
+                      aria-label={`Edit ${row[entity.nameField]}`}
+                      onClick={() => onEdit(row)}
+                      className="rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                    >
+                      Edit
+                    </button>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

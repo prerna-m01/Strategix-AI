@@ -10,11 +10,13 @@ from backend.app.api.router import router as api_router
 from backend.app.config.settings import settings
 from backend.app.core.exceptions import (
     DuplicateResourceException,
+    InvalidFieldException,
     ResourceNotFoundException,
     ValidationException,
 )
 from backend.app.core.handlers import (
     duplicate_resource_handler,
+    invalid_field_handler,
     resource_not_found_handler,
     unhandled_exception_handler,
     validation_handler,
@@ -91,6 +93,11 @@ app.add_exception_handler(
 app.add_exception_handler(
     DuplicateResourceException,
     duplicate_resource_handler,
+)
+
+app.add_exception_handler(
+    InvalidFieldException,
+    invalid_field_handler,
 )
 
 app.add_exception_handler(

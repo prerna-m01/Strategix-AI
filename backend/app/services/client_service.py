@@ -5,17 +5,20 @@ from sqlalchemy.orm import Session
 from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.core.exceptions import (
     DuplicateResourceException,
+    InvalidFieldException,
     ResourceNotFoundException,
     ValidationException,
 )
 from backend.app.core.logger import logger
 from backend.app.models.client import Client
+from backend.app.models.company import Company
 from backend.app.repositories.client_repository import ClientRepository
 
 
 class ClientService:
 
     def __init__(self, db: Session):
+        self.db = db
         self.repository = ClientRepository(db)
 
     def get_all_clients(self):
@@ -76,7 +79,7 @@ class ClientService:
             logger.warning(
                 f"Duplicate client ID attempted: {client_id}"
             )
-            raise DuplicateResourceException("Client")
+            raise DuplicateResourceException("Client code")
 
         existing_email = (
             self.repository.get_by_email(email)
@@ -84,9 +87,9 @@ class ClientService:
 
         if existing_email:
             logger.warning(
-                f"Duplicate client email attempted: {email}"
+                "Duplicate client email attempted"
             )
-            raise DuplicateResourceException("Client")
+            raise DuplicateResourceException("Client email")
 
         if (
             contract_end_date is not None
@@ -95,6 +98,8 @@ class ClientService:
             raise ValidationException(
                 "Contract end date cannot be before contract start date."
             )
+
+        self._check_company(company_id)
 
         logger.info(
             f"Creating client: {client_name}"
@@ -122,3 +127,26 @@ class ClientService:
         )
 
         return client
+
+    def update_client(self, client_id: int, values: dict):
+        """Replaces every field of an existing client."""
+        client = self.get_client(client_id)
+
+        same_code = self.repository.get_by_client_id(values["client_id"])
+        if same_code and same_code.id != client_id:
+            raise DuplicateResourceException("Client code")
+
+        same_email = self.repository.get_by_email(values["email"])
+        if same_email and same_email.id != client_id:
+            raise DuplicateResourceException("Client email")
+
+        self._check_company(values["company_id"])
+
+        for field, value in values.items():
+            setattr(client, field, value)
+
+        return self.repository.update(client)
+
+    def _check_company(self, company_id: int):
+        if self.db.get(Company, company_id) is None:
+            raise InvalidFieldException("company_id", "This company does not exist.")
