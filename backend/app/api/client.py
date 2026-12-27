@@ -65,5 +65,6 @@ def create_client(
         contract_start_date=client.contract_start_date,
         contract_end_date=client.contract_end_date,
         annual_contract_value=client.annual_contract_value,
+        currency=client.currency,
         status=client.status,
     )

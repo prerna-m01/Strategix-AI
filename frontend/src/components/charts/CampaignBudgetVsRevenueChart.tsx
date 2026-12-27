@@ -12,6 +12,7 @@ import { AXIS_TICK, GRID_COLOR, SERIES_COLORS, TOOLTIP_STYLE } from '../../lib/c
 import type { CampaignBudgetVsRevenue } from '../../types/analytics'
 import { summarizeByCampaignType, type TypeTotal } from '../../lib/campaigns'
 import { formatCurrency, formatMoneyCompact, formatRoi } from '../../lib/format'
+import { ByCurrency } from './ByCurrency'
 
 const ROW_HEIGHT = 44
 const AXIS_AND_LEGEND_HEIGHT = 60
@@ -19,9 +20,11 @@ const AXIS_AND_LEGEND_HEIGHT = 60
 function TypeTooltip({
   active,
   payload,
+  currency,
 }: {
   active?: boolean
   payload?: { payload: TypeTotal }[]
+  currency: string
 }) {
   const row = payload?.[0]?.payload
   if (!active || !row) return null
@@ -30,8 +33,8 @@ function TypeTooltip({
     <div style={TOOLTIP_STYLE} className="bg-white px-3 py-2 shadow-sm">
       <p className="mb-1 font-medium text-slate-800">{row.campaign_type}</p>
       <p className="text-slate-500">{row.campaigns} campaign(s)</p>
-      <p className="text-slate-700">Budget: {formatCurrency(row.budget)}</p>
-      <p className="text-slate-700">Revenue: {formatCurrency(row.revenue_generated)}</p>
+      <p className="text-slate-700">Budget: {formatCurrency(row.budget, currency)}</p>
+      <p className="text-slate-700">Revenue: {formatCurrency(row.revenue_generated, currency)}</p>
       <p className="text-slate-700">ROI: {formatRoi(row.roi_percent)}</p>
     </div>
   )
@@ -42,6 +45,14 @@ export function CampaignBudgetVsRevenueChart({
 }: {
   data: CampaignBudgetVsRevenue[]
 }) {
+  return (
+    <ByCurrency data={data}>
+      {(rows, currency) => <TypeChart data={rows} currency={currency} />}
+    </ByCurrency>
+  )
+}
+
+function TypeChart({ data, currency }: { data: CampaignBudgetVsRevenue[]; currency: string }) {
   const totals = summarizeByCampaignType(data)
 
   if (totals.length === 0) {
@@ -65,7 +76,7 @@ export function CampaignBudgetVsRevenueChart({
         <XAxis
           type="number"
           tick={AXIS_TICK}
-          tickFormatter={(value: number) => formatMoneyCompact(value)}
+          tickFormatter={(value: number) => formatMoneyCompact(value, currency)}
         />
         <YAxis
           type="category"
@@ -74,7 +85,7 @@ export function CampaignBudgetVsRevenueChart({
           width={Math.min(Math.max(longestLabel * 7, 60), 160)}
           interval={0}
         />
-        <Tooltip content={<TypeTooltip />} cursor={{ fill: '#f1f5f9' }} />
+        <Tooltip content={<TypeTooltip currency={currency} />} cursor={{ fill: '#f1f5f9' }} />
         <Legend wrapperStyle={{ fontSize: 12 }} />
         <Bar
           dataKey="budget"

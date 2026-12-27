@@ -35,6 +35,7 @@ class AnalyticsService:
                 "average_salary": round(
                     float(row.average_salary), 2
                 ),
+                "currency": row.currency,
             }
             for row in self.repository.average_salary_by_department()
         ]
@@ -77,6 +78,7 @@ class AnalyticsService:
                     "budget": budget,
                     "revenue_generated": revenue,
                     "net_return": round(revenue - budget, 2),
+                    "currency": row.currency,
                     "roi_percent": (
                         round((revenue - budget) / budget * 100, 2)
                         if budget > 0
@@ -94,8 +96,16 @@ class AnalyticsService:
                 "client_code": row.client_code,
                 "client_name": row.client_name,
                 "project_count": row.project_count,
-                "total_project_budget": float(
-                    row.total_project_budget
+                # Budgets in several currencies have no meaningful sum.
+                "total_project_budget": (
+                    float(row.total_project_budget)
+                    if row.currency_count <= 1
+                    else None
+                ),
+                "currency": (
+                    row.project_currency or row.client_currency
+                    if row.currency_count <= 1
+                    else None
                 ),
             }
             for row in self.repository.client_project_summary()

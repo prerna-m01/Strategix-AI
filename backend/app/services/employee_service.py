@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.core.exceptions import (
     DuplicateResourceException,
     ResourceNotFoundException,
@@ -47,6 +48,7 @@ class EmployeeService:
         employment_type: str,
         hire_date,
         annual_salary: float,
+        currency: str = DEFAULT_CURRENCY,
     ):
         if not employee_id.strip():
             raise ValidationException(
@@ -97,6 +99,7 @@ class EmployeeService:
             employment_type=employment_type,
             hire_date=hire_date,
             annual_salary=annual_salary,
+            currency=currency,
         )
 
         employee = self.repository.create(employee)

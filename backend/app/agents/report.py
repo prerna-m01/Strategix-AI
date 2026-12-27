@@ -10,6 +10,14 @@ such in the API and UI so they are never mistaken for AI judgement.
 """
 
 from backend.app.agents.state import AgentState
+from backend.app.core.currency import format_money
+from backend.app.services.campaign_metrics import (
+    by_currency,
+    finished,
+    return_by_channel,
+    return_per_spent,
+    total,
+)
 
 SPECIALIST_LABELS = {
     "analytics": "Business analytics specialist",
@@ -20,12 +28,6 @@ SPECIALIST_LABELS = {
 MAX_KPI_FACTS = 8
 MAX_EVIDENCE_CHARS = 400
 MAX_LOSS_RECOMMENDATIONS = 3
-
-
-def _amount(value: float) -> str:
-    # Monetary columns carry no currency in the schema; show the stored
-    # number without inventing a currency symbol.
-    return f"{value:,.0f}"
 
 
 def build_steps(state: AgentState) -> list[dict]:
@@ -75,46 +77,40 @@ def _realized_campaigns(campaigns: list[dict]) -> list[dict]:
 def analytics_digest(analytics) -> list[str]:
     """Compact facts for an LLM: totals, return by channel, best and worst
     campaigns and the latest department results. Finished campaigns only
-    for returns, since running ones have not earned their full revenue."""
+    for returns, since running ones have not earned their full revenue.
+    Each currency is summed on its own."""
     lines: list[str] = []
-    campaigns = analytics.campaign_performance
-    finished = [row for row in campaigns if row["status"] == "completed"]
-    if campaigns:
-        spent = sum(row["budget"] for row in campaigns)
-        earned = sum(row["revenue_generated"] for row in campaigns)
+    for currency, campaigns in by_currency(analytics.campaign_performance).items():
+        done = finished(campaigns)
         lines.append(
-            f"{len(campaigns)} campaigns in total ({len(finished)} finished): "
-            f"budgets {_amount(spent)}, revenue so far {_amount(earned)}."
+            f"{len(campaigns)} campaigns in {currency} ({len(done)} finished): "
+            f"budgets {format_money(total(campaigns, 'budget'), currency)}, revenue so far "
+            f"{format_money(total(campaigns, 'revenue_generated'), currency)}."
         )
-    if finished:
-        budget = sum(row["budget"] for row in finished)
-        revenue = sum(row["revenue_generated"] for row in finished)
-        losing = [row for row in finished if row["net_return"] < 0]
+        ratio = return_per_spent(campaigns)
+        if ratio is None:
+            continue
+        losing = [row for row in done if row["net_return"] < 0]
         lines.append(
-            f"Finished campaigns earned {revenue / budget:.2f} for every 1 spent; "
-            f"{len(losing)} of {len(finished)} earned less than they cost."
+            f"Finished campaigns earned {ratio:.2f} for every 1 spent; "
+            f"{len(losing)} of {len(done)} earned less than they cost."
         )
-        by_channel: dict[str, list[float]] = {}
-        for row in finished:
-            totals = by_channel.setdefault(row.get("campaign_type") or "Other", [0.0, 0.0])
-            totals[0] += row["budget"]
-            totals[1] += row["revenue_generated"]
-        ranked = sorted(by_channel.items(), key=lambda item: -item[1][1] / item[1][0])
         lines.append(
             "Return per 1 spent by channel (finished campaigns): "
-            + ", ".join(f"{name} {totals[1] / totals[0]:.2f}" for name, totals in ranked)
+            + ", ".join(f"{name} {value:.2f}" for name, value in return_by_channel(campaigns))
             + "."
         )
         rated = sorted(
-            (row for row in finished if row["roi_percent"] is not None),
+            (row for row in done if row["roi_percent"] is not None),
             key=lambda row: row["roi_percent"],
         )
         for label, rows in (("Best", rated[-3:][::-1]), ("Worst", rated[:3])):
             lines.append(
                 f"{label} finished campaigns by ROI: "
                 + "; ".join(
-                    f"{row['campaign_name']} (spent {_amount(row['budget'])}, "
-                    f"earned {_amount(row['revenue_generated'])}, ROI {row['roi_percent']:.0f}%)"
+                    f"{row['campaign_name']} (spent {format_money(row['budget'], currency)}, "
+                    f"earned {format_money(row['revenue_generated'], currency)}, "
+                    f"ROI {row['roi_percent']:.0f}%)"
                     for row in rows
                 )
                 + "."
@@ -137,14 +133,17 @@ def build_report(state: AgentState) -> dict:
     if analytics is not None and analytics.status == "ok":
         campaigns = analytics.campaign_performance
         if campaigns:
-            budget = sum(row["budget"] for row in campaigns)
-            revenue = sum(row["revenue_generated"] for row in campaigns)
-            planned = len(campaigns) - len(_realized_campaigns(campaigns))
-            facts.append(
-                f"{len(campaigns)} campaign(s) on record: total budget {_amount(budget)}, "
-                f"total revenue generated {_amount(revenue)}, net {_amount(revenue - budget)}"
-                + (f" (includes {planned} planned campaign(s) with no realized revenue)." if planned else ".")
-            )
+            for currency, rows in by_currency(campaigns).items():
+                budget = total(rows, "budget")
+                revenue = total(rows, "revenue_generated")
+                planned = len(rows) - len(_realized_campaigns(rows))
+                facts.append(
+                    f"{len(rows)} campaign(s) on record in {currency}: "
+                    f"total budget {format_money(budget, currency)}, "
+                    f"total revenue generated {format_money(revenue, currency)}, "
+                    f"net {format_money(revenue - budget, currency)}"
+                    + (f" (includes {planned} planned campaign(s) with no realized revenue)." if planned else ".")
+                )
 
             realized = [row for row in _realized_campaigns(campaigns) if row["roi_percent"] is not None]
             if realized:
@@ -159,14 +158,17 @@ def build_report(state: AgentState) -> dict:
                         "point when comparing campaign budget allocations."
                     )
 
+            mixed = len(by_currency(campaigns)) > 1
             losing = sorted(
                 (row for row in _realized_campaigns(campaigns) if row["net_return"] < 0),
-                key=lambda row: row["net_return"],
+                # Across currencies only a percentage can be compared.
+                key=lambda row: (row["roi_percent"] or 0) if mixed else row["net_return"],
             )
             for row in losing[:MAX_LOSS_RECOMMENDATIONS]:
                 recommendations.append(
-                    f"Review {row['campaign_name']}: revenue generated ({_amount(row['revenue_generated'])}) "
-                    f"is below its budget ({_amount(row['budget'])})."
+                    f"Review {row['campaign_name']}: revenue generated "
+                    f"({format_money(row['revenue_generated'], row['currency'])}) is below its budget "
+                    f"({format_money(row['budget'], row['currency'])})."
                 )
             if len(losing) > MAX_LOSS_RECOMMENDATIONS:
                 recommendations.append(

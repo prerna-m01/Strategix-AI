@@ -4,6 +4,7 @@ from decimal import Decimal
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.models.campaign import Campaign
 from backend.app.repositories.campaign_repository import CampaignRepository
 
@@ -40,6 +41,7 @@ class CampaignService:
         end_date: date | None,
         budget: Decimal,
         revenue_generated: Decimal,
+        currency: str = DEFAULT_CURRENCY,
     ):
         existing = self.repository.get_by_campaign_id(campaign_id)
 
@@ -59,6 +61,7 @@ class CampaignService:
             end_date=end_date,
             budget=budget,
             revenue_generated=revenue_generated,
+            currency=currency,
         )
 
         return self.repository.create(campaign)

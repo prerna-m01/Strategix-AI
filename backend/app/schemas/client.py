@@ -2,6 +2,8 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict
 
+from backend.app.core.currency import DEFAULT_CURRENCY, CurrencyCode
+
 
 class ClientCreate(BaseModel):
     client_id: str
@@ -14,6 +16,7 @@ class ClientCreate(BaseModel):
     contract_start_date: date
     contract_end_date: date | None = None
     annual_contract_value: float
+    currency: CurrencyCode = DEFAULT_CURRENCY
     status: str = "active"
 
 
@@ -29,6 +32,7 @@ class ClientResponse(BaseModel):
     contract_start_date: date
     contract_end_date: date | None
     annual_contract_value: float
+    currency: str
     status: str
 
     model_config = ConfigDict(

@@ -147,7 +147,8 @@ def test_synthesis_falls_back_to_template_when_claude_fails():
 def test_report_caps_loss_recommendations():
     campaigns = [
         {"campaign_name": f"C{i}", "status": "completed", "budget": 100.0,
-         "revenue_generated": 50.0 - i, "net_return": -50.0 - i, "roi_percent": -50.0 - i}
+         "revenue_generated": 50.0 - i, "net_return": -50.0 - i, "roi_percent": -50.0 - i,
+         "currency": "USD"}
         for i in range(10)
     ]
     state = {

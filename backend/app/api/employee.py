@@ -79,4 +79,5 @@ def create_employee(
         employment_type=employee.employment_type,
         hire_date=employee.hire_date,
         annual_salary=employee.annual_salary,
+        currency=employee.currency,
     )

@@ -25,6 +25,7 @@ from pathlib import Path
 RAW = Path(__file__).resolve().parents[1] / "datasets" / "raw"
 SEED = 2027
 TODAY = date(2025, 11, 30)
+CURRENCY = "USD"
 
 COMPANY = {
     "name": "Corvane Group",
@@ -186,6 +187,7 @@ def employees(rng: random.Random) -> list[dict]:
             "employment_type": rng.choices(["Full-Time", "Part-Time", "Contract"], [86, 6, 8])[0],
             "hire_date": between(rng, date(2014, 1, 1), date(2025, 10, 31)).isoformat(),
             "annual_salary": round(rng.randint(low, high), -3),
+            "currency": CURRENCY,
         })
     return rows
 
@@ -210,6 +212,7 @@ def clients(rng: random.Random) -> list[dict]:
             "contract_start_date": start.isoformat(),
             "contract_end_date": end.isoformat() if end else "",
             "annual_contract_value": round(rng.randint(500_000, 9_000_000), -4),
+            "currency": CURRENCY,
             "status": "inactive" if end else "active",
         })
     return rows
@@ -244,6 +247,7 @@ def projects(rng: random.Random, client_rows: list[dict]) -> list[dict]:
                 "start_date": start.isoformat(),
                 "end_date": min(end, TODAY).isoformat() if status == "completed" else "",
                 "budget": round(rng.randint(250_000, 4_500_000), -4),
+                "currency": CURRENCY,
             })
     return rows
 
@@ -284,6 +288,7 @@ def campaigns(rng: random.Random, project_rows: list[dict], client_rows: list[di
                 "end_date": "" if status in ("active", "planned", "paused") else min(end, TODAY).isoformat(),
                 "budget": budget,
                 "revenue_generated": int(round(revenue, -2)),
+                "currency": CURRENCY,
             })
     return rows
 
@@ -304,7 +309,7 @@ def kpis(rng: random.Random, employee_rows: list[dict]) -> list[dict]:
             if department in DIVISIONS:
                 growth = (1 + ANNUAL_GROWTH[department]) ** -years_back
                 add("Revenue", int(round(REVENUE_2025[department] * growth * rng.uniform(0.98, 1.02), -5)),
-                    "USD", year, department)
+                    CURRENCY, year, department)
                 margin = MARGIN_BASE[department] + rng.uniform(-1.2, 1.2) + (0.4 * (year - 2021))
                 if department == "Health Communications" and year == 2023:
                     margin -= 7.5  # the dip the dashboard should surface

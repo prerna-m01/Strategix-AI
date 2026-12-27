@@ -14,6 +14,7 @@ class AverageSalaryByDepartmentResponse(BaseModel):
     department_name: str
     employee_count: int
     average_salary: float
+    currency: str
 
 
 class ProjectCountByStatusResponse(BaseModel):
@@ -38,6 +39,7 @@ class CampaignBudgetVsRevenueResponse(BaseModel):
     budget: float
     revenue_generated: float
     net_return: float
+    currency: str
     roi_percent: float | None
 
 
@@ -46,7 +48,9 @@ class ClientProjectSummaryResponse(BaseModel):
     client_code: str
     client_name: str
     project_count: int
-    total_project_budget: float
+    # Both null when the client's projects use several currencies.
+    total_project_budget: float | None
+    currency: str | None
 
 
 class DepartmentKPIResponse(BaseModel):

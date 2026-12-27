@@ -2,8 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { estimateCampaignRevenue, getCampaignRevenueModelStatus } from '../api/ai'
 import { useApiData } from '../hooks/useAnalyticsData'
 import { useQuestion } from '../hooks/useQuestion'
-import { formatCurrency, formatMoneyCompact } from '../lib/format'
+import { formatCurrency, formatMoneyCompact, formatRate } from '../lib/format'
 import type { RevenueEstimateInput } from '../types/ai'
+
+// The model is trained on US dollar campaigns only (backend/app/ml/features.py).
+const MODEL_CURRENCY = 'USD'
 
 const FEATURE_NAMES: Record<string, string> = {
   budget: 'budget',
@@ -92,7 +95,7 @@ export function RevenueEstimator() {
       {metrics && (
         <p className="text-sm text-slate-600">
           Tested on {metrics.n_test} past campaigns it had not seen: typical error{' '}
-          {formatMoneyCompact(metrics.mae)}
+          {formatMoneyCompact(metrics.mae, MODEL_CURRENCY)}
           {improvement !== null && <>, {improvement}% smaller than guessing the average</>}.
           {drivers.length > 0 && (
             <>
@@ -110,7 +113,7 @@ export function RevenueEstimator() {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end">
         <div className="min-w-0">
           <label htmlFor="estimate-budget" className="mb-1 block text-xs font-medium text-slate-600">
-            Budget (USD)
+            Budget ({MODEL_CURRENCY})
           </label>
           <input
             id="estimate-budget"
@@ -160,14 +163,15 @@ export function RevenueEstimator() {
             <p className="text-sm text-slate-700">
               Expected revenue{' '}
               <span className="text-xl font-semibold tabular-nums text-slate-900">
-                {formatCurrency(result.estimate)}
+                {formatCurrency(result.estimate, result.currency)}
               </span>
             </p>
             <p className="text-sm text-slate-600">
-              Likely between {formatCurrency(result.low)} and {formatCurrency(result.high)}
+              Likely between {formatCurrency(result.low, result.currency)} and{' '}
+              {formatCurrency(result.high, result.currency)}
             </p>
             <p className="text-sm text-slate-600">
-              That is ${(result.estimate / values.budget).toFixed(2)} back for every $1 spent
+              That is {formatRate(result.estimate / values.budget, result.currency)} back for every $1 spent
             </p>
           </div>
         )}

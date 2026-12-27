@@ -4,6 +4,7 @@ from decimal import Decimal
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.models.project import Project
 from backend.app.repositories.project_repository import ProjectRepository
 
@@ -44,6 +45,7 @@ class ProjectService:
         start_date: date,
         end_date: date | None,
         budget: Decimal,
+        currency: str = DEFAULT_CURRENCY,
     ):
         existing = self.repository.get_by_project_id(project_id)
 
@@ -64,6 +66,7 @@ class ProjectService:
             start_date=start_date,
             end_date=end_date,
             budget=budget,
+            currency=currency,
         )
 
         return self.repository.create(project)

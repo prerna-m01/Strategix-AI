@@ -3,6 +3,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
 
+from backend.app.core.currency import DEFAULT_CURRENCY, CurrencyCode
+
 
 class ProjectCreate(BaseModel):
     project_id: str
@@ -15,6 +17,7 @@ class ProjectCreate(BaseModel):
     start_date: date
     end_date: date | None = None
     budget: Decimal
+    currency: CurrencyCode = DEFAULT_CURRENCY
 
 
 class ProjectResponse(BaseModel):
@@ -31,3 +34,4 @@ class ProjectResponse(BaseModel):
     start_date: date
     end_date: date | None
     budget: Decimal
+    currency: str

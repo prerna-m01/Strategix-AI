@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.campaign import Campaign
 from backend.app.models.client import Client
@@ -127,6 +128,7 @@ def load_employees(
                 employment_type=record["employment_type"],
                 hire_date=record["hire_date"],
                 annual_salary=record["annual_salary"],
+                currency=record.get("currency", DEFAULT_CURRENCY),
             )
         )
 
@@ -263,6 +265,7 @@ def load_clients(
                 contract_start_date=record["contract_start_date"],
                 contract_end_date=record["contract_end_date"],
                 annual_contract_value=record["annual_contract_value"],
+                currency=record.get("currency", DEFAULT_CURRENCY),
                 status=record["status"],
             )
         )
@@ -316,6 +319,7 @@ def load_projects(
                 start_date=record["start_date"],
                 end_date=record["end_date"],
                 budget=record["budget"],
+                currency=record.get("currency", DEFAULT_CURRENCY),
             )
         )
 
@@ -363,6 +367,7 @@ def load_campaigns(
                 end_date=record["end_date"],
                 budget=record["budget"],
                 revenue_generated=record["revenue_generated"],
+                currency=record.get("currency", DEFAULT_CURRENCY),
             )
         )
 

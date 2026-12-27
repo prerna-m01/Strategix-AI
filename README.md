@@ -122,7 +122,7 @@ scripts/        Data generator, smoke check, container start script
 - **Demo data only.** The dataset is generated; the numbers follow a designed story (growth, a margin dip, losing channels) rather than real business behaviour.
 - **Roles are basic.** Admins can change records; every other role can only read, ask and estimate. There are no per-company or per-department permissions.
 - **Rate limits are per process.** Login and AI-question counts are kept in memory: they reset on restart and are not shared between instances, which fits the single-instance Render deployment but would need a shared store such as Redis to scale out.
-- **No currency column.** The schema stores amounts without a currency; the dashboard assumes US dollars, which is true of the demo data.
+- **No currency conversion.** Every amount is stored with its ISO 4217 currency. Different currencies are shown side by side, never converted or added together, and the revenue model learns from US dollar campaigns only.
 
 ## Author
 

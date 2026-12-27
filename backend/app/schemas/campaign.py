@@ -3,6 +3,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
 
+from backend.app.core.currency import DEFAULT_CURRENCY, CurrencyCode
+
 
 class CampaignCreate(BaseModel):
     campaign_id: str
@@ -14,6 +16,7 @@ class CampaignCreate(BaseModel):
     end_date: date | None = None
     budget: Decimal
     revenue_generated: Decimal
+    currency: CurrencyCode = DEFAULT_CURRENCY
 
 
 class CampaignResponse(BaseModel):
@@ -29,3 +32,4 @@ class CampaignResponse(BaseModel):
     end_date: date | None
     budget: Decimal
     revenue_generated: Decimal
+    currency: str

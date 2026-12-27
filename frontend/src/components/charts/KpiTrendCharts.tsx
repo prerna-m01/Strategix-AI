@@ -16,6 +16,7 @@ import {
   formatCompact,
   formatCurrency,
   formatMoneyCompact,
+  isCurrencyUnit,
 } from '../../lib/format'
 
 
@@ -95,13 +96,13 @@ export function KpiTrendCharts({ data }: { data: DepartmentKPI[] }) {
                       : undefined
                   }
                   tickFormatter={(value: number) =>
-                    unit === 'USD' ? formatMoneyCompact(value) : formatCompact(value)
+                    isCurrencyUnit(unit) ? formatMoneyCompact(value, unit) : formatCompact(value)
                   }
                 />
                 <Tooltip
                   contentStyle={TOOLTIP_STYLE}
                   formatter={(value) =>
-                    unit === 'USD' ? formatCurrency(Number(value)) : formatAmount(Number(value))
+                    isCurrencyUnit(unit) ? formatCurrency(Number(value), unit) : formatAmount(Number(value))
                   }
                 />
                 {departmentKeys.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}

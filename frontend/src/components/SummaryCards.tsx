@@ -4,8 +4,8 @@ import type {
   HeadcountByDepartment,
   ProjectCountByStatus,
 } from '../types/analytics'
-import { returnPerSpent } from '../lib/campaigns'
-import { formatCurrency, formatMoneyCompact, formatNumber } from '../lib/format'
+import { groupByCurrency, returnPerSpent } from '../lib/campaigns'
+import { formatCurrency, formatMoneyCompact, formatNumber, formatRate } from '../lib/format'
 
 interface SummaryCardsProps {
   headcount: HeadcountByDepartment[] | null
@@ -39,9 +39,24 @@ export function SummaryCards({
     rows === null ? null : rows.reduce((total, row) => total + pick(row), 0)
   const count = (value: number | null) => (value === null ? null : formatNumber(value))
 
-  const spent = sum(campaigns, (row) => row.budget)
-  const earned = sum(campaigns, (row) => row.revenue_generated)
-  const ratio = campaigns ? returnPerSpent(campaigns) : null
+  // One total per currency, joined with "+": $1.2M + €300K. Without any
+  // campaign there is no currency to show, so the total is a plain 0.
+  const groups = campaigns && groupByCurrency(campaigns)
+  const money = (
+    field: 'budget' | 'revenue_generated',
+    format: (value: number, currency: string) => string,
+  ) =>
+    groups &&
+    (groups.map(([currency, rows]) => format(sum(rows, (row) => row[field]) ?? 0, currency)).join(' + ') ||
+      '0')
+
+  const returns = (groups ?? []).flatMap(([currency, rows]) => {
+    const ratio = returnPerSpent(rows)
+    return ratio === null ? [] : [{ currency, ratio }]
+  })
+  const single = returns.length === 1 ? returns[0] : null
+  const unit = single ? formatCurrency(1, single.currency) : '1'
+  const returnText = returns.map((row) => formatRate(row.ratio, row.currency)).join(' · ')
 
   const cards: Card[] = [
     {
@@ -71,27 +86,26 @@ export function SummaryCards({
     },
     {
       label: 'Spent on campaigns',
-      value: spent === null ? null : formatMoneyCompact(spent),
-      exact: spent === null ? undefined : formatCurrency(spent),
+      value: money('budget', formatMoneyCompact),
+      exact: money('budget', formatCurrency) ?? undefined,
       caption: 'Total of all campaign budgets',
     },
     {
       label: 'Earned from campaigns',
-      value: earned === null ? null : formatMoneyCompact(earned),
-      exact: earned === null ? undefined : formatCurrency(earned),
+      value: money('revenue_generated', formatMoneyCompact),
+      exact: money('revenue_generated', formatCurrency) ?? undefined,
       caption: 'Revenue brought in so far',
     },
     {
-      label: 'Return per $1 spent',
-      value: ratio === null ? null : `$${ratio.toFixed(2)}`,
-      caption:
-        ratio === null
-          ? 'Needs finished campaigns'
-          : `Finished campaigns earned $${ratio.toFixed(2)} for every $1 spent`,
+      label: `Return per ${unit} spent`,
+      value: returnText || null,
+      caption: returnText
+        ? `Finished campaigns earned ${returnText} for every ${unit} spent`
+        : 'Needs finished campaigns',
       verdict:
-        ratio === null
+        single === null
           ? undefined
-          : ratio >= 1
+          : single.ratio >= 1
             ? { text: 'Making money', good: true }
             : { text: 'Losing money', good: false },
     },

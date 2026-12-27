@@ -31,6 +31,8 @@ Errors: domain exceptions map to 404/409/400, validation failures return 422, an
 
 `scripts/generate_demo_company.py` writes the fictional Corvane Group dataset to `datasets/raw/*.csv` (420 employees, 40 clients, 147 projects, 729 campaigns, 115 yearly KPIs, all USD, deterministic). `backend/app/etl/orchestrator.py` loads the files in dependency order; each step validates columns, transforms types and loads idempotently (existing natural keys are skipped). Ambiguous company or department names stop the load rather than guessing.
 
+Clients, projects, campaigns and employees each store the ISO 4217 `currency` of their amounts (default USD, `backend/app/core/currency.py`). Nothing converts between currencies: totals are kept per currency, and a client whose projects use several currencies has no single total.
+
 `backend/app/etl/prepare_demo.py` runs at container start when `DEMO_SEED=true`: it loads the CSVs into an empty database and creates a read-only demo login.
 
 ## Analytics
@@ -39,7 +41,7 @@ Read-only aggregation queries group by primary keys, use outer joins where zero 
 
 ## Revenue model (ML)
 
-Predicts a campaign's revenue from budget, channel (`campaign_type`), `project_type` and the client's industry, learning only from finished campaigns. The model is a `GradientBoostingRegressor` on a log scale (`TransformedTargetRegressor`), scored on a held-out split next to a mean baseline (`DummyRegressor`). Estimates are served only when the model's MAE beats the baseline's; on the demo data R² is 0.72 versus −0.01. The estimate endpoint returns a likely range from the held-out actual/estimate ratios (10th to 90th percentile). The trained model is cached until the finished-campaign data changes.
+Predicts a campaign's revenue from budget, channel (`campaign_type`), `project_type` and the client's industry, learning only from finished campaigns in US dollars. The model is a `GradientBoostingRegressor` on a log scale (`TransformedTargetRegressor`), scored on a held-out split next to a mean baseline (`DummyRegressor`). Estimates are served only when the model's MAE beats the baseline's; on the demo data R² is 0.72 versus −0.01. The estimate endpoint returns a likely range from the held-out actual/estimate ratios (10th to 90th percentile). The trained model is cached until the finished-campaign data changes.
 
 ## Knowledge assistant (RAG)
 

@@ -46,17 +46,17 @@ export function CampaignTable({
               </td>
               <td className="py-2 pr-4 text-slate-500">{stageLabel(row.status)}</td>
               <td className="py-2 pr-4 text-right">
-                {formatCurrency(row.budget)}
+                {formatCurrency(row.budget, row.currency)}
               </td>
               <td className="py-2 pr-4 text-right">
-                {formatCurrency(row.revenue_generated)}
+                {formatCurrency(row.revenue_generated, row.currency)}
               </td>
               <td
                 className={`py-2 pr-4 text-right ${
                   row.net_return >= 0 ? 'text-emerald-600' : 'text-red-600'
                 }`}
               >
-                {formatCurrency(row.net_return)}
+                {formatCurrency(row.net_return, row.currency)}
               </td>
               <td className="py-2 text-right text-slate-500">
                 {formatRoi(row.roi_percent)}

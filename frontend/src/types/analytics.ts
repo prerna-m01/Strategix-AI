@@ -14,6 +14,7 @@ export interface AverageSalaryByDepartment {
   department_name: string
   employee_count: number
   average_salary: number
+  currency: string
 }
 
 export interface ProjectCountByStatus {
@@ -38,6 +39,7 @@ export interface CampaignBudgetVsRevenue {
   budget: number
   revenue_generated: number
   net_return: number
+  currency: string
   roi_percent: number | null
 }
 
@@ -46,7 +48,9 @@ export interface ClientProjectSummary {
   client_code: string
   client_name: string
   project_count: number
-  total_project_budget: number
+  /** Both null when the client's projects use several currencies. */
+  total_project_budget: number | null
+  currency: string | null
 }
 
 export interface DepartmentKPI {

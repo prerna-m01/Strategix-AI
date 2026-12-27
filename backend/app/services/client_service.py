@@ -2,6 +2,7 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.core.exceptions import (
     DuplicateResourceException,
     ResourceNotFoundException,
@@ -50,6 +51,7 @@ class ClientService:
         contract_end_date: date | None,
         annual_contract_value: float,
         status: str,
+        currency: str = DEFAULT_CURRENCY,
     ):
         if not client_id.strip():
             raise ValidationException(
@@ -109,6 +111,7 @@ class ClientService:
             contract_start_date=contract_start_date,
             contract_end_date=contract_end_date,
             annual_contract_value=annual_contract_value,
+            currency=currency,
             status=status,
         )
 

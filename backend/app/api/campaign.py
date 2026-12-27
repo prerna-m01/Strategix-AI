@@ -78,6 +78,7 @@ def create_campaign(
         end_date=campaign.end_date,
         budget=campaign.budget,
         revenue_generated=campaign.revenue_generated,
+        currency=campaign.currency,
     )
 
 
