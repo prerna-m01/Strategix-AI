@@ -10,7 +10,6 @@ from backend.app.schemas.client import (
 )
 from backend.app.services.client_service import ClientService
 
-
 router = APIRouter(
     prefix="/clients",
     tags=["Clients"],

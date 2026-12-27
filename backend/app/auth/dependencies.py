@@ -7,16 +7,18 @@ from backend.app.config.settings import settings
 from backend.app.database.session import get_db
 from backend.app.models.user import User
 
-
-# Accounts with this role (e.g. the public demo login) can read everything
-# and use the assistants, but cannot create, change or delete records.
+# Only this role can create, change or delete records. Every other role
+# (e.g. "Analyst", or "Viewer" for the public demo login) can read
+# everything and use the assistants. The check is part of
+# get_current_user, so a new write endpoint is admin-only by default.
+ADMIN_ROLE = "Admin"
 READ_ONLY_ROLE = "Viewer"
 _SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 # POST endpoints that only read data (questions and estimates).
 _READ_ONLY_POST_PREFIXES = ("/api/v1/ai/", "/api/v1/ml/campaign-revenue/estimate")
 
 
-def _allowed_for_viewers(request: Request) -> bool:
+def _is_read_only(request: Request) -> bool:
     if request.method in _SAFE_METHODS:
         return True
     return request.method == "POST" and request.url.path.startswith(_READ_ONLY_POST_PREFIXES)
@@ -82,7 +84,7 @@ def get_current_user(
             detail="User account is inactive",
         )
 
-    if user.role == READ_ONLY_ROLE and not _allowed_for_viewers(request):
+    if user.role != ADMIN_ROLE and not _is_read_only(request):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="This account can view data but not change it.",

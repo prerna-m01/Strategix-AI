@@ -72,9 +72,9 @@ A React single-page app with hash routes. A sticky sidebar menu lists the dashbo
 
 - Passwords hashed with bcrypt; tokens are HS256 JWTs signed with `SECRET_KEY`.
 - The browser session is an HttpOnly, SameSite=Strict cookie scoped to `/api` (Secure when `COOKIE_SECURE=true`); the app never stores a token in page-readable storage. API clients may send a Bearer header instead.
-- The `Viewer` role (the public demo login) may read, ask and estimate but not create, change or delete records.
+- Only the `Admin` role may create, change or delete records. Every other role, including `Viewer` (the public demo login), may read, ask and estimate. The check is part of `get_current_user`, so new write endpoints are admin-only by default.
 - CORS allows only configured origins; request logs record method, path and status only.
-- Not yet done: role checks beyond Viewer, login rate limiting, secrets management beyond environment variables.
+- Not yet done: finer-grained permissions than Admin and read-only, secrets management beyond environment variables.
 
 ## Deployment
 

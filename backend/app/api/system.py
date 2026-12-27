@@ -78,7 +78,7 @@ def _etl_readiness(db: Session, duplicate_names: set[str]) -> dict:
                     "so references to it are ambiguous. Existing rows are "
                     "never merged or deleted automatically."
                 )
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         return {
             "ready": False,
             "message": f"Source data failed validation: {error}",
@@ -166,7 +166,7 @@ def get_system_status(
                 ),
             }
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("Knowledge base build failed during status check")
         features.append(
             {"name": "Knowledge assistant", "available": False, "detail": "Knowledge base failed to build."}
@@ -184,7 +184,7 @@ def get_system_status(
                 ),
             }
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("ML pipeline failed during status check")
         features.append(
             {"name": "Revenue prediction model", "available": False, "detail": "ML pipeline failed."}

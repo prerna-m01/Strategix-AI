@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
-from backend.app.models.employee import Employee
 from backend.app.models.department import Department
+from backend.app.models.employee import Employee
 
 
 class EmployeeRepository:

@@ -61,7 +61,7 @@ def query_knowledge_base(
     try:
         knowledge_base = build_knowledge_base(db=db)
         result = run_rag_query(request.question, knowledge_base, get_llm_provider())
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("Knowledge retrieval failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -96,7 +96,7 @@ def query_decision_workflow(
     forecast / knowledge specialists -> synthesis) for one question."""
     try:
         result = run_strategix_agent_query(request.question, db, get_llm_provider())
-    except Exception:
+    except Exception:  # noqa: BLE001
         logger.exception("Decision workflow failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

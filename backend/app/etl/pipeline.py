@@ -19,7 +19,6 @@ from backend.app.etl.validators import (
     validate_required_columns,
 )
 
-
 EMPLOYEE_COLUMNS = [
     "employee_id",
     "full_name",

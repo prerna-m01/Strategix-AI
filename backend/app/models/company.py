@@ -1,7 +1,14 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.database.base import Base
+
+if TYPE_CHECKING:
+    from backend.app.models.client import Client
+    from backend.app.models.department import Department
+    from backend.app.models.project import Project
 
 
 class Company(Base):

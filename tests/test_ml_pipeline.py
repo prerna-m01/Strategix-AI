@@ -2,6 +2,7 @@ from datetime import date
 
 import pandas as pd
 import pytest
+
 from backend.app.database.session import SessionLocal
 from backend.app.ml.baseline_model import evaluate_model, train_baseline_model
 from backend.app.ml.config import MIN_TRAINING_ROWS, TARGET_COLUMN
@@ -409,7 +410,7 @@ def test_split_dataset_returns_correct_proportions_with_enough_rows():
 
 def test_baseline_model_predicts_constant_training_mean():
     X, y = _synthetic_xy(40)
-    X_train, X_test, y_train, y_test = split_dataset(
+    X_train, X_test, y_train, _y_test = split_dataset(
         X, y, test_size=0.25, random_state=42
     )
 

@@ -2,11 +2,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import configure_mappers
 
 from backend.app.main import app
+from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.company import Company
 from backend.app.models.department import Department
 from backend.app.models.employee import Employee
-from backend.app.models.business_kpi import BusinessKPI
-
 
 client = TestClient(app)
 
