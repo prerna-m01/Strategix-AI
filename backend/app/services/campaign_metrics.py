@@ -7,6 +7,8 @@ count finished campaigns only, since others have not earned their full
 revenue yet.
 """
 
+from math import floor
+
 
 def finished(rows: list[dict]) -> list[dict]:
     return [row for row in rows if row["status"] == "completed"]
@@ -43,3 +45,31 @@ def return_by_channel(rows: list[dict]) -> list[tuple[str, float]]:
         ((name, value) for name, value in returns if value is not None),
         key=lambda item: -item[1],
     )
+
+
+def totals_by_channel(rows: list[dict]) -> list[dict]:
+    """Totals per channel, highest revenue first, without planned
+    campaigns: the figures behind the dashboard's channel chart.
+    `rows` must share one currency."""
+    channels: dict[str, list[dict]] = {}
+    for row in rows:
+        if row["status"] != "planned":
+            channels.setdefault(row["campaign_type"] or "Unspecified", []).append(row)
+
+    totals = []
+    for name, group in channels.items():
+        budget = total(group, "budget")
+        revenue = total(group, "revenue_generated")
+        totals.append(
+            {
+                "campaign_type": name,
+                "campaigns": len(group),
+                "budget": budget,
+                "revenue_generated": revenue,
+                # Rounded like lib/campaigns.ts, so report and chart agree.
+                "roi_percent": (
+                    floor((revenue - budget) / budget * 10000 + 0.5) / 100 if budget > 0 else None
+                ),
+            }
+        )
+    return sorted(totals, key=lambda item: -item["revenue_generated"])

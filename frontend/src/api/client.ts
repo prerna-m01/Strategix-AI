@@ -38,11 +38,8 @@ function describeDetail(detail: unknown, fallback: string): string {
   return fallback
 }
 
-async function request<T>(
-  path: string,
-  init: RequestInit,
-  timeoutMs: number,
-): Promise<T> {
+/** Sends the request; anything but a success throws an ApiError. */
+async function send(path: string, init: RequestInit, timeoutMs: number): Promise<Response> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
@@ -82,6 +79,16 @@ async function request<T>(
     throw new ApiError(response.status, detail)
   }
 
+  return response
+}
+
+async function request<T>(
+  path: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<T> {
+  const response = await send(path, init, timeoutMs)
+
   if (response.status === 204) {
     return undefined as T
   }
@@ -109,4 +116,17 @@ export async function apiPost<T>(
     },
     timeoutMs,
   )
+}
+
+/** Fetches a file and hands it to the browser to save. */
+export async function apiDownload(path: string, fallbackName: string): Promise<void> {
+  const response = await send(path, {}, DEFAULT_TIMEOUT_MS)
+  const name = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') ?? '')?.[1]
+  const url = URL.createObjectURL(await response.blob())
+
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name ?? fallbackName
+  link.click()
+  URL.revokeObjectURL(url)
 }

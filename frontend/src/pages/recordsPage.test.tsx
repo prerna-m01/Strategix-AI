@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
 import { ME, mockApi } from '../test/mockApi'
@@ -61,6 +61,32 @@ describe('alerts and records', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Show all 4' }))
     expect(screen.getByRole('link', { name: /Loss 4/ })).toBeInTheDocument()
+  })
+
+  it('exports the report from the overview in one click', async () => {
+    const createObjectURL = vi.fn((_file: Blob) => 'blob:report')
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }))
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    mockApi({ ...ROUTES, '/analytics/executive-report': '# Executive report' })
+    window.location.hash = '#/overview'
+    render(<App />)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Export report' }))
+    await waitFor(() => expect(click).toHaveBeenCalled())
+    expect(await createObjectURL.mock.calls[0][0].text()).toBe('# Executive report')
+    click.mockRestore()
+  })
+
+  it('says so when the report cannot be exported', async () => {
+    mockApi({
+      ...ROUTES,
+      '/analytics/executive-report': () => ({ status: 503, body: { detail: 'Try later.' } }),
+    })
+    window.location.hash = '#/overview'
+    render(<App />)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Export report' }))
+    expect(await screen.findByText('Report not saved: Try later.')).toBeInTheDocument()
   })
 
   it('opens the linked record on its own, in its own currency', async () => {

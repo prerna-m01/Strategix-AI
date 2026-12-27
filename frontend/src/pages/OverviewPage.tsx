@@ -1,4 +1,5 @@
 import { AppShell } from '../components/layout/AppShell'
+import { ExportReportButton } from '../components/ExportReportButton'
 import { AlertsPanel } from '../components/AlertsPanel'
 import { SectionCard } from '../components/SectionCard'
 import { SummaryCards } from '../components/SummaryCards'
@@ -47,14 +48,17 @@ export function OverviewPage() {
     <AppShell
       current="/overview"
       actions={
-        <PageActions
-          loading={analytics.loading}
-          lastUpdated={analytics.lastUpdated}
-          onRefresh={() => {
-            analytics.reloadAll()
-            alerts.reload()
-          }}
-        />
+        <>
+          <ExportReportButton />
+          <PageActions
+            loading={analytics.loading}
+            lastUpdated={analytics.lastUpdated}
+            onRefresh={() => {
+              analytics.reloadAll()
+              alerts.reload()
+            }}
+          />
+        </>
       }
     >
       <div className="space-y-6">

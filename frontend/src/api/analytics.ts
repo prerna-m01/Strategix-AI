@@ -1,4 +1,4 @@
-import { apiFetch } from './client'
+import { apiDownload, apiFetch } from './client'
 import type {
   Alert,
   AverageSalaryByDepartment,
@@ -57,3 +57,6 @@ export const getKPIYearlyAggregates = () =>
   )
 
 export const getAlerts = () => apiFetch<Alert[]>('/analytics/alerts')
+
+export const downloadExecutiveReport = () =>
+  apiDownload('/analytics/executive-report', 'executive-report.md')

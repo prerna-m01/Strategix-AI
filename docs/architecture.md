@@ -43,6 +43,10 @@ Read-only aggregation queries group by primary keys, use outer joins where zero 
 
 `GET /analytics/alerts` (`services/alert_service.py`) applies four fixed rules to the current records: finished campaigns with a negative ROI, contracts ending within 90 days, KPIs below the previous year, and departments with no employees. Each alert is a risk or an opportunity (a contract to renew), has a severity, and names the record behind it, which the Overview page links to on the Company records page (`#/records?type=…&id=…`).
 
+### Executive report
+
+`GET /analytics/executive-report` (`services/executive_report.py`) returns the Overview page as a Markdown file. Its totals come from `services/campaign_metrics.py`, which follows the same rules as the dashboard's `lib/campaigns.ts`, and its next steps from the fixed rules in `services/recommendations.py`.
+
 ## Revenue model (ML)
 
 Predicts a campaign's revenue from budget, channel (`campaign_type`), `project_type` and the client's industry, learning only from finished campaigns in US dollars. The model is a `GradientBoostingRegressor` on a log scale (`TransformedTargetRegressor`), scored on a held-out split next to a mean baseline (`DummyRegressor`). Estimates are served only when the model's MAE beats the baseline's; on the demo data R² is 0.72 versus −0.01. The estimate endpoint returns a likely range from the held-out actual/estimate ratios (10th to 90th percentile). The trained model is cached until the finished-campaign data changes.
