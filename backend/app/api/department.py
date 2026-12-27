@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from backend.app.auth.dependencies import get_current_user
 from backend.app.database.session import get_db
 from backend.app.schemas.department import (
     DepartmentCreate,
@@ -11,6 +12,7 @@ from backend.app.services.department_service import DepartmentService
 router = APIRouter(
     prefix="/departments",
     tags=["Departments"],
+    dependencies=[Depends(get_current_user)],
 )
 
 
