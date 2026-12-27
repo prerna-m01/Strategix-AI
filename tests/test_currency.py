@@ -7,7 +7,7 @@ from pydantic import ValidationError
 
 from backend.app.agents.report import build_report
 from backend.app.agents.tools import run_analytics_tool
-from backend.app.core.currency import format_money, normalize_currency
+from backend.app.core.currency import format_measure, format_money, normalize_currency
 from backend.app.etl.transformers import add_currency
 from backend.app.ml.features import extract_campaign_revenue_dataset
 from backend.app.models.campaign import Campaign
@@ -61,6 +61,12 @@ def _seed(db):
 def test_format_money_shows_the_code_and_cents_only_when_needed():
     assert format_money(1_250_000, "USD") == "1,250,000 USD"
     assert format_money(12.5, "EUR") == "12.50 EUR"
+
+
+def test_format_measure_writes_each_unit_its_own_way():
+    assert format_measure(20.9, "%") == "20.9%"
+    assert format_measure(84.0, "count") == "84"
+    assert format_measure(53_300_000.0, "USD") == "53,300,000 USD"
 
 
 def test_currency_codes_are_normalized_and_checked():

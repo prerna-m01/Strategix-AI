@@ -76,6 +76,8 @@ export function RecordTable({
                   <td
                     key={field.name}
                     className={`py-2 pr-4 ${isNumeric(field.kind) ? 'text-right tabular-nums' : ''} ${
+                      field.kind === 'date' ? 'whitespace-nowrap' : ''
+                    } ${
                       field.name === entity.nameField ? 'font-medium text-slate-800' : 'text-slate-600'
                     }`}
                   >

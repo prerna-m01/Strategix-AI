@@ -1,4 +1,4 @@
-"""ISO 4217 currency codes: validation and display.
+"""ISO 4217 currency codes: validation and display of amounts.
 
 Amounts are never converted between currencies, so figures in different
 currencies must be totalled separately.
@@ -42,3 +42,11 @@ def format_money(value: float, currency: str) -> str:
     """1250000, "USD" -> "1,250,000 USD"; cents only when there are any."""
     amount = float(value)
     return f"{amount:,.0f} {currency}" if amount.is_integer() else f"{amount:,.2f} {currency}"
+
+
+def format_measure(value: float, unit: str) -> str:
+    """A KPI value with its unit: "53,300,000 USD", "20.9%", "84"."""
+    number = f"{value:,.2f}".rstrip("0").rstrip(".")
+    if unit == "%":
+        return f"{number}%"
+    return number if unit == "count" else f"{number} {unit}"

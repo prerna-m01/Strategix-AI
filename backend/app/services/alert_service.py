@@ -9,7 +9,7 @@ from datetime import UTC, date, datetime
 
 from sqlalchemy.orm import Session
 
-from backend.app.core.currency import format_money
+from backend.app.core.currency import format_measure, format_money
 from backend.app.repositories.analytics_repository import AnalyticsRepository
 from backend.app.repositories.client_repository import ClientRepository
 from backend.app.services.analytics_service import AnalyticsService
@@ -100,11 +100,6 @@ def contracts_ending_soon(clients, today: date) -> list[Alert]:
     return alerts
 
 
-def _number(value: float) -> str:
-    """53300000.0 -> "53,300,000"; 84.35 -> "84.35"."""
-    return f"{value:,.2f}".rstrip("0").rstrip(".")
-
-
 def falling_kpis(history) -> list[Alert]:
     """KPIs whose latest year is below the year before it, largest
     relative fall first. A gap in the years is not compared across."""
@@ -130,7 +125,8 @@ def falling_kpis(history) -> list[Alert]:
             severity="high" if drop >= SEVERE_KPI_DROP_PERCENT else "medium",
             title=f"{latest.metric_name}, {latest.department_name}",
             detail=(
-                f"Fell from {_number(previous.metric_value)} to {_number(latest.metric_value)} {latest.unit} "
+                f"Fell from {format_measure(previous.metric_value, latest.unit)} to "
+                f"{format_measure(latest.metric_value, latest.unit)} "
                 f"between {previous.year} and {latest.year}."
             ),
             entity="kpis",

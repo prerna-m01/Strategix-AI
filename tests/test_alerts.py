@@ -83,12 +83,12 @@ def test_falling_kpis_compare_the_latest_year_with_the_one_before():
 
     assert [(a.entity_id, a.severity) for a in alerts] == [(3, "high"), (5, "medium")]
     assert alerts[0].title == "Revenue, Team 1"
-    assert alerts[0].detail == "Fell from 200 to 150 USD between 2024 and 2025."
+    assert alerts[0].detail == "Fell from 200 USD to 150 USD between 2024 and 2025."
 
 
 def test_large_kpi_values_are_written_in_full():
     [alert] = falling_kpis([_kpi(1, 2024, 53_300_000), _kpi(2, 2025, 51_250_000)])
-    assert "from 53,300,000 to 51,250,000 USD" in alert.detail
+    assert "from 53,300,000 USD to 51,250,000 USD" in alert.detail
 
 
 def test_departments_without_employees():

@@ -8,7 +8,7 @@ from datetime import date
 
 from sqlalchemy.orm import Session
 
-from backend.app.core.currency import format_money
+from backend.app.core.currency import format_measure, format_money
 from backend.app.repositories.company_repository import CompanyRepository
 from backend.app.services.alert_service import Alert, AlertService
 from backend.app.services.analytics_service import AnalyticsService
@@ -107,7 +107,7 @@ def _department_results(kpis: list[dict]) -> list[str]:
             [
                 f"{_text(row['department_name'])}: {_text(row['metric_name'])}",
                 row["year"],
-                f"{row['metric_value']:,.2f}".rstrip("0").rstrip(".") + f" {_text(row['unit'])}",
+                _text(format_measure(row["metric_value"], row["unit"])),
             ]
             for row in rows
         ],

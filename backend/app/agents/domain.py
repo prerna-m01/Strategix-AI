@@ -94,8 +94,9 @@ def _finance(db: Session) -> Findings:
 
     salaries = service.average_salary_by_department()
     for currency, rows in by_currency(salaries).items():
-        # Averages are rounded to cents, so the total is rounded to units.
-        payroll = round(sum(row["average_salary"] * row["employee_count"] for row in rows))
+        # Built from rounded averages, so large totals are given in thousands.
+        payroll = sum(row["average_salary"] * row["employee_count"] for row in rows)
+        payroll = round(payroll, -3 if payroll >= 100_000 else 0)
         facts.append(f"Yearly salaries add up to about {format_money(payroll, currency)}.")
 
     names = {f"{row['metric_name']}, {row['department_name']}" for row in kpis}

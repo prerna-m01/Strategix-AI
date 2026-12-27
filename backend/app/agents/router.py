@@ -41,7 +41,6 @@ FINANCE_KEYWORDS = (
     "profit",
     "profitability",
     "payroll",
-    "contract value",
 )
 
 MARKETING_KEYWORDS = (

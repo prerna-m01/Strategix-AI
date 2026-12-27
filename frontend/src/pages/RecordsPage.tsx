@@ -127,6 +127,10 @@ function EntityRecords({ entity, linkedId }: { entity: Entity; linkedId: number 
             references={data.references}
             onCancel={() => setEditing(null)}
             onSaved={(row) => {
+              // A new record is not the one the page was linked to: show them all.
+              if (editing === 'new' && linkedId !== null) {
+                window.location.hash = `/records?type=${entity.key}`
+              }
               setEditing(null)
               setSaved(`Saved ${row[entity.nameField]}. The dashboard shows the change.`)
               reload()
