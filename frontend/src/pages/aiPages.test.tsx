@@ -165,7 +165,9 @@ describe('AI pages', () => {
       await screen.findByText('Not enough evidence to answer'),
     ).toBeInTheDocument()
     expect(screen.getByText('Revenue forecast specialist')).toBeInTheDocument()
-    expect(screen.getAllByText('skipped')).toHaveLength(2)
+    expect(
+      screen.getByText(/Not needed for this question: Business analytics specialist, Knowledge/),
+    ).toBeInTheDocument()
     expect(
       screen.getByText('Collect at least 30 more usable campaign record(s).'),
     ).toBeInTheDocument()

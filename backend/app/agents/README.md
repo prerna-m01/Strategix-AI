@@ -2,10 +2,22 @@
 
 ## Current state (December 2026)
 
-- **Claude routes and writes.** With `ANTHROPIC_API_KEY` set, Claude picks the specialists (structured output limited to analytics, forecast and knowledge) and writes the answer and next steps from a digest of their findings. Without a key, keyword routing and a deterministic template are used.
+- **Claude routes and writes.** With `ANTHROPIC_API_KEY` set, Claude picks the specialists (structured output limited to the known names) and writes the answer and next steps from a digest of their findings. Without a key, keyword routing and a deterministic template are used.
 - **Specialists are read-only:** analytics (AnalyticsService), forecast (the gradient-boosting revenue model) and knowledge (hybrid search including live business records).
+- **Domain specialists** (`domain.py`) each return facts and rule-based recommendations for one area:
+
+  | Specialist | Data source |
+  |---|---|
+  | Finance | Latest money and margin KPIs, active client contracts, salaries (`AnalyticsService`, `ClientRepository`) and falling financial KPIs (`AlertService`) |
+  | Marketing | Campaign budgets and revenue per channel (`AnalyticsService`), finished campaigns that lost money |
+  | Operations | Headcount per department and projects per stage (`AnalyticsService`), departments without staff |
+  | Risk | Every alert rule (`AlertService`) |
+
+- **Strategy step:** runs after any domain specialist and ranks their recommendations by priority, each one once. A strategy question ("What should we prioritise?") runs all four first. It adds nothing of its own.
+- **Report:** separates verified facts, retrieved evidence, predictions and recommendations.
+- **Unmatched questions** go to the knowledge search alone, the one specialist that can tell it has no answer. (Before, every specialist ran and an unrelated question looked answered.)
 - **No evidence, no answer:** when no specialist finds real evidence the result is `insufficient_evidence` and Claude is not called.
-- Code: `graph.py`, `nodes.py`, `router.py`, `report.py`, and `backend/app/llm/claude.py`. See `docs/architecture.md`.
+- Code: `graph.py`, `nodes.py`, `domain.py`, `router.py`, `report.py`, and `backend/app/llm/claude.py`. See `docs/architecture.md`.
 
 The notes below are the original sprint write-up, kept for history.
 

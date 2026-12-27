@@ -1,4 +1,5 @@
 from dataclasses import asdict, dataclass, field
+from itertools import pairwise
 
 from langgraph.graph import END, StateGraph
 from sqlalchemy.orm import Session
@@ -8,24 +9,28 @@ from backend.app.agents.nodes import (
     analytics_node,
     forecast_node,
     knowledge_node,
+    make_domain_node,
     make_router_node,
     make_synthesis_node,
+    strategy_node,
 )
 from backend.app.agents.report import build_report, build_steps
+from backend.app.agents.router import DOMAINS
 from backend.app.agents.state import AgentState
 
-# The graph is a fixed 5-node chain; this bound only guards against a
+# The graph is a fixed 10-node chain; this bound only guards against a
 # future edit accidentally introducing a cycle.
-GRAPH_RECURSION_LIMIT = 10
+GRAPH_RECURSION_LIMIT = 15
 
 
 def build_agent_graph(llm_provider: LLMProvider | None = None):
     """Builds the Strategix AI multi-agent graph: a single linear
-    chain (router -> analytics -> forecast -> knowledge -> synthesis).
+    chain (router -> analytics -> forecast -> knowledge -> finance ->
+    marketing -> operations -> risk -> strategy -> synthesis).
 
     Each specialist node self-gates on `active_specialists` (set by
     the router) rather than the graph itself branching/fanning out.
-    For three cheap, independent, read-only lookups this keeps
+    For a few cheap, independent, read-only lookups this keeps
     execution order fully deterministic, avoids LangGraph fan-in/
     fan-out ordering complexity, and keeps the graph easy to read top
     to bottom -- no unnecessary autonomous loops, no uncontrolled
@@ -37,14 +42,17 @@ def build_agent_graph(llm_provider: LLMProvider | None = None):
     graph.add_node("analytics", analytics_node)
     graph.add_node("forecast", forecast_node)
     graph.add_node("knowledge", knowledge_node)
+    for name in DOMAINS:
+        graph.add_node(name, make_domain_node(name))
+    graph.add_node("strategy", strategy_node)
     graph.add_node("synthesis", make_synthesis_node(llm_provider))
 
-    graph.set_entry_point("router")
-    graph.add_edge("router", "analytics")
-    graph.add_edge("analytics", "forecast")
-    graph.add_edge("forecast", "knowledge")
-    graph.add_edge("knowledge", "synthesis")
-    graph.add_edge("synthesis", END)
+    chain = [
+        "router", "analytics", "forecast", "knowledge", *DOMAINS, "strategy", "synthesis", END,
+    ]
+    graph.set_entry_point(chain[0])
+    for current, following in pairwise(chain):
+        graph.add_edge(current, following)
 
     return graph.compile()
 

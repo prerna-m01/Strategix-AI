@@ -1,5 +1,6 @@
+from backend.app.agents.domain import run_domain_tool, run_strategy_step
 from backend.app.agents.llm import LLMProvider, TemplateSynthesizer
-from backend.app.agents.router import classify_query, route_query
+from backend.app.agents.router import DOMAINS, classify_query, route_query
 from backend.app.agents.state import AgentState
 from backend.app.agents.tools import (
     run_analytics_tool,
@@ -67,6 +68,33 @@ def knowledge_node(state: AgentState) -> dict:
     return {"knowledge_result": run_knowledge_tool(state["query"], db=state.get("db"))}
 
 
+def make_domain_node(name: str):
+    """A finance, marketing, operations or risk specialist (see
+    domain.py for each one's data source)."""
+
+    def domain_node(state: AgentState) -> dict:
+        if name not in state["active_specialists"]:
+            return {f"{name}_result": None}
+        return {f"{name}_result": run_domain_tool(name, state["db"])}
+
+    return domain_node
+
+
+def domain_results(state: AgentState) -> dict:
+    """The domain specialists that ran, by name."""
+    return {
+        name: result for name in DOMAINS if (result := state.get(f"{name}_result")) is not None
+    }
+
+
+def strategy_node(state: AgentState) -> dict:
+    """Ranks what the domain specialists recommend. Data source: their
+    results in the state; it looks nothing up itself."""
+    if "strategy" not in state["active_specialists"]:
+        return {"strategy_result": None}
+    return {"strategy_result": run_strategy_step(domain_results(state))}
+
+
 def _build_synthesis_prompt(state: AgentState) -> tuple[str, list[dict], bool]:
     """Deterministically assembles the synthesis prompt from whatever
     specialists actually ran. Also reports whether any specialist
@@ -107,6 +135,17 @@ def _build_synthesis_prompt(state: AgentState) -> tuple[str, list[dict], bool]:
             sections.append(f"[Knowledge] {knowledge.answer}")
             citations.extend(knowledge.citations)
 
+    for name, result in domain_results(state).items():
+        sections.append(f"[{name.capitalize()}] {' '.join(result.facts) or result.message}")
+        if result.status == "ok":
+            has_evidence = True
+
+    strategy = state.get("strategy_result")
+    if strategy is not None and strategy.recommendations:
+        sections.append(
+            "[Strategy] " + "\n".join(str(item) for item in strategy.recommendations)
+        )
+
     prompt = "\n\n".join(sections) if sections else "No specialist produced any output."
     return prompt, citations, has_evidence
 
@@ -122,7 +161,8 @@ CLAUDE_SYSTEM_PROMPT = (
     "from the company's database, its revenue model and its documentation.\n"
     "Start with a direct answer in one or two sentences. Then give up to three short "
     "bullet points of supporting facts, and up to three practical next steps that "
-    "follow from those facts. Use numbers exactly as given; write money in the "
+    "follow from those facts; when prioritised recommendations are given, build on those "
+    "and keep their order. Use numbers exactly as given; write money in the "
     "currency given and round large amounts (for example $47.1M); never add amounts in "
     "different currencies. Explain any term a non-specialist may "
     "not know in a few words. If the findings do not cover part of the question, say "
@@ -139,6 +179,15 @@ def _claude_brief(query: str, state: AgentState) -> str:
     analytics = state.get("analytics_result")
     if analytics is not None and analytics.status == "ok":
         parts.append("Business figures:\n" + "\n".join(f"- {line}" for line in analytics_digest(analytics)))
+    for name, result in domain_results(state).items():
+        if result.facts:
+            parts.append(f"{name.capitalize()}:\n" + "\n".join(f"- {fact}" for fact in result.facts))
+    strategy = state.get("strategy_result")
+    if strategy is not None and strategy.recommendations:
+        parts.append(
+            "Prioritised recommendations (fixed rules):\n"
+            + "\n".join(f"- {item}" for item in strategy.recommendations)
+        )
     for title, key in (
         ("Revenue model", "predictions"),
         ("Documentation and records", "retrieved_evidence"),

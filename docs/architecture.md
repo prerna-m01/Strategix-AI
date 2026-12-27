@@ -66,10 +66,12 @@ Ranking is 75% meaning, 25% keywords. A passage with strong meaning similarity c
 
 ## Decision assistant (multi-agent workflow)
 
-A LangGraph chain: router → analytics → forecast → knowledge → synthesis.
+A LangGraph chain: router → analytics → forecast → knowledge → finance → marketing → operations → risk → strategy → synthesis. Only the specialists a question needs do any work.
 
-- **Router:** Claude picks the specialists with structured output limited to the three known names; keyword rules are the fallback.
+- **Router:** Claude picks the specialists with structured output limited to the known names; keyword rules are the fallback, and a question that matches none goes to the knowledge search, which can tell it has no answer.
 - **Specialists:** call existing read-only functions only (AnalyticsService, the revenue model, the knowledge pipeline with business records); each catches its own failures.
+- **Domain specialists** (`agents/domain.py`): finance, marketing, operations and risk each report facts and rule-based recommendations from AnalyticsService, AlertService and client contracts.
+- **Strategy step:** ranks those recommendations by priority. A strategy question runs all four domain specialists first.
 - **Synthesis:** Claude writes a direct answer, supporting facts and next steps from a digest of the findings (totals, return per channel, best and worst campaigns, latest department results). With no evidence it reports `insufficient_evidence` and Claude is not called. Without a key, a deterministic template is used.
 
 The response also carries per-step status and a report separating verified facts, retrieved evidence, predictions and rule-based recommendations.

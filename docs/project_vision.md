@@ -13,9 +13,9 @@ brings together four kinds of capability in one product:
 
 | Capability | What it gives an executive | How it is built today |
 | --- | --- | --- |
-| **Business Intelligence** | Summary cards, campaign results by channel, yearly department results, people and clients | 9 read-only analytics endpoints and a one-page branded React dashboard |
+| **Business Intelligence** | Summary cards, campaign results by channel, yearly department results, people and clients | Read-only analytics, alerts and an exportable executive report, and a one-page branded React dashboard |
 | **Knowledge retrieval (RAG)** | Plain-language answers about the company and the dashboard | Hybrid search (local embeddings + TF-IDF) over docs and live records; Claude writes the answer |
-| **Multi-agent decision support** | A question sent to the right specialists (analytics, forecast, knowledge), with an answer, next steps and every finding shown | LangGraph workflow; Claude routes and writes, with keyword and template fallbacks |
+| **Multi-agent decision support** | A question sent to the right specialists (finance, marketing, operations, risk, analytics, forecast, knowledge), whose recommendations a strategy step ranks, with an answer, next steps and every finding shown | LangGraph workflow; Claude routes and writes, with keyword and template fallbacks |
 | **Machine learning** | An estimate of what a new campaign would earn, with a likely range | Gradient boosting on finished campaigns, served only when it beats a mean baseline (R² 0.72 vs −0.01) |
 
 The demo client is **Corvane Group**, a fictional London-based agency
@@ -79,7 +79,7 @@ Synthetic CSV datasets ──► ETL (validate → transform → idempotent load
 - **Honest ML.** The model learns from finished campaigns only, excludes
   features that leak the target, and serves estimates only when it beats
   a mean baseline on held-out campaigns.
-- **Quality gates.** 250 backend tests (pytest) and 50 frontend tests
+- **Quality gates.** Over 400 backend tests (pytest) and 60 frontend tests
   (Vitest), oxlint, a TypeScript type check, an Alembic drift check and
   a Docker build, all in CI.
 
