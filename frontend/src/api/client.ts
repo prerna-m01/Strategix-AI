@@ -4,10 +4,13 @@ const DEFAULT_TIMEOUT_MS = 30_000
 
 export class ApiError extends Error {
   status: number
+  /** Validation messages per request field, for showing beside inputs. */
+  fields: Record<string, string>
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, fields: Record<string, string> = {}) {
     super(message)
     this.status = status
+    this.fields = fields
     this.name = 'ApiError'
   }
 }
@@ -38,11 +41,18 @@ function describeDetail(detail: unknown, fallback: string): string {
   return fallback
 }
 
-async function request<T>(
-  path: string,
-  init: RequestInit,
-  timeoutMs: number,
-): Promise<T> {
+/** Sends the request; anything but a success throws an ApiError. */
+/** FastAPI's { loc: ["body", "budget"], msg } items as { budget: msg }. */
+function fieldMessages(detail: unknown): Record<string, string> {
+  if (!Array.isArray(detail)) return {}
+  return Object.fromEntries(
+    detail
+      .filter((item) => Array.isArray(item?.loc) && item.loc.length > 1 && item.loc[0] === 'body')
+      .map((item) => [String(item.loc[1]), describeDetail([item], 'Invalid value.')]),
+  )
+}
+
+async function send(path: string, init: RequestInit, timeoutMs: number): Promise<Response> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
@@ -71,16 +81,28 @@ async function request<T>(
 
   if (!response.ok) {
     let detail = response.statusText || `HTTP ${response.status}`
+    let fields: Record<string, string> = {}
 
     try {
       const body = await response.json()
       detail = describeDetail(body.detail, detail)
+      fields = fieldMessages(body.detail)
     } catch {
       // Response body wasn't JSON — fall back to statusText.
     }
 
-    throw new ApiError(response.status, detail)
+    throw new ApiError(response.status, detail, fields)
   }
+
+  return response
+}
+
+async function request<T>(
+  path: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<T> {
+  const response = await send(path, init, timeoutMs)
 
   if (response.status === 204) {
     return undefined as T
@@ -100,13 +122,39 @@ export async function apiPost<T>(
   data: unknown,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<T> {
+  return sendJson<T>('POST', path, data, timeoutMs)
+}
+
+export async function apiPut<T>(path: string, data: unknown): Promise<T> {
+  return sendJson<T>('PUT', path, data, DEFAULT_TIMEOUT_MS)
+}
+
+function sendJson<T>(
+  method: 'POST' | 'PUT',
+  path: string,
+  data: unknown,
+  timeoutMs: number,
+): Promise<T> {
   return request<T>(
     path,
     {
-      method: 'POST',
+      method,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     },
     timeoutMs,
   )
+}
+
+/** Fetches a file and hands it to the browser to save. */
+export async function apiDownload(path: string, fallbackName: string): Promise<void> {
+  const response = await send(path, {}, DEFAULT_TIMEOUT_MS)
+  const name = /filename="([^"]+)"/.exec(response.headers.get('Content-Disposition') ?? '')?.[1]
+  const url = URL.createObjectURL(await response.blob())
+
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name ?? fallbackName
+  link.click()
+  URL.revokeObjectURL(url)
 }

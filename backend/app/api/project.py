@@ -93,6 +93,7 @@ def create_project(
         start_date=project.start_date,
         end_date=project.end_date,
         budget=project.budget,
+        currency=project.currency,
     )
 
 
@@ -107,3 +108,18 @@ def delete_project(
     service = ProjectService(db)
 
     return service.delete_project(project_id)
+
+
+@router.put(
+    "/{project_id}",
+    response_model=ProjectResponse,
+)
+def update_project(
+    project_id: int,
+    project: ProjectCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    service = ProjectService(db)
+
+    return service.update_project(project_id, project.model_dump())

@@ -25,9 +25,12 @@ The demo client is **Corvane Group**, a fictional London agency. Every name and 
 | Feature | How it works |
 |---|---|
 | **Dashboard** | One branded page with a sticky section menu: summary cards (including "return per $1 spent"), campaign results by channel, yearly department results and trends, people and clients. Plain-language titles and a built-in glossary. |
+| **Alerts** (`#/overview`) | Fixed rules flag finished campaigns that lost money, contracts ending within 90 days, yearly results that fell and departments with no employees. Each alert links to the record behind it. |
+| **Executive report** (`#/overview`) | **Export report** downloads a Markdown summary: key figures, campaign performance, department results, alerts and rule-based recommendations, computed by the same services as the dashboard. |
+| **Company records** (`#/records`) | Search the clients, projects, campaigns, yearly results and departments behind the dashboard. Admins can add and edit all but departments; validation messages from the API appear beside each field. |
 | **Revenue estimator** | A gradient-boosting model trained on finished campaigns estimates revenue from budget, channel, project type and client industry, with a likely range. It is scored against a "guess the average" baseline on campaigns it has not seen (R² 0.72 vs −0.01, 51% smaller error on the demo data) and only serves estimates when it beats it. |
 | **Ask a question** (`#/knowledge`) | Hybrid search over the documentation and the live business records: a local embedding model (bge-small, no API key) for meaning plus TF-IDF for keywords. Claude writes the answer from the retrieved passages; unrelated questions are refused without calling it. |
-| **Get a recommendation** (`#/decision`) | A LangGraph workflow: Claude routes the question to analytics, forecast and knowledge specialists, then writes an answer and next steps from their findings. |
+| **Get a recommendation** (`#/decision`) | A LangGraph workflow: Claude routes the question to the specialists it needs (finance, marketing, operations, risk, analytics, forecast, knowledge), a strategy step ranks their recommendations, and Claude writes the answer from the findings. |
 | **Works without a key** | With no `ANTHROPIC_API_KEY`, routing falls back to keyword rules, answers are quoted lines and recommendations come from templates. |
 | **Security** | Sessions in an HttpOnly, SameSite=Strict cookie (no tokens in the browser); bcrypt passwords; tokens signed with PyJWT; only the Admin role can change records, and the public demo login is a read-only "Viewer". Failed logins are rate limited (5 per IP address and email, 30 per IP address, in 15 minutes; then HTTP 429 with `Retry-After`), and AI questions are capped per user (10 a minute, 200 a day). |
 
@@ -122,7 +125,7 @@ scripts/        Data generator, smoke check, container start script
 - **Demo data only.** The dataset is generated; the numbers follow a designed story (growth, a margin dip, losing channels) rather than real business behaviour.
 - **Roles are basic.** Admins can change records; every other role can only read, ask and estimate. There are no per-company or per-department permissions.
 - **Rate limits are per process.** Login and AI-question counts are kept in memory: they reset on restart and are not shared between instances, which fits the single-instance Render deployment but would need a shared store such as Redis to scale out.
-- **No currency column.** The schema stores amounts without a currency; the dashboard assumes US dollars, which is true of the demo data.
+- **No currency conversion.** Every amount is stored with its ISO 4217 currency. Different currencies are shown side by side, never converted or added together, and the revenue model learns from US dollar campaigns only.
 
 ## Author
 

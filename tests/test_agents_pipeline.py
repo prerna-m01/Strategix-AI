@@ -52,17 +52,14 @@ def test_classify_query_routes_knowledge_keywords():
     assert "knowledge" in classify_query("What is Strategix AI?")
 
 
-def test_classify_query_falls_back_to_all_specialists_when_no_keyword_matches():
-    assert classify_query("xyzzy plugh qux") == {"analytics", "forecast", "knowledge"}
+def test_classify_query_falls_back_to_the_knowledge_search_when_no_keyword_matches():
+    # The one specialist that can say it has no answer (no_context).
+    assert classify_query("xyzzy plugh qux") == {"knowledge"}
 
 
 def test_classify_query_matches_whole_words_only():
     # "roi" sits inside "heroic" and "android"; neither is a financial question.
-    assert classify_query("Tell me about the heroic android launch") == {
-        "analytics",
-        "forecast",
-        "knowledge",
-    }
+    assert classify_query("Tell me about the heroic android launch") == {"knowledge"}
     assert classify_query("What is our ROI?") == {"analytics"}
 
 

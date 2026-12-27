@@ -216,7 +216,10 @@ def test_decision_query_reports_steps_and_structured_report(api, headers, sqlite
     assert body["status"] == "answered"
     assert body["active_specialists"] == ["analytics"]
     steps = {step["name"]: step for step in body["steps"]}
-    assert list(steps) == ["router", "analytics", "forecast", "knowledge", "synthesis"]
+    assert list(steps) == [
+        "router", "analytics", "forecast", "knowledge",
+        "finance", "marketing", "operations", "risk", "strategy", "synthesis",
+    ]
     assert steps["analytics"]["ran"] is True
     assert steps["forecast"]["ran"] is False
     assert steps["forecast"]["status"] == "skipped"
@@ -236,7 +239,8 @@ def test_decision_query_without_evidence_is_honest(api, headers):
     assert body["status"] == "insufficient_evidence"
     assert body["final_answer"] is None
     assert body["citations"] == []
-    assert body["report"]["predictions"]  # forecast ran and said why it can't predict
+    # Only the knowledge search ran: the others cannot tell a question is off topic.
+    assert body["active_specialists"] == ["knowledge"]
 
 
 def test_decision_workflow_failure_is_503(api, headers, monkeypatch):

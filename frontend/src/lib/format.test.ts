@@ -5,6 +5,8 @@ import {
   formatCompact,
   formatCurrency,
   formatMoneyCompact,
+  formatRate,
+  isCurrencyUnit,
   formatNumber,
   formatRoi,
   formatStatus,
@@ -13,11 +15,11 @@ import {
 
 describe('formatCurrency', () => {
   it('formats a whole-dollar amount', () => {
-    expect(formatCurrency(125000)).toBe('$125,000')
+    expect(formatCurrency(125000, 'USD')).toBe('$125,000')
   })
 
   it('formats zero', () => {
-    expect(formatCurrency(0)).toBe('$0')
+    expect(formatCurrency(0, 'USD')).toBe('$0')
   })
 })
 
@@ -103,9 +105,23 @@ describe('stageLabel', () => {
 
 describe('short number formats', () => {
   it('never shows a trailing .0, on any ICU version', () => {
-    expect(formatMoneyCompact(178000)).toBe('$178K')
-    expect(formatMoneyCompact(177602)).toBe('$177.6K')
-    expect(formatMoneyCompact(47100000)).toBe('$47.1M')
+    expect(formatMoneyCompact(178000, 'USD')).toBe('$178K')
+    expect(formatMoneyCompact(177602, 'USD')).toBe('$177.6K')
+    expect(formatMoneyCompact(47100000, 'USD')).toBe('$47.1M')
     expect(formatCompact(178000)).toBe('178K')
+  })
+})
+
+describe('currencies', () => {
+  it('shows the symbol of the stored currency', () => {
+    expect(formatCurrency(125000, 'EUR')).toBe('€125,000')
+    expect(formatMoneyCompact(1_250_000, 'GBP')).toBe('£1.3M')
+    expect(formatRate(1.468, 'USD')).toBe('$1.47')
+  })
+
+  it('tells currency units from other KPI units', () => {
+    expect(isCurrencyUnit('EUR')).toBe(true)
+    expect(isCurrencyUnit('%')).toBe(false)
+    expect(isCurrencyUnit('count')).toBe(false)
   })
 })

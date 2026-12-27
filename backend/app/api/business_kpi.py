@@ -65,3 +65,18 @@ def create_business_kpi(
         year=kpi.year,
         department_id=kpi.department_id,
     )
+
+
+@router.put(
+    "/{kpi_id}",
+    response_model=BusinessKPIResponse,
+)
+def update_business_kpi(
+    kpi_id: int,
+    kpi: BusinessKPICreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    service = BusinessKPIService(db)
+
+    return service.update_kpi(kpi_id, kpi.model_dump())

@@ -23,7 +23,7 @@ uv run python -m backend.app.etl.orchestrator
 
 ## How the numbers were made
 
-- **Currency:** all money is in US dollars.
+- **Currency:** all money is in US dollars, stated in the `currency` column of employees, clients, projects and campaigns (ISO 4217; a missing column or blank cell is imported as USD, an unknown code stops the import).
 - **Growth:** every division grows each year; Data & Analytics grows fastest (about 18% a year).
 - **Margins:** Health Communications has a margin dip in 2023 and recovers in 2024.
 - **Campaign returns:** revenue = budget × a typical return for the channel × an industry factor × random variation (0.45–1.45). Email and search return the most; TV, display and out-of-home the least, and roughly a quarter of finished campaigns lose money. Planned campaigns have no revenue yet; running and paused ones show partial results.

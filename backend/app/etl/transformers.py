@@ -1,5 +1,24 @@
 import pandas as pd
 
+from backend.app.core.currency import DEFAULT_CURRENCY, normalize_currency
+
+
+def add_currency(
+    records: pd.DataFrame,
+) -> None:
+    """Fills the `currency` column in place. The column is optional, and
+    a blank cell means the default; an unknown code stops the import."""
+    if "currency" not in records.columns:
+        records["currency"] = DEFAULT_CURRENCY
+        return
+
+    records["currency"] = [
+        DEFAULT_CURRENCY
+        if pd.isna(value) or not str(value).strip()
+        else normalize_currency(str(value))
+        for value in records["currency"]
+    ]
+
 
 def clean_column_names(
     df: pd.DataFrame,
@@ -33,6 +52,8 @@ def transform_employee_records(
     records["annual_salary"] = pd.to_numeric(
         records["annual_salary"]
     )
+
+    add_currency(records)
 
     return records.to_dict(
         orient="records"
@@ -87,6 +108,8 @@ def transform_project_records(
 
     records["budget"] = pd.to_numeric(records["budget"])
 
+    add_currency(records)
+
     result = records.to_dict(orient="records")
 
     for record in result:
@@ -127,6 +150,8 @@ def transform_campaign_records(
     records["revenue_generated"] = pd.to_numeric(
         records["revenue_generated"]
     )
+
+    add_currency(records)
 
     result = records.to_dict(orient="records")
 
@@ -193,6 +218,8 @@ def transform_client_records(
     records["annual_contract_value"] = pd.to_numeric(
         records["annual_contract_value"]
     )
+
+    add_currency(records)
 
     return records.to_dict(
         orient="records"

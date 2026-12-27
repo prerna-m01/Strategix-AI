@@ -54,11 +54,12 @@ class AnalyticsRepository:
                 Department.name.label("department_name"),
                 func.count(Employee.id).label("employee_count"),
                 func.avg(Employee.annual_salary).label("average_salary"),
+                Employee.currency.label("currency"),
             )
             .select_from(Department)
             .join(Employee, Employee.department_id == Department.id)
-            .group_by(Department.id, Department.name)
-            .order_by(Department.id)
+            .group_by(Department.id, Department.name, Employee.currency)
+            .order_by(Department.id, Employee.currency)
             .all()
         )
 
@@ -97,6 +98,7 @@ class AnalyticsRepository:
                 Campaign.status.label("status"),
                 Campaign.budget.label("budget"),
                 Campaign.revenue_generated.label("revenue_generated"),
+                Campaign.currency.label("currency"),
                 Project.id.label("project_id"),
                 Project.project_name.label("project_name"),
             )
@@ -116,6 +118,9 @@ class AnalyticsRepository:
                 func.coalesce(
                     func.sum(Project.budget), 0
                 ).label("total_project_budget"),
+                Client.currency.label("client_currency"),
+                func.count(func.distinct(Project.currency)).label("currency_count"),
+                func.min(Project.currency).label("project_currency"),
             )
             .select_from(Client)
             .outerjoin(Project, Project.client_id == Client.id)
@@ -123,6 +128,7 @@ class AnalyticsRepository:
                 Client.id,
                 Client.client_id,
                 Client.client_name,
+                Client.currency,
             )
             .order_by(Client.id)
             .all()
@@ -131,6 +137,7 @@ class AnalyticsRepository:
     def department_kpi_history(self):
         return (
             self.db.query(
+                BusinessKPI.id.label("kpi_id"),
                 Department.id.label("department_id"),
                 Department.name.label("department_name"),
                 Company.id.label("company_id"),

@@ -2,6 +2,8 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, EmailStr
 
+from backend.app.core.currency import DEFAULT_CURRENCY, CurrencyCode
+
 
 class EmployeeBase(BaseModel):
     employee_id: str
@@ -13,6 +15,7 @@ class EmployeeBase(BaseModel):
     employment_type: str
     hire_date: date
     annual_salary: float
+    currency: CurrencyCode = DEFAULT_CURRENCY
 
 
 class EmployeeCreate(EmployeeBase):

@@ -3,6 +3,7 @@ from collections import defaultdict
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import format_money
 from backend.app.models.business_kpi import BusinessKPI
 from backend.app.models.campaign import Campaign
 from backend.app.models.client import Client
@@ -119,7 +120,7 @@ def build_business_document(db: Session) -> Document | None:
                     f"Client {client.client_name} ({client.client_id}): "
                     f"{client.industry} client of {name}; status {client.status}; "
                     f"based in {client.location}; contact {client.contact_person}; "
-                    f"annual contract value {_amount(client.annual_contract_value)}; "
+                    f"annual contract value {format_money(client.annual_contract_value, client.currency)}; "
                     f"contract {_period(client.contract_start_date, client.contract_end_date)}."
                 )
 
@@ -132,7 +133,7 @@ def build_business_document(db: Session) -> Document | None:
                 lines.append(
                     f"Project {project.project_name} ({project.project_id}): "
                     f"{project.project_type} project for client {client_name}; "
-                    f"status {project.status}; budget {_amount(project.budget)}; "
+                    f"status {project.status}; budget {format_money(project.budget, project.currency)}; "
                     f"running {_period(project.start_date, project.end_date)}. "
                     f"{description}".rstrip()
                 )
@@ -146,8 +147,8 @@ def build_business_document(db: Session) -> Document | None:
                     f"Campaign {campaign.campaign_name} ({campaign.campaign_id}): "
                     f"{campaign.campaign_type} campaign for the {project_name} "
                     f"project; status {campaign.status}; budget "
-                    f"{_amount(campaign.budget)}; revenue generated "
-                    f"{_amount(campaign.revenue_generated)}; running "
+                    f"{format_money(campaign.budget, campaign.currency)}; revenue generated "
+                    f"{format_money(campaign.revenue_generated, campaign.currency)}; running "
                     f"{_period(campaign.start_date, campaign.end_date)}."
                 )
 

@@ -149,7 +149,7 @@ def test_average_salary_only_covers_departments_with_employees(sqlite_db):
 
     assert rows == [
         {"department_id": ids["sales"].id, "department_name": "Sales",
-         "employee_count": 2, "average_salary": 75_000.0}
+         "employee_count": 2, "average_salary": 75_000.0, "currency": "USD"}
     ]
 
 

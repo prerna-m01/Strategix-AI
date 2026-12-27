@@ -65,5 +65,21 @@ def create_client(
         contract_start_date=client.contract_start_date,
         contract_end_date=client.contract_end_date,
         annual_contract_value=client.annual_contract_value,
+        currency=client.currency,
         status=client.status,
     )
+
+
+@router.put(
+    "/{client_id}",
+    response_model=ClientResponse,
+)
+def update_client(
+    client_id: int,
+    client: ClientCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    service = ClientService(db)
+
+    return service.update_client(client_id, client.model_dump())

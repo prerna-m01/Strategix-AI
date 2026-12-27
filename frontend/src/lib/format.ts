@@ -20,24 +20,40 @@ export function formatCompact(value: number): string {
   }).format(value)
 }
 
-/** Short dollar amounts for cards and axes: 1,250,000 -> $1.3M. */
-export function formatMoneyCompact(value: number): string {
+/** Short amounts for cards and axes: 1,250,000 USD -> $1.3M. */
+export function formatMoneyCompact(value: number, currency: string): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency,
     notation: 'compact',
     minimumFractionDigits: 0,
     maximumFractionDigits: 1,
   }).format(value)
 }
 
-/** Dollar amounts in full: 1250000 -> $1,250,000. All demo data is in USD. */
-export function formatCurrency(value: number): string {
+/** Amounts in full: 1250000 USD -> $1,250,000. */
+export function formatCurrency(value: number, currency: string): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency,
+    minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(value)
+}
+
+/** Small amounts with cents, for "return per $1 spent": 1.47 USD -> $1.47. */
+export function formatRate(value: number, currency: string): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value)
+}
+
+/** Whether a KPI unit is a currency code (USD, EUR) rather than %, count, ... */
+export function isCurrencyUnit(unit: string): boolean {
+  return /^[A-Z]{3}$/.test(unit)
 }
 
 const STAGE_LABELS: Record<string, string> = {

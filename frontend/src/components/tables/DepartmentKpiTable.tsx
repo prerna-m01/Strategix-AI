@@ -6,6 +6,7 @@ import {
   formatCurrency,
   formatMoneyCompact,
   formatNumber,
+  isCurrencyUnit,
 } from '../../lib/format'
 
 // Most familiar metrics first; anything else follows alphabetically.
@@ -14,8 +15,11 @@ const METRIC_ORDER = ['Revenue', 'Operating Margin', 'Client Retention Rate', 'H
 function formatKpi(row: DepartmentKPI): { text: string; exact?: string } {
   if (row.unit === '%') return { text: `${formatNumber(row.metric_value)}%` }
   if (row.unit === 'count') return { text: formatNumber(row.metric_value) }
-  if (row.unit === 'USD') {
-    return { text: formatMoneyCompact(row.metric_value), exact: formatCurrency(row.metric_value) }
+  if (isCurrencyUnit(row.unit)) {
+    return {
+      text: formatMoneyCompact(row.metric_value, row.unit),
+      exact: formatCurrency(row.metric_value, row.unit),
+    }
   }
   if (Math.abs(row.metric_value) >= 100_000) {
     return {

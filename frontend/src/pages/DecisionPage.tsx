@@ -7,47 +7,55 @@ import { useQuestion } from '../hooks/useQuestion'
 import type { AgentStep, DecisionQueryResponse } from '../types/ai'
 
 const EXAMPLES = [
+  'What should we prioritise next?',
+  'What are our biggest risks?',
   'How are our campaigns performing on budget versus revenue?',
   'Can we forecast campaign revenue yet?',
   'What are the latest department KPIs?',
-  'Explain the Strategix AI architecture',
 ]
 
 function stepTone(step: AgentStep): StatusTone {
-  if (!step.ran) return 'neutral'
   if (['ok', 'answered', 'trained'].includes(step.status)) return 'good'
   if (step.status === 'error') return 'critical'
   return 'warning'
 }
 
 function StepList({ steps }: { steps: AgentStep[] }) {
+  const ran = steps.filter((step) => step.ran)
+  const skipped = steps.filter((step) => !step.ran)
+
   return (
-    <ol className="space-y-2">
-      {steps.map((step, index) => (
-        <li
-          key={step.name}
-          className={`flex gap-3 rounded-lg border p-3 ${
-            step.ran ? 'border-slate-200 bg-white' : 'border-dashed border-slate-200 bg-slate-50'
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600"
+    <>
+      <ol className="space-y-2">
+        {ran.map((step, index) => (
+          <li
+            key={step.name}
+            className="flex gap-3 rounded-lg border border-slate-200 bg-white p-3"
           >
-            {index + 1}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-medium text-slate-800">{step.label}</p>
-              <StatusBadge tone={stepTone(step)}>
-                {step.ran ? step.status.replace(/_/g, ' ') : 'skipped'}
-              </StatusBadge>
+            <span
+              aria-hidden="true"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600"
+            >
+              {index + 1}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-medium text-slate-800">{step.label}</p>
+                <StatusBadge tone={stepTone(step)}>
+                  {step.status.replace(/_/g, ' ')}
+                </StatusBadge>
+              </div>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{step.message}</p>
             </div>
-            <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{step.message}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+          </li>
+        ))}
+      </ol>
+      {skipped.length > 0 && (
+        <p className="mt-3 text-xs leading-relaxed text-slate-500">
+          Not needed for this question: {skipped.map((step) => step.label).join(', ')}.
+        </p>
+      )}
+    </>
   )
 }
 
@@ -119,9 +127,9 @@ function DecisionResult({ data }: { data: DecisionQueryResponse }) {
         <div className="grid grid-cols-1 gap-4 lg:col-span-2">
           <ReportBlock
             title="Verified facts"
-            subtitle="Values read from the database by the analytics specialist."
+            subtitle="Values read from the database by the specialists that ran."
             items={report.verified_facts}
-            empty="The analytics specialist did not run for this question."
+            empty="No database figures were needed or found for this question."
           />
           <ReportBlock
             title="Retrieved evidence"
@@ -168,11 +176,10 @@ export function DecisionPage() {
     <AppShell current="/decision">
       <div className="space-y-6">
         <Notice tone="info" title="How this works">
-          A fixed, read-only LangGraph workflow routes your question to the relevant
-          specialists: business analytics (database aggregates), the revenue model
-          pipeline, and documentation retrieval. Then it assembles their real output. No
-          SQL is generated, nothing is written, and no language model is configured, so
-          wording comes from templates.
+          Your question goes to the specialists it needs: finance, marketing, operations,
+          risk, general business figures, the revenue forecast, and a search of the records
+          and documentation. A strategy step then ranks what they recommend. They only read
+          data. The answer below names what wrote it: Claude, or a fixed template.
         </Notice>
 
         <QuestionForm

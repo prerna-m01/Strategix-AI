@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 
 from backend.app.core.exceptions import (
     DuplicateResourceException,
+    InvalidFieldException,
     ResourceNotFoundException,
     ValidationException,
 )
@@ -29,6 +30,25 @@ async def duplicate_resource_handler(
         status_code=409,
         content={
             "detail": f"{exc.resource} already exists"
+        },
+    )
+
+
+async def invalid_field_handler(
+    request: Request,
+    exc: InvalidFieldException,
+):
+    # Same shape as FastAPI's own validation errors, so clients handle both alike.
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": [
+                {
+                    "type": "value_error",
+                    "loc": ["body", exc.field],
+                    "msg": exc.message,
+                }
+            ]
         },
     )
 

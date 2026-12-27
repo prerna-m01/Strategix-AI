@@ -115,13 +115,13 @@ export function PredictionPage() {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <Metric
                     label="Typical error (MAE)"
-                    value={formatCurrency(status.metrics.mae)}
-                    hint={status.baseline_metrics ? `Average guess: ${formatCurrency(status.baseline_metrics.mae)}` : 'Mean absolute error'}
+                    value={formatCurrency(status.metrics.mae, 'USD')}
+                    hint={status.baseline_metrics ? `Average guess: ${formatCurrency(status.baseline_metrics.mae, 'USD')}` : 'Mean absolute error'}
                   />
                   <Metric
                     label="RMSE"
-                    value={formatCurrency(status.metrics.rmse)}
-                    hint={status.baseline_metrics ? `Average guess: ${formatCurrency(status.baseline_metrics.rmse)}` : 'Root mean squared error'}
+                    value={formatCurrency(status.metrics.rmse, 'USD')}
+                    hint={status.baseline_metrics ? `Average guess: ${formatCurrency(status.baseline_metrics.rmse, 'USD')}` : 'Root mean squared error'}
                   />
                   <Metric
                     label="R²"

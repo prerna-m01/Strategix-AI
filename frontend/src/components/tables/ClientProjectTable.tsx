@@ -11,7 +11,9 @@ export function ClientProjectTable({
   data: ClientProjectSummary[]
 }) {
   const [showAll, setShowAll] = useState(false)
-  const sorted = [...data].sort((a, b) => b.total_project_budget - a.total_project_budget)
+  const sorted = [...data].sort(
+    (a, b) => (b.total_project_budget ?? -1) - (a.total_project_budget ?? -1),
+  )
   const rows = showAll ? sorted : sorted.slice(0, INITIAL_ROWS)
 
   return (
@@ -30,7 +32,9 @@ export function ClientProjectTable({
               <td className="py-2 pr-4 text-slate-800">{row.client_name}</td>
               <td className="py-2 pr-4 text-right tabular-nums">{row.project_count}</td>
               <td className="py-2 text-right tabular-nums">
-                {formatCurrency(row.total_project_budget)}
+                {row.total_project_budget === null || row.currency === null
+                  ? 'Several currencies'
+                  : formatCurrency(row.total_project_budget, row.currency)}
               </td>
             </tr>
           ))}

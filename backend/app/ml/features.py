@@ -1,6 +1,7 @@
 import pandas as pd
 from sqlalchemy.orm import Session
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.models.campaign import Campaign
 from backend.app.models.client import Client
 from backend.app.models.company import Company
@@ -59,6 +60,9 @@ def extract_campaign_revenue_dataset(db: Session) -> pd.DataFrame:
         .join(Project, Campaign.project_id == Project.id)
         .join(Company, Project.company_id == Company.id)
         .join(Client, Project.client_id == Client.id)
+        # The model's estimates are in this currency (see schemas/ml.py), so
+        # amounts in any other must not be mixed into the training data.
+        .filter(Campaign.currency == DEFAULT_CURRENCY)
         .all()
     )
 

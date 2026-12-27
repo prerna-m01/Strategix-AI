@@ -78,6 +78,7 @@ def create_campaign(
         end_date=campaign.end_date,
         budget=campaign.budget,
         revenue_generated=campaign.revenue_generated,
+        currency=campaign.currency,
     )
 
 
@@ -92,3 +93,18 @@ def delete_campaign(
     service = CampaignService(db)
 
     return service.delete_campaign(campaign_id)
+
+
+@router.put(
+    "/{campaign_id}",
+    response_model=CampaignResponse,
+)
+def update_campaign(
+    campaign_id: int,
+    campaign: CampaignCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    service = CampaignService(db)
+
+    return service.update_campaign(campaign_id, campaign.model_dump())

@@ -1,4 +1,6 @@
 import { AppShell } from '../components/layout/AppShell'
+import { ExportReportButton } from '../components/ExportReportButton'
+import { AlertsPanel } from '../components/AlertsPanel'
 import { SectionCard } from '../components/SectionCard'
 import { SummaryCards } from '../components/SummaryCards'
 import { CampaignBudgetVsRevenueChart } from '../components/charts/CampaignBudgetVsRevenueChart'
@@ -9,7 +11,9 @@ import { DepartmentKpiTable } from '../components/tables/DepartmentKpiTable'
 import { Glossary } from '../components/ui/Glossary'
 import { Notice } from '../components/ui/Notice'
 import { PageActions } from '../components/ui/PageActions'
+import { getAlerts } from '../api/analytics'
 import { useAnalyticsBundle } from '../hooks/useAnalyticsBundle'
+import { useApiData } from '../hooks/useAnalyticsData'
 
 const AI_LINKS = [
   {
@@ -31,6 +35,7 @@ const AI_LINKS = [
 
 export function OverviewPage() {
   const analytics = useAnalyticsBundle()
+  const alerts = useApiData(getAlerts)
   const { headcount, campaigns, clients, projectsByStatus, kpiLatest } = analytics
 
   const sparse =
@@ -43,11 +48,17 @@ export function OverviewPage() {
     <AppShell
       current="/overview"
       actions={
-        <PageActions
-          loading={analytics.loading}
-          lastUpdated={analytics.lastUpdated}
-          onRefresh={analytics.reloadAll}
-        />
+        <>
+          <ExportReportButton />
+          <PageActions
+            loading={analytics.loading}
+            lastUpdated={analytics.lastUpdated}
+            onRefresh={() => {
+              analytics.reloadAll()
+              alerts.reload()
+            }}
+          />
+        </>
       }
     >
       <div className="space-y-6">
@@ -68,6 +79,18 @@ export function OverviewPage() {
           campaigns={campaigns.data}
           clients={clients.data}
         />
+
+        <SectionCard
+          title="What needs attention?"
+          description="Risks and opportunities found by fixed rules in the current records. Select one to see the record behind it."
+          loading={alerts.loading}
+          error={alerts.error}
+          data={alerts.data}
+          onRetry={alerts.reload}
+          emptyMessage="Nothing needs attention right now."
+        >
+          {(data) => <AlertsPanel alerts={data} />}
+        </SectionCard>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <SectionCard

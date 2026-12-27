@@ -1,4 +1,6 @@
-from pydantic import BaseModel
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
 
 
 class HeadcountByDepartmentResponse(BaseModel):
@@ -14,6 +16,7 @@ class AverageSalaryByDepartmentResponse(BaseModel):
     department_name: str
     employee_count: int
     average_salary: float
+    currency: str
 
 
 class ProjectCountByStatusResponse(BaseModel):
@@ -38,6 +41,7 @@ class CampaignBudgetVsRevenueResponse(BaseModel):
     budget: float
     revenue_generated: float
     net_return: float
+    currency: str
     roi_percent: float | None
 
 
@@ -46,7 +50,9 @@ class ClientProjectSummaryResponse(BaseModel):
     client_code: str
     client_name: str
     project_count: int
-    total_project_budget: float
+    # Both null when the client's projects use several currencies.
+    total_project_budget: float | None
+    currency: str | None
 
 
 class DepartmentKPIResponse(BaseModel):
@@ -68,3 +74,16 @@ class KPIYearlyAggregateResponse(BaseModel):
     average_value: float
     min_value: float
     max_value: float
+
+
+class AlertResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    rule: str
+    rule_title: str
+    kind: Literal["risk", "opportunity"]
+    severity: Literal["high", "medium", "low"]
+    title: str
+    detail: str
+    entity: Literal["campaigns", "clients", "kpis", "departments"]
+    entity_id: int

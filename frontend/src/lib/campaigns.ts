@@ -1,5 +1,19 @@
 import type { CampaignBudgetVsRevenue } from '../types/analytics'
 
+/**
+ * Rows per currency, the currency with the most rows first. Amounts in
+ * different currencies are never added together.
+ */
+export function groupByCurrency<T extends { currency: string }>(rows: T[]): [string, T[]][] {
+  const groups = new Map<string, T[]>()
+  for (const row of rows) {
+    groups.set(row.currency, [...(groups.get(row.currency) ?? []), row])
+  }
+  return [...groups.entries()].sort(
+    ([a, rowsA], [b, rowsB]) => rowsB.length - rowsA.length || a.localeCompare(b),
+  )
+}
+
 export interface TypeTotal {
   campaign_type: string
   campaigns: number
@@ -11,7 +25,7 @@ export interface TypeTotal {
 /**
  * Totals per campaign type, ranked by revenue. Planned campaigns are
  * left out: they have no realized revenue yet, so counting their budget
- * would understate every type's return.
+ * would understate every type's return. `data` must share one currency.
  */
 export function summarizeByCampaignType(data: CampaignBudgetVsRevenue[]): TypeTotal[] {
   const totals = new Map<string, TypeTotal>()
@@ -47,7 +61,7 @@ export function summarizeByCampaignType(data: CampaignBudgetVsRevenue[]): TypeTo
  * Revenue earned per 1 of budget, over completed campaigns only:
  * planned and running campaigns have not earned their full revenue yet,
  * so including them would understate the return. Null when no completed
- * campaign has a budget.
+ * campaign has a budget. `data` must share one currency.
  */
 export function returnPerSpent(data: CampaignBudgetVsRevenue[]): number | null {
   const completed = data.filter((row) => row.status === 'completed')

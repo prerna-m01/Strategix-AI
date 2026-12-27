@@ -3,6 +3,7 @@ from datetime import date
 from sqlalchemy import Date, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from backend.app.core.currency import DEFAULT_CURRENCY
 from backend.app.database.base import Base
 
 
@@ -63,6 +64,13 @@ class Employee(Base):
     annual_salary: Mapped[float] = mapped_column(
         Numeric(12, 2),
         nullable=False,
+    )
+
+    currency: Mapped[str] = mapped_column(
+        String(3),
+        nullable=False,
+        default=DEFAULT_CURRENCY,
+        server_default=DEFAULT_CURRENCY,
     )
 
     department = relationship(

@@ -16,6 +16,7 @@ function campaign(
     budget: 100,
     revenue_generated: 150,
     net_return: 50,
+    currency: 'USD',
     roi_percent: 50,
     ...overrides,
   }

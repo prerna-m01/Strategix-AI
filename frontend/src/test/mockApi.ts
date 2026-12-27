@@ -23,7 +23,9 @@ export function mockApi(routes: Record<string, Responder | unknown>) {
       ok: status >= 200 && status < 300,
       status,
       statusText: '',
+      headers: new Headers(),
       json: async () => result.body,
+      blob: async () => new Blob([String(result.body)]),
     }
   })
 
