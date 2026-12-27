@@ -137,6 +137,7 @@ class AnalyticsRepository:
     def department_kpi_history(self):
         return (
             self.db.query(
+                BusinessKPI.id.label("kpi_id"),
                 Department.id.label("department_id"),
                 Department.name.label("department_name"),
                 Company.id.label("company_id"),

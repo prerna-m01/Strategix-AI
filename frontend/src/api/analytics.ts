@@ -1,5 +1,6 @@
 import { apiFetch } from './client'
 import type {
+  Alert,
   AverageSalaryByDepartment,
   CampaignBudgetVsRevenue,
   ClientProjectSummary,
@@ -54,3 +55,5 @@ export const getKPIYearlyAggregates = () =>
   apiFetch<KPIYearlyAggregate[]>(
     '/analytics/kpi-yearly-aggregates',
   )
+
+export const getAlerts = () => apiFetch<Alert[]>('/analytics/alerts')

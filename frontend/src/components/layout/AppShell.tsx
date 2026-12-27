@@ -97,7 +97,7 @@ function SectionLinks({
 /** Every page except the dashboard, grouped as they appear in the menu. */
 const MENU_GROUPS: { title: string; paths: RoutePath[] }[] = [
   { title: 'Smart tools', paths: ['/knowledge', '/decision', '/prediction'] },
-  { title: 'More', paths: ['/overview', '/system'] },
+  { title: 'More', paths: ['/overview', '/records', '/system'] },
 ]
 
 const linkClass = (isActive: boolean) =>

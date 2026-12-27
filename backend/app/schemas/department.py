@@ -13,5 +13,7 @@ class DepartmentCreate(DepartmentBase):
 
 class DepartmentResponse(DepartmentBase):
     id: int
+    # The column is nullable, so rows without one must still be listed.
+    description: str | None
 
     model_config = ConfigDict(from_attributes=True)

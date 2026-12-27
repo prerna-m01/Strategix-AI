@@ -73,3 +73,15 @@ export interface KPIYearlyAggregate {
   min_value: number
   max_value: number
 }
+
+export interface Alert {
+  rule: string
+  rule_title: string
+  kind: 'risk' | 'opportunity'
+  severity: 'high' | 'medium' | 'low'
+  title: string
+  detail: string
+  /** Tab of the Company records page holding the record, and its id. */
+  entity: 'campaigns' | 'clients' | 'kpis' | 'departments'
+  entity_id: number
+}

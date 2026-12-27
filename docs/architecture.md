@@ -39,6 +39,10 @@ Clients, projects, campaigns and employees each store the ISO 4217 `currency` of
 
 Read-only aggregation queries group by primary keys, use outer joins where zero counts matter and order results deterministically. ROI is null when a budget is zero. The dashboard totals campaigns per channel and computes "return per $1 spent" from finished campaigns only, since running ones have not earned their full revenue.
 
+### Alerts
+
+`GET /analytics/alerts` (`services/alert_service.py`) applies four fixed rules to the current records: finished campaigns with a negative ROI, contracts ending within 90 days, KPIs below the previous year, and departments with no employees. Each alert is a risk or an opportunity (a contract to renew), has a severity, and names the record behind it, which the Overview page links to on the Company records page (`#/records?type=…&id=…`).
+
 ## Revenue model (ML)
 
 Predicts a campaign's revenue from budget, channel (`campaign_type`), `project_type` and the client's industry, learning only from finished campaigns in US dollars. The model is a `GradientBoostingRegressor` on a log scale (`TransformedTargetRegressor`), scored on a held-out split next to a mean baseline (`DummyRegressor`). Estimates are served only when the model's MAE beats the baseline's; on the demo data R² is 0.72 versus −0.01. The estimate endpoint returns a likely range from the held-out actual/estimate ratios (10th to 90th percentile). The trained model is cached until the finished-campaign data changes.

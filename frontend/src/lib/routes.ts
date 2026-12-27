@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 /**
  * Every page in the app. Hash-based routing keeps deep links working
@@ -44,6 +44,12 @@ export const ROUTES = [
       'Whether there is enough campaign history to predict how much a campaign will earn, and how accurate that prediction is.',
   },
   {
+    path: '/records',
+    label: 'Company records',
+    hint: 'Clients, projects, campaigns, results',
+    description: 'The records behind the dashboard: look up any client, project, campaign or yearly result.',
+  },
+  {
     path: '/system',
     label: 'System health',
     hint: 'Is the data loaded and working?',
@@ -55,7 +61,7 @@ export const ROUTES = [
 export type RoutePath = (typeof ROUTES)[number]['path']
 
 function currentPath(): RoutePath {
-  const raw = window.location.hash.replace(/^#/, '') || '/'
+  const raw = window.location.hash.replace(/^#/, '').split('?')[0] || '/'
   const match = ROUTES.find((route) => route.path === raw)
 
   return match ? match.path : '/'
@@ -63,6 +69,20 @@ function currentPath(): RoutePath {
 
 export function navigate(path: RoutePath) {
   window.location.hash = path
+}
+
+/** The part after "?" in the hash, e.g. #/records?type=clients&id=3. */
+export function useRouteParams(): URLSearchParams {
+  const read = () => window.location.hash.split('?')[1] ?? ''
+  const [query, setQuery] = useState(read)
+
+  useEffect(() => {
+    const onChange = () => setQuery(read())
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+
+  return useMemo(() => new URLSearchParams(query), [query])
 }
 
 export function useRoute(): RoutePath {

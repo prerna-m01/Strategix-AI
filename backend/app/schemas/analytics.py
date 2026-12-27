@@ -1,4 +1,6 @@
-from pydantic import BaseModel
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
 
 
 class HeadcountByDepartmentResponse(BaseModel):
@@ -72,3 +74,16 @@ class KPIYearlyAggregateResponse(BaseModel):
     average_value: float
     min_value: float
     max_value: float
+
+
+class AlertResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    rule: str
+    rule_title: str
+    kind: Literal["risk", "opportunity"]
+    severity: Literal["high", "medium", "low"]
+    title: str
+    detail: str
+    entity: Literal["campaigns", "clients", "kpis", "departments"]
+    entity_id: int

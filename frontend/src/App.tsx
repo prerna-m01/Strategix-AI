@@ -7,6 +7,7 @@ import { DecisionPage } from './pages/DecisionPage'
 import { KnowledgePage } from './pages/KnowledgePage'
 import { OverviewPage } from './pages/OverviewPage'
 import { PredictionPage } from './pages/PredictionPage'
+import { RecordsPage } from './pages/RecordsPage'
 import { SystemPage } from './pages/SystemPage'
 
 const PAGES: Record<RoutePath, () => React.JSX.Element> = {
@@ -15,6 +16,7 @@ const PAGES: Record<RoutePath, () => React.JSX.Element> = {
   '/knowledge': KnowledgePage,
   '/decision': DecisionPage,
   '/prediction': PredictionPage,
+  '/records': RecordsPage,
   '/system': SystemPage,
 }
 
